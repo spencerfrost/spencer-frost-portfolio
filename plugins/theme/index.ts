@@ -9,8 +9,8 @@ export default defineNuxtPlugin(nuxtApp => {
   useHead({
     htmlAttrs: {
       class: () => [
-        // Apply the active Catppuccin flavour directly as class
-        $settings.active.value ?? '',
+        // Apply the preferred Catppuccin flavor directly as class
+        $settings.preferred.value ?? '',
         // Apply the 'dark' class for all dark themes for Tailwind compatibility
         $settings.isDark.value ? 'dark' : '',
       ],

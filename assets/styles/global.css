@@ -1,5 +1,18 @@
-body {
-  @apply text-foreground bg-background transition-colors -z-20;
+/* Base font settings */
+html {
+  @apply text-foreground transition-colors;
+}
+
+section {
+  @apply transition-colors;
+}
+
+p {
+  @apply text-muted-foreground;
+}
+
+h1, h2, h3 {
+  @apply font-bold;
 }
 
 .nuxt-link-active, .nuxt-link-exact-active, a[href] {

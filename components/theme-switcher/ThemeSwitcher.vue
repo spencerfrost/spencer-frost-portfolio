@@ -1,44 +1,25 @@
 <template>
-  <div class="grid grid-cols-4 gap-2">
-    <div
-      v-for="theme in themes"
-      :key="theme"
-      class="flex flex-col items-center justify-center"
-    >
-      <img
-        :src="`/images/catppuccin-icons/${theme}.webp`"
-        class="w-12 cursor-pointer"
-        :alt="`${theme} theme icon`"
-        :class="{ 'opacity-30': theme !== preferred }"
-        @click="setTheme(theme)"
-      >
-      <span class="mt-2 text-sm">
-        {{ formatThemeName(theme) }}
-      </span>
-    </div>
-  </div>
-  <p class="text-center text-xs text-muted-foreground">
-    Click on a flavour to appply it.
-  </p>
+  <Card class="w-full">
+    <CardHeader class="text-center">
+      <CardTitle>Theme Switcher</CardTitle>
+      <CardDescription>Select your preferred theme.</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-4 justify-center">
+      <ThemeSelector />
+      <p class="text-xs text-muted-foreground text-center">
+        Click on a theme to select it.
+      </p>
+    </CardContent>
+    <CardFooter class="flex flex-col justify-center">
+      <Button @click="$emit('close')" variant="outline" class="w-full">
+        Close
+      </Button>
+    </CardFooter>
+  </Card>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-
-defineProps<{
-  welcome?: boolean
-  dialog?: boolean
-}>()
-
-const { $theme } = useNuxtApp()
-const preferred = computed(() => $theme.preferred.value)
-const themes = ['latte', 'frappe', 'macchiato', 'mocha'] as const
-
-function setTheme(theme: (typeof themes)[number]) {
-  $theme.setPreferredTheme(theme)
-}
-
-function formatThemeName(theme: string): string {
-  return theme.charAt(0).toUpperCase() + theme.slice(1)
-}
+defineEmits<{
+  close: []
+}>();
 </script>
