@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-wrap gap-4 justify-center items-center">
+  <div class="flex flex-wrap items-center justify-center gap-4">
     <div
       v-for="theme in themes"
       :key="theme"
@@ -8,11 +8,11 @@
       <img
         :src="`/images/catppuccin-icons/${theme}.webp`"
         :alt="`${formatThemeName(theme)} theme`"
-        class="w-16 h-16 cursor-pointer"
+        class="h-16 w-16 cursor-pointer"
         :class="{ 'opacity-30': theme !== preferred }"
         @click="setTheme(theme)"
       />
-      <span class="text-sm mt-2">
+      <span class="mt-2 text-sm">
         {{ formatThemeName(theme) }}
       </span>
     </div>
@@ -20,17 +20,17 @@
 </template>
 
 <script lang="ts" setup>
-  import { LightThemes, DarkThemes, type Theme } from '~/plugins/theme/themes';
+import { LightThemes, DarkThemes, type Theme } from '~/plugins/theme/themes'
 
-  const { $theme } = useNuxtApp();
-  const preferred = computed(() => $theme.preferred.value);
-  const themes: readonly Theme[] = [...LightThemes, ...DarkThemes];
+const { $theme } = useNuxtApp()
+const preferred = computed(() => $theme.preferred.value)
+const themes: readonly Theme[] = [...LightThemes, ...DarkThemes]
 
-  function setTheme(theme: Theme) {
-    $theme.setPreferredTheme(theme);
-  }
+function setTheme(theme: Theme) {
+  $theme.setPreferredTheme(theme)
+}
 
-  function formatThemeName(theme: string): string {
-    return theme.charAt(0).toUpperCase() + theme.slice(1);
-  }
+function formatThemeName(theme: string): string {
+  return theme.charAt(0).toUpperCase() + theme.slice(1)
+}
 </script>

@@ -15,7 +15,7 @@
       </div>
 
       <div class="w-full space-y-4 text-center md:w-2/3 md:text-left">
-        <h1 class="text-rosewater font-black font-rounded">
+        <h1 class="font-rounded font-black text-rosewater">
           Spencer<span class="text-mauve">Frost</span>
         </h1>
         <h5 class="italic text-peach">

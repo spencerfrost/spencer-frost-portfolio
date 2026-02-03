@@ -1,9 +1,7 @@
 <template>
   <section class="flex flex-col items-center justify-center px-4 py-8">
     <div class="text-center">
-      <h1
-        class="mb-4 font-rounded font-black text-rosewater"
-      >
+      <h1 class="mb-4 font-rounded font-black text-rosewater">
         Spencer<span class="text-mauve">Frost</span>
       </h1>
 

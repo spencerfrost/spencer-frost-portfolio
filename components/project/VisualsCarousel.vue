@@ -13,7 +13,7 @@
               class="aspect-video h-auto w-full rounded bg-muted/10 object-contain"
               loading="lazy"
               :fetchpriority="index === 0 ? 'high' : 'auto'"
-            >
+            />
           </div>
         </CarouselItem>
       </CarouselContent>

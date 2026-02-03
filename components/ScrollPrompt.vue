@@ -120,7 +120,8 @@ const scrollToNext = () => {
       const rect = element.getBoundingClientRect()
 
       // Calculate visible height
-      const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)
+      const visibleHeight =
+        Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)
       if (visibleHeight > maxVisibleHeight && visibleHeight > 0) {
         maxVisibleHeight = visibleHeight
         currentSectionIndex = i
@@ -132,10 +133,15 @@ const scrollToNext = () => {
   if (currentSectionIndex !== -1) {
     const nextSection = props.sections[currentSectionIndex + 1]
     if (nextSection) {
-      const nextElement = (nextSection as { $el: HTMLElement }).$el || nextSection
-      console.log('Scrolling to next section:', nextElement.getBoundingClientRect().top)
+      const nextElement =
+        (nextSection as { $el: HTMLElement }).$el || nextSection
+      console.log(
+        'Scrolling to next section:',
+        nextElement.getBoundingClientRect().top
+      )
       const offset = 64
-      const top = nextElement.getBoundingClientRect().top + window.scrollY - offset
+      const top =
+        nextElement.getBoundingClientRect().top + window.scrollY - offset
       window.scrollTo({ top, behavior: 'smooth' })
     }
   }

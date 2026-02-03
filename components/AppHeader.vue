@@ -1,5 +1,5 @@
 <template>
-  <header class="fixed top-0 z-50 w-full px-4 bg-background/20">
+  <header class="fixed top-0 z-50 w-full bg-background/20 px-4">
     <div class="mdcontainer mx-auto">
       <nav class="flex h-16 items-center justify-between">
         <div class="flex flex-1 items-center gap-2">
@@ -24,25 +24,25 @@
           <div class="flex items-center space-x-12">
             <NuxtLink
               href="/about"
-              class="text-lg lg:text-xl font-medium text-green transition-colors hover:text-flamingo"
+              class="text-lg font-medium text-green transition-colors hover:text-flamingo lg:text-xl"
             >
               About
             </NuxtLink>
             <NuxtLink
               href="/projects"
-              class="text-lg lg:text-xl font-medium text-red transition-colors hover:text-blue"
+              class="text-lg font-medium text-red transition-colors hover:text-blue lg:text-xl"
             >
               Projects
             </NuxtLink>
             <NuxtLink
               href="/contact"
-              class="text-lg lg:text-xl font-medium text-sapphire transition-colors hover:text-yellow"
+              class="text-lg font-medium text-sapphire transition-colors hover:text-yellow lg:text-xl"
             >
               Contact
             </NuxtLink>
             <NuxtLink
               href="/spencer-plus"
-              class="text-lg lg:text-xl font-medium text-flamingo transition-colors hover:text-yellow"
+              class="text-lg font-medium text-flamingo transition-colors hover:text-yellow lg:text-xl"
             >
               Spencer+
             </NuxtLink>
@@ -74,28 +74,28 @@
                 <NuxtLink
                   href="/about"
                   variant="ghost"
-                  class="text-md justify-start font-medium text-green transition-colors hover:text-flamingo md:text-xl"
+                  class="justify-start text-md font-medium text-green transition-colors hover:text-flamingo md:text-xl"
                 >
                   About
                 </NuxtLink>
                 <NuxtLink
                   href="/projects"
                   variant="ghost"
-                  class="text-md justify-start font-medium text-red transition-colors hover:text-blue md:text-xl"
+                  class="justify-start text-md font-medium text-red transition-colors hover:text-blue md:text-xl"
                 >
                   Projects
                 </NuxtLink>
                 <NuxtLink
                   href="/contact"
                   variant="ghost"
-                  class="text-md justify-start font-medium text-sapphire transition-colors hover:text-yellow md:text-xl"
+                  class="justify-start text-md font-medium text-sapphire transition-colors hover:text-yellow md:text-xl"
                 >
                   Contact
                 </NuxtLink>
                 <NuxtLink
                   href="/spencer-plus"
                   variant="ghost"
-                  class="text-md justify-start font-medium text-flamingo transition-colors hover:text-yellow md:text-xl"
+                  class="justify-start text-md font-medium text-flamingo transition-colors hover:text-yellow md:text-xl"
                 >
                   Spencer+
                 </NuxtLink>

@@ -1,5 +1,7 @@
 <template>
-  <Card class="flex max-w-4xl flex-col md:flex-row gap-x-4 rounded-none border-0 md:rounded-xl md:border">
+  <Card
+    class="flex max-w-4xl flex-col gap-x-4 rounded-none border-0 md:flex-row md:rounded-xl md:border"
+  >
     <div class="flex items-center justify-center p-4 md:pl-8">
       <CircleImage
         src="/images/spencer/mailman.webp"

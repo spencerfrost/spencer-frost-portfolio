@@ -1,11 +1,15 @@
 <template>
-  <section class="my-8 flex flex-col items-center justify-center px-4 h-full">
+  <section class="my-8 flex h-full flex-col items-center justify-center px-4">
     <div class="container mx-auto">
       <h1 class="mb-4 text-center font-rounded font-black text-rosewater">
         My Work
       </h1>
       <div class="mx-auto w-full max-w-2xl">
-        <Carousel class="mx-auto w-full max-w-2xl overflow-hidden md:overflow-visible" v-if="projects?.length" :key="projects?.length">
+        <Carousel
+          class="mx-auto w-full max-w-2xl overflow-hidden md:overflow-visible"
+          v-if="projects?.length"
+          :key="projects?.length"
+        >
           <CarouselContent>
             <CarouselItem v-for="project in projects" :key="project.slug">
               <Card>
@@ -39,7 +43,9 @@
                     </Badge>
                   </div>
                 </CardContent>
-                <CardFooter class="flex flex-col sm:flex-row justify-between gap-2">
+                <CardFooter
+                  class="flex flex-col justify-between gap-2 sm:flex-row"
+                >
                   <NuxtLink :href="`/projects/${project.slug}`">
                     <Button variant="link" class="w-full text-red">
                       Project Page

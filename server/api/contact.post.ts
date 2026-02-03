@@ -1,6 +1,6 @@
 import { readBody, sendError, createError } from 'h3'
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async event => {
   try {
     const body = await readBody(event)
     const { name, email, message } = body
@@ -13,10 +13,13 @@ export default defineEventHandler(async (event) => {
     }
 
     // POST to your email server's HTTP API
-    const response = await $fetch('https://email.spencerfrost.ca/api/portfolio/contact', {
-      method: 'POST',
-      body: { name, email, message },
-    })
+    const response = await $fetch(
+      'https://email.spencerfrost.ca/api/portfolio/contact',
+      {
+        method: 'POST',
+        body: { name, email, message },
+      }
+    )
 
     return { success: true, response }
   } catch (error: any) {

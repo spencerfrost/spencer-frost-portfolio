@@ -56,7 +56,6 @@ export default defineContentConfig({
           })
         ),
         targetCareer: z.string().optional(),
-
       }),
     }),
     spencerPlus: defineCollection({

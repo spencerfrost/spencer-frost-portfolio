@@ -1,5 +1,5 @@
 <template>
-  <footer class="border-border md:mt-12 border-t py-6 bg-card">
+  <footer class="border-border border-t bg-card py-6 md:mt-12">
     <div class="container mx-auto px-4">
       <div class="flex flex-col items-center justify-between md:flex-row">
         <div class="mb-4 md:mb-0">
@@ -52,11 +52,7 @@
               <path
                 d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
               />
-              <rect
-width="4"
-height="12"
-x="2"
-y="9" />
+              <rect width="4" height="12" x="2" y="9" />
               <circle cx="4" cy="4" r="2" />
             </svg>
           </a>

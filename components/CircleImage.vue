@@ -2,9 +2,12 @@
   <img
     :src="src"
     :alt="alt"
-    :class="[`rounded-full aspect-square border-${color}`, sizeClasses, className]"
+    :class="[
+      `aspect-square rounded-full border-${color}`,
+      sizeClasses,
+      className,
+    ]"
   />
-
 </template>
 
 <script lang="ts" setup>
@@ -22,12 +25,7 @@ const props = defineProps({
     type: String,
     default: 'medium',
     validator(value: string) {
-      return [
-        'xs',
-        'sm',
-        'md',
-        'lg',
-      ].includes(value)
+      return ['xs', 'sm', 'md', 'lg'].includes(value)
     },
   },
   color: {
@@ -69,8 +67,8 @@ const sizeClasses = computed(() => {
     case 'lg':
       return 'border-8 h-48 w-48 sm:h-64 sm:w-64 md:h-72 md:w-72 lg:h-80 lg:w-80 xl:h-96 xl:w-96'
   }
-  // border-rosewater border-flamingo border-pink border-mauve border-red 
-  // border-maroon border-peach border-yellow border-green border-teal 
+  // border-rosewater border-flamingo border-pink border-mauve border-red
+  // border-maroon border-peach border-yellow border-green border-teal
   // border-sky border-sapphire border-blue border-lavender
 })
 </script>

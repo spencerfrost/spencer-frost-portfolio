@@ -4,9 +4,9 @@
       <CardTitle>Theme Switcher</CardTitle>
       <CardDescription>Select your preferred theme.</CardDescription>
     </CardHeader>
-    <CardContent class="flex flex-col gap-4 justify-center">
+    <CardContent class="flex flex-col justify-center gap-4">
       <ThemeSelector />
-      <p class="text-xs text-muted-foreground text-center">
+      <p class="text-center text-xs text-muted-foreground">
         Click on a theme to select it.
       </p>
     </CardContent>
@@ -21,5 +21,5 @@
 <script setup lang="ts">
 defineEmits<{
   close: []
-}>();
+}>()
 </script>

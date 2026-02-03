@@ -7,8 +7,8 @@ module.exports = {
       instances: 'max',
       env: {
         NODE_ENV: 'production',
-        PORT: 3032
-      }
-    }
-  ]
+        PORT: 3032,
+      },
+    },
+  ],
 }

@@ -30,22 +30,23 @@
   "professionalExperience": {
     "title": "Professional Experience",
     "jobs": [
-    {
-      "role": "Vue.js Front-End Developer (First Role)",
-      "points": [
-        "Initially focused on core frontend development using Vue.js.",
-        "Stepped into an interim lead developer role during a period of transition."
-      ]
-    },
-    {
-      "role": "UI/Full-Stack Developer (Second Role)",
-      "points": [
-        "Began as a dedicated frontend developer, successfully building a comprehensive component library.",
-        "Collaborated closely on a complex feature involving a sports bracketing system.",
-        "Later transitioned to full-stack tasks."
-      ]
-    }
-  ]},
+      {
+        "role": "Vue.js Front-End Developer (First Role)",
+        "points": [
+          "Initially focused on core frontend development using Vue.js.",
+          "Stepped into an interim lead developer role during a period of transition."
+        ]
+      },
+      {
+        "role": "UI/Full-Stack Developer (Second Role)",
+        "points": [
+          "Began as a dedicated frontend developer, successfully building a comprehensive component library.",
+          "Collaborated closely on a complex feature involving a sports bracketing system.",
+          "Later transitioned to full-stack tasks."
+        ]
+      }
+    ]
+  },
   "careerBreak": {
     "title": "The Pivotal \"Career Break\"",
     "desc": "Following a period of intense professional challenges and personal focus on mental health, Spencer took an intentional break from traditional employment (approx. 1.5-2 years). This time was strategically utilized as a period of intensive self-directed learning and practical skill acquisition, transforming existing knowledge and adding significant new areas of expertise. This period was marked by:",
@@ -71,16 +72,11 @@
     },
     {
       "title": "Backend Development (Python/Flask)",
-      "points": [
-        "RESTful API Development",
-        "Core Backend Logic Implementation"
-      ]
+      "points": ["RESTful API Development", "Core Backend Logic Implementation"]
     },
     {
       "title": "AI/ML Integration",
-      "points": [
-        "Integration of Demucs (PyTorch-based) AI model"
-      ]
+      "points": ["Integration of Demucs (PyTorch-based) AI model"]
     },
     {
       "title": "DevOps & Infrastructure Management (\"Spencer Plus\")",

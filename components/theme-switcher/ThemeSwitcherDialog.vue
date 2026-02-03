@@ -8,14 +8,14 @@
         <Button v-else>Open Theme Switcher</Button>
       </template>
     </DialogTrigger>
-    <DialogContent class="p-0 border-none h-64 w-max-screen sm:w-128">
+    <DialogContent class="w-max-screen sm:w-128 h-64 border-none p-0">
       <ThemeSwitcher class="flex flex-col gap-4 p-4" />
     </DialogContent>
   </Dialog>
 </template>
 
 <script lang="ts" setup>
-  defineProps<{
-    icon?: boolean
-  }>();
+defineProps<{
+  icon?: boolean
+}>()
 </script>

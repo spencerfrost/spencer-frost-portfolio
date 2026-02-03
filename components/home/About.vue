@@ -1,6 +1,6 @@
 <template>
   <section class="relative mx-auto flex flex-col px-4 lg:container md:flex-row">
-    <div class="flex flex-0 items-center justify-center px-4 md:px-0">
+    <div class="flex-0 flex items-center justify-center px-4 md:px-0">
       <CircleImage
         size="lg"
         color="sapphire"

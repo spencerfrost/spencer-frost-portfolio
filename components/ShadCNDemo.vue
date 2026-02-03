@@ -95,9 +95,7 @@ const carouselItems = ref([
 
 <template>
   <div class="container mx-auto space-y-8 p-4">
-    <h1 class="mb-6">
-      Shadcn/Vue Component Showcase
-    </h1>
+    <h1 class="mb-6">Shadcn/Vue Component Showcase</h1>
 
     <Toaster />
 
