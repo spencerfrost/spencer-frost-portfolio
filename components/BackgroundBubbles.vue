@@ -97,11 +97,11 @@ onMounted(async () => {
           scale: 1.15,
           opacity: bubble.opacity,
           rotate: bubble.rotation,
-          duration: 0.4,
+          duration: 0.6,
           ease: 'elastic.out(1, 0.5)',
         }
       )
-      tl.to(el, { scale: 1, duration: 0.2, ease: 'elastic.out(1, 0.5)' })
+      tl.to(el, { scale: 1, duration: 0.3, ease: 'elastic.out(1, 0.5)' })
     } else {
       // Ensure initial state is correct for SSR/hydration
       gsap.set(el, {
@@ -114,7 +114,7 @@ onMounted(async () => {
       scale: 1.3,
       opacity: 0,
       rotate: bubble.rotation + (Math.random() - 0.5) * 20,
-      duration: 0.25,
+      duration: 0.4,
       ease: 'back.in(2)',
     })
   })
