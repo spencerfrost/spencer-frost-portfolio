@@ -1,5 +1,5 @@
 <template>
-  <div class="container mx-auto py-8" v-if="data">
+  <div class="container mx-auto px-4 py-8" v-if="data">
     <WipBanner />
     <AboutIntroduction :data="data" />
     <!-- <AboutJourney :data="data" />
@@ -33,7 +33,3 @@ useHead({
   ],
 })
 </script>
-
-<style scoped>
-/* Scoped styles can be added here if needed, but Tailwind utilities should suffice */
-</style>

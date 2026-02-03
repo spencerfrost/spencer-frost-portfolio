@@ -114,8 +114,20 @@ const route = useRoute()
 const { data: project, error } = await useAsyncData(route.path, () => {
   return queryCollection('projects').where('slug', '=', route.params.id).first()
 })
-</script>
 
-<style scoped>
-/* Add any page-specific styles if necessary */
-</style>
+useHead({
+  title: computed(() =>
+    project.value
+      ? `${project.value.title} - Spencer Frost`
+      : 'Project - Spencer Frost'
+  ),
+  meta: [
+    {
+      name: 'description',
+      content: computed(
+        () => project.value?.longDescription || project.value?.description || ''
+      ),
+    },
+  ],
+})
+</script>

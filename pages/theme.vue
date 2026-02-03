@@ -1,5 +1,5 @@
 <template>
-  <div class="container mx-auto flex flex-col gap-4 py-8">
+  <div class="container mx-auto flex flex-col gap-4 px-4 py-8">
     <h1 class="text-3xl font-bold">Theme Demo Page</h1>
     <ThemeSwitcherCard />
 
@@ -58,4 +58,15 @@
   </div>
 </template>
 
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+useHead({
+  title: 'Theme Demo - Spencer Frost',
+  meta: [
+    {
+      name: 'description',
+      content:
+        'Explore the Catppuccin theme colors and UI components used across the Spencer Frost portfolio.',
+    },
+  ],
+})
+</script>
