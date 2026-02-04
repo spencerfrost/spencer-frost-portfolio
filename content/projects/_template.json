@@ -1,0 +1,45 @@
+{
+  "title": "Project Title",
+  "slug": "project-slug",
+  "description": "A brief one-sentence description of the project that appears in project cards and listings.",
+  "longDescription": "A more detailed description of the project, its purpose, and what makes it unique. This appears on the project detail page and can be 2-3 sentences.",
+  "liveUrl": "",
+  "repoUrl": "",
+  "tech": [
+    "Technology 1",
+    "Technology 2",
+    "Technology 3"
+  ],
+  "coverImage": "/images/projects/project-slug/cover.png",
+  "screenshots": [
+    "/images/projects/project-slug/screenshot1.png",
+    "/images/projects/project-slug/screenshot2.png"
+  ],
+  "goals": "Describe the main goals and objectives of this project. What problem were you trying to solve? What did you aim to achieve?",
+  "role": [
+    "Your Role (e.g., Sole Developer, Frontend Developer, Full-Stack Developer)"
+  ],
+  "techStack": "A detailed description of the technical stack used, including frameworks, libraries, and tools. Expand on the 'tech' array with more context.",
+  "features": [
+    {
+      "title": "Feature 1 Name",
+      "description": "Description of what this feature does and why it's important."
+    },
+    {
+      "title": "Feature 2 Name",
+      "description": "Description of what this feature does and why it's important."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Describe a technical challenge you faced during development",
+      "solution": "Explain how you solved this challenge and what you learned from it."
+    },
+    {
+      "challenge": "Another challenge you encountered",
+      "solution": "The solution you implemented to overcome this challenge."
+    }
+  ],
+  "learnings": "Reflect on what you learned from this project. What skills did you develop? What insights did you gain about development, architecture, or problem-solving?",
+  "opensource": false
+}

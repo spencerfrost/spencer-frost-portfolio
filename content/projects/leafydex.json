@@ -1,0 +1,74 @@
+{
+  "title": "Leafydex",
+  "slug": "leafydex",
+  "description": "Personal plant collection manager with species knowledge base, care tracking, and soil recipe system.",
+  "longDescription": "Leafydex is a comprehensive plant management application that helps users catalog their personal plant collections, track care routines, and maintain detailed maintenance logs. It combines a global species knowledge base with personalized care instructions and a flexible soil recipe system.",
+  "liveUrl": "",
+  "repoUrl": "",
+  "tech": [
+    "React 19",
+    "TypeScript",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Docker",
+    "Tailwind CSS v4",
+    "shadcn/ui"
+  ],
+  "coverImage": "/images/projects/leafydex/cover.png",
+  "screenshots": [
+    "/images/projects/leafydex/screenshot1.png",
+    "/images/projects/leafydex/screenshot2.png"
+  ],
+  "goals": "Create a flexible, production-ready plant management system that works seamlessly in both containerized production environments and local development setups. Provide an intuitive interface for tracking plant care routines while maintaining a robust species knowledge base that can be enriched through external APIs.",
+  "role": [
+    "Full-Stack Developer"
+  ],
+  "techStack": "Built with React 19 and TypeScript (strict mode) on the frontend using Vite as the build tool, Tailwind CSS v4 for styling, and shadcn/ui for component primitives. The backend uses Node.js with Express in CommonJS modules, featuring dual database support (PostgreSQL for production with Knex migrations, SQLite for local development and testing). Authentication is handled via JWT Bearer tokens with bcrypt password hashing. The entire stack can be orchestrated with Docker Compose for production deployment or run locally for rapid development.",
+  "features": [
+    {
+      "title": "Dual Database Architecture",
+      "description": "Supports both PostgreSQL (production/Docker) and SQLite (local dev/testing) through a custom database abstraction layer with automatic query placeholder conversion, enabling flexible development workflows."
+    },
+    {
+      "title": "Species Knowledge Base",
+      "description": "Global plant species catalog with GBIF and Perenual API integration, external API response caching, and background enrichment job queue for automated data updates."
+    },
+    {
+      "title": "Hierarchical Care System",
+      "description": "Species-level care templates with optional plant-level overrides that merge at the field level, allowing users to customize care instructions for individual plants while maintaining sensible defaults."
+    },
+    {
+      "title": "Maintenance Tracking",
+      "description": "Comprehensive activity logging for watering, fertilizing, observations, and other plant care tasks, with photo upload support for visual documentation."
+    },
+    {
+      "title": "Soil Recipe Management",
+      "description": "Built-in soil recipe system with predefined mixes stored as static constants, enabling users to track custom substrate compositions for their plants."
+    },
+    {
+      "title": "Role-Based Access Control",
+      "description": "Multi-level authentication system with user roles and permissions, JWT-based session management, and automatic token refresh handling via axios interceptors."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Supporting multiple database backends (PostgreSQL and SQLite) with a single codebase while maintaining query compatibility",
+      "solution": "Implemented a database abstraction layer that automatically converts query placeholders between formats (? → $1, $2 for PostgreSQL) and handles connection pooling differently based on the database type. This allows seamless switching between databases using environment variables."
+    },
+    {
+      "challenge": "Designing a flexible care instruction system that balances defaults with customization",
+      "solution": "Created a hierarchical inheritance model where species templates provide sensible defaults, but users can override specific fields at the plant level. The controller merges these at the field level, ensuring plant-specific overrides take precedence while falling back to species templates for unset values."
+    },
+    {
+      "challenge": "Managing development workflow across Docker containerized and local development environments",
+      "solution": "Structured the project to support both workflows: Docker Compose for production-like PostgreSQL development (requiring container restarts for code changes) and local development with SQLite for fast iteration with nodemon auto-restart. Created helper scripts and clear documentation for both approaches."
+    },
+    {
+      "challenge": "Maintaining type safety across frontend-backend boundaries with strict TypeScript",
+      "solution": "Established comprehensive type definitions organized by domain (models, API, forms, hooks, context) with strict TypeScript configuration enforcing import type for type-only imports and eliminating implicit any. Created typed API service layer with generic typing for consistent request/response handling."
+    }
+  ],
+  "learnings": "This project deepened my understanding of database abstraction patterns and the trade-offs between different database systems for development vs. production. I gained valuable experience with Docker Compose orchestration for multi-service applications and learned how to structure projects to support multiple development workflows. The hierarchical care instruction system taught me about designing flexible data models that balance defaults with user customization. Working with React 19, TypeScript strict mode, and modern tooling like Vite reinforced best practices for type-safe frontend architecture. The dual-environment setup also highlighted the importance of developer experience—supporting both containerized and local development significantly improved iteration speed during active development.",
+  "opensource": false
+}

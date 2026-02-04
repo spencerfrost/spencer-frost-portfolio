@@ -1,0 +1,56 @@
+{
+  "title": "Wipe Right",
+  "slug": "wipe-right",
+  "description": "A toilet paper value calculator that helps consumers find the best deals by comparing price per 100 sheets and price per square foot.",
+  "longDescription": "Wipe Right takes the guesswork out of buying toilet paper by providing precise value comparisons across different packages. Users can input product details like price, roll count, sheets per roll, and sheet dimensions to instantly see which option offers the best value, with calculations for both price per 100 sheets and price per square foot.",
+  "liveUrl": "",
+  "repoUrl": "",
+  "tech": [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS v4",
+    "shadcn/ui",
+    "Vitest"
+  ],
+  "coverImage": "/images/projects/wipe-right/cover.png",
+  "screenshots": [
+    "/images/projects/wipe-right/screenshot1.png",
+    "/images/projects/wipe-right/screenshot2.png"
+  ],
+  "goals": "Create a user-friendly tool that empowers shoppers to make informed purchasing decisions by providing accurate, side-by-side value comparisons of toilet paper products. The goal was to eliminate the confusion of comparing packages with different roll counts, sheet counts, and dimensions by standardizing measurements.",
+  "role": [
+    "Full-Stack Developer"
+  ],
+  "techStack": "Built with React 19 and TypeScript for type-safe component development, bundled with Vite for optimal developer experience and build performance. The UI leverages Tailwind CSS v4 for styling and shadcn/ui components (new-york style) for a polished interface. State management uses a custom useLocalStorage hook for persistent product comparisons across sessions. Testing is handled by Vitest, and icons are provided by lucide-react.",
+  "features": [
+    {
+      "title": "Side-by-Side Product Comparison",
+      "description": "Compare multiple toilet paper products simultaneously with real-time calculation updates and automatic winner detection based on price per 100 sheets."
+    },
+    {
+      "title": "Dual Metric Calculations",
+      "description": "Calculates both price per 100 sheets and price per square foot, giving users flexibility to compare based on their preferred metric. Sheet dimensions are converted from inches to feet for accurate square footage calculations."
+    },
+    {
+      "title": "Local Storage Persistence",
+      "description": "Product data is automatically saved to browser local storage, allowing users to return to their comparisons later without re-entering information."
+    },
+    {
+      "title": "Real-Time Winner Detection",
+      "description": "Automatically highlights the best value option when two or more valid products are entered, making it instantly clear which product offers the lowest price per 100 sheets."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Ensuring 100% calculation accuracy across different unit conversions",
+      "solution": "Implemented pure calculation functions with comprehensive test coverage in calculations.ts. Sheet dimensions are carefully converted from inches to feet (divided by 12) for square footage calculations, and all formulas were validated against manual calculations."
+    },
+    {
+      "challenge": "Managing persistent state while maintaining real-time UI updates",
+      "solution": "Created a generic useLocalStorage hook that combines React state management with browser persistence. The hook synchronizes state changes with localStorage while maintaining the reactivity needed for instant calculation updates across all product cards."
+    }
+  ],
+  "learnings": "This project reinforced the importance of separating business logic from UI components, with pure calculation functions that are easy to test and maintain. Working with React 19's latest features and Tailwind v4 provided insights into modern frontend development patterns. The project also highlighted the value of TypeScript interfaces for maintaining data integrity across the application.",
+  "opensource": false
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Plex Wrapped 2025",
+  "slug": "plex-wrapped",
+  "description": "A Spotify Wrapped-style application that displays your Plex watch statistics for 2025 in an interactive story format.",
+  "longDescription": "Plex Wrapped brings the year-in-review experience to Plex users by aggregating their 2025 viewing statistics from Tautulli into beautiful, shareable story cards. Users authenticate with Plex OAuth, swipe through animated insights about their watch time, top movies, favorite genres, and binge days, then download a summary image to share their viewing habits with friends.",
+  "liveUrl": "",
+  "repoUrl": "",
+  "tech": [
+    "React 19",
+    "Vite",
+    "Tailwind CSS 4",
+    "Framer Motion",
+    "Node.js",
+    "Express 4",
+    "Plex OAuth",
+    "Tautulli API"
+  ],
+  "coverImage": "/images/projects/plex-wrapped/cover.png",
+  "screenshots": [
+    "/images/projects/plex-wrapped/screenshot1.png",
+    "/images/projects/plex-wrapped/screenshot2.png"
+  ],
+  "goals": "Create an engaging, Spotify Wrapped-style year-in-review experience for Plex users that makes viewing statistics fun and shareable. The goal was to build a mobile-first, story-based interface that authenticates securely with Plex, aggregates data from Tautulli, and presents personalized insights with smooth animations and beautiful design.",
+  "role": [
+    "Full-Stack Developer"
+  ],
+  "techStack": "The frontend uses React 19 with functional components and hooks, built with Vite for fast development. Tailwind CSS 4 provides utility-first styling, while Framer Motion handles smooth page transitions and animations. The backend runs on Node.js with Express 4 using ES modules, implementing Plex's OAuth PIN flow for authentication and integrating with the Tautulli API to fetch watch history. The app includes 51 backend tests written with Vitest, uses html2canvas for image export, and features a three-layer architecture (routes → services → external APIs) with localStorage persistence for auth state.",
+  "features": [
+    {
+      "title": "Plex OAuth Authentication",
+      "description": "Secure sign-in using Plex's OAuth PIN flow, with localStorage persistence to maintain user sessions across visits."
+    },
+    {
+      "title": "Interactive Story Cards",
+      "description": "Swipeable story format inspired by Instagram Stories, allowing users to tap left/right or use arrow keys to navigate through their stats."
+    },
+    {
+      "title": "Smooth Animations",
+      "description": "Framer Motion powers beautiful transitions between cards with initial/animate/exit patterns for a polished user experience."
+    },
+    {
+      "title": "Personalized Statistics",
+      "description": "Displays total watch time with fun comparisons, top movie and TV show, favorite genre with viewing vibe, and binge day analysis—all filtered for 2025 data."
+    },
+    {
+      "title": "Shareable Summary",
+      "description": "Download your stats as a styled image using html2canvas, perfect for sharing on social media to show off your viewing habits."
+    },
+    {
+      "title": "Mobile-First Design",
+      "description": "Responsive interface optimized for mobile devices with touch navigation and portrait-oriented card layouts."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Tautulli API Filtering Limitations",
+      "solution": "Tautulli's get_history endpoint doesn't support after/before timestamp parameters, so I had to fetch all watch history and filter client-side using timestamp comparisons (YEAR_2025_START and YEAR_2025_END constants) to isolate 2025 data."
+    },
+    {
+      "challenge": "ES Module Environment Variable Hoisting",
+      "solution": "Direct assignment of process.env values at module load time resulted in undefined values due to ES module hoisting. Solved this by wrapping environment variables in getter functions that access process.env at runtime instead of module initialization."
+    },
+    {
+      "challenge": "React useEffect Infinite Loops",
+      "solution": "Initial implementation caused infinite fetch loops when stats fetching failed. Fixed by including error state in both the conditional check AND the dependency array, preventing re-fetches when errors occur."
+    },
+    {
+      "challenge": "Conditional Card Rendering",
+      "solution": "Needed to skip the Top Movie card if the user didn't have enough data (playCount < 3) without leaving blank pages. Implemented array filtering with .filter(Boolean) to remove falsy conditional elements from the cards array."
+    },
+    {
+      "challenge": "Plex OAuth PIN Flow Integration",
+      "solution": "Implemented a polling mechanism to check PIN status every 1000ms, managing state for PIN creation, user authorization, and token exchange, with proper cleanup on component unmount to prevent memory leaks."
+    }
+  ],
+  "learnings": "This project deepened my understanding of OAuth flows, specifically Plex's PIN-based authentication system. I learned important lessons about ES module behavior and the timing of environment variable access in Node.js. Working with external APIs that have limitations (like Tautulli's lack of filtering) taught me to design flexible client-side solutions. I also gained experience preventing common React pitfalls like useEffect loops through careful dependency management. The project reinforced the importance of comprehensive testing—writing 51 backend tests helped catch edge cases early. Finally, building a story-based UI with Framer Motion improved my skills in creating smooth, delightful user experiences with complex animation sequences.",
+  "opensource": true
+}

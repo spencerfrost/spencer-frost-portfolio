@@ -1,0 +1,91 @@
+{
+  "title": "NomNoms Recipe Manager",
+  "slug": "nomnoms",
+  "description": "A modern recipe management app with intelligent ingredient scaling, user authentication, and personal recipe collections.",
+  "longDescription": "NomNoms is a comprehensive personal cooking companion built with Next.js 15 and PostgreSQL. It helps home cooks organize recipes, scale ingredients intelligently with automatic unit conversion, and manage their personal recipe collections. The app features secure authentication, public/private recipe visibility, and a mobile-responsive design optimized for kitchen use.",
+  "liveUrl": "",
+  "repoUrl": "",
+  "tech": [
+    "Next.js 15",
+    "React 19",
+    "TypeScript",
+    "PostgreSQL",
+    "Prisma ORM",
+    "NextAuth.js",
+    "Tailwind CSS",
+    "shadcn/ui"
+  ],
+  "coverImage": "/images/projects/nomnoms/cover.png",
+  "screenshots": [
+    "/images/projects/nomnoms/screenshot1.png",
+    "/images/projects/nomnoms/screenshot2.png",
+    "/images/projects/nomnoms/screenshot3.png"
+  ],
+  "goals": "The primary goal was to create a practical cooking companion that solves real problems home cooks face: managing recipe collections, scaling recipes for different servings, and accessing recipes on mobile devices while cooking. The project aimed to move beyond simple recipe storage by implementing intelligent ingredient scaling with automatic unit conversion (fractions to decimals), secure user authentication, and a clean, distraction-free interface optimized for kitchen use.",
+  "role": [
+    "Full-Stack Developer"
+  ],
+  "techStack": "Built on Next.js 15 with App Router and React 19, leveraging React Server Components for optimal performance. PostgreSQL serves as the database with Prisma ORM for type-safe database access and migrations. NextAuth.js handles authentication with JWT sessions and credential-based login using bcryptjs for password hashing. The frontend uses Tailwind CSS v4 with shadcn/ui components (New York style) for a consistent, modern design system. Additional features include infinite scroll pagination with SWR for client-side caching, cheerio for recipe URL parsing, and Lucide React for iconography. The entire stack is TypeScript with strict type checking, managed with pnpm, and tested using Jest with React Testing Library.",
+  "features": [
+    {
+      "title": "Intelligent Recipe Scaling",
+      "description": "Automatically scale recipe ingredients by any multiplier with smart unit conversion. The system handles fractions (1/2, 2 1/3), decimals, and converts between them seamlessly for readable display."
+    },
+    {
+      "title": "User Authentication & Privacy",
+      "description": "Secure authentication system with NextAuth.js supporting email/password login. Users can mark recipes as public or private, with middleware-protected routes ensuring only authenticated users can create or edit recipes."
+    },
+    {
+      "title": "Recipe Import from URLs",
+      "description": "Import recipes directly from cooking websites by URL. The app parses HTML content using cheerio to extract recipe details, ingredients, and instructions automatically."
+    },
+    {
+      "title": "Advanced Search & Filtering",
+      "description": "Search recipes by title, description, ingredients, or tags. Tag-based filtering helps find recipes by dietary preferences (vegetarian, gluten-free) or meal type (dessert, quick meals)."
+    },
+    {
+      "title": "Infinite Scroll Pagination",
+      "description": "Efficient cursor-based pagination with infinite scroll for browsing large recipe collections. Uses SWR for optimistic updates and caching, with loading states and end-of-results indicators."
+    },
+    {
+      "title": "Mobile-Responsive Design",
+      "description": "Fully responsive interface optimized for mobile devices, making it practical to use while cooking in the kitchen. Clean, distraction-free recipe display with large touch targets."
+    },
+    {
+      "title": "Personal Recipe Management",
+      "description": "Create, edit, and organize personal recipes with rich metadata including prep time, cook time, yield, and custom tags. Upload recipe images and manage visibility settings."
+    },
+    {
+      "title": "Dark Mode Support",
+      "description": "Full dark mode implementation using next-themes, allowing users to choose their preferred theme for comfortable viewing in any lighting condition."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Database Migration from JSON to PostgreSQL",
+      "solution": "Migrated from file-based JSON storage to PostgreSQL while maintaining backward compatibility. Implemented Prisma ORM with carefully designed schema including proper indexes for cursor-based pagination. Created migration scripts to preserve existing recipe data and implemented a dual-layer architecture separating database access (lib/*-db.ts) from client-safe utilities."
+    },
+    {
+      "challenge": "Intelligent Ingredient Scaling with Unit Conversion",
+      "solution": "Built a robust parsing system that handles various fraction formats (1/2, 2 1/3, decimals) and converts them to decimal numbers for calculations. Implemented reverse conversion to display scaled amounts as human-readable fractions. The system required careful handling of edge cases like whole numbers, mixed fractions, and decimal precision."
+    },
+    {
+      "challenge": "Server Component vs Client Component Architecture",
+      "solution": "Navigated Next.js 15's React Server Components paradigm by carefully separating server and client concerns. Created dedicated client-side utilities (lib/client-recipes.ts) separate from database access layers. Implemented proper authentication checks using both server-side session access (getServerSession) and client-side hooks (useSession) with appropriate loading states."
+    },
+    {
+      "challenge": "Middleware-Based Route Protection",
+      "solution": "Implemented Next.js middleware to protect both API routes and pages without duplicating authentication logic. Used next-auth/jwt's getToken() for efficient token validation in middleware. Configured proper matchers to protect write operations (POST/PUT/DELETE) while allowing public read access, balancing security with user experience."
+    },
+    {
+      "challenge": "Type Safety Across API Boundaries",
+      "solution": "Leveraged TypeScript throughout the stack with shared type definitions for Recipe, Ingredient, and User models. Extended NextAuth's type definitions to include custom session properties (user.id, user.role). Prisma's type generation ensured database types matched TypeScript interfaces, catching type mismatches at compile time."
+    },
+    {
+      "challenge": "Recipe Visibility and Authorization",
+      "solution": "Implemented a visibility system where recipes can be public or private, with database-level filtering ensuring users can only access recipes they're authorized to view. Created reusable patterns in lib/recipes-db.ts that check both recipe ownership and visibility status before returning results, preventing unauthorized access at the data layer."
+    }
+  ],
+  "learnings": "This project deepened my understanding of Next.js 15's App Router and React Server Components, particularly the architectural decisions around when to use server vs client components. I gained experience with Prisma ORM for type-safe database operations and learned the importance of proper indexing for pagination performance. Implementing NextAuth.js taught me about JWT session management and middleware-based authorization patterns. The ingredient scaling feature required thinking through algorithmic challenges around fraction parsing and decimal conversion, strengthening my problem-solving skills. I also learned to balance feature complexity with maintainability—keeping the codebase focused on current needs while designing for future extensibility (meal planning, collections) without over-engineering. The migration from JSON to PostgreSQL reinforced the importance of planning data models carefully and using proper abstraction layers to separate concerns.",
+  "opensource": true
+}
