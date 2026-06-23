@@ -1,18 +1,31 @@
 <template>
   <div class="container mx-auto px-4 py-8" v-if="data">
-    <WipBanner />
+    <!-- Introduction Section (existing) -->
     <AboutIntroduction :data="data" />
-    <!-- <AboutJourney :data="data" />
-    <AboutSkillsPassions :data="data" />
-    <AboutPersonal :data="data" />
-    <AboutOutro :data="data" /> -->
+
+    <!-- Education & Target Career Section -->
+    <AboutEducationCareer :data="data" />
+    <Separator class="my-8 bg-mantle md:my-12" />
+
+    <!-- Philosophy & Work Style Section -->
+    <AboutPhilosophyWorkStyle :data="data" />
+    <Separator class="my-8 bg-mantle md:my-12" />
+
+    <!-- Skills & Technical Depth Section -->
+    <AboutSkillsTechnical :data="data" />
+    <Separator class="my-8 bg-mantle md:my-12" />
+
+    <!-- Professional Experience & Career Break Section -->
+    <AboutExperienceJourney :data="data" />
   </div>
+
   <Alert v-else variant="destructive" class="mt-4">
     <AlertTitle>Error</AlertTitle>
     <AlertDescription>
       There was an error loading the data for this page. Please try again later.
     </AlertDescription>
   </Alert>
+
   <BackgroundBubbles />
 </template>
 
