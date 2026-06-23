@@ -74,14 +74,17 @@ export default defineContentConfig({
     }),
     projects: defineCollection({
       type: 'data',
-      source: 'projects/**.json',
+      source: {
+        include: 'projects/**.json',
+        exclude: ['**/_*']
+      },
       schema: z.object({
         title: z.string(),
         slug: z.string(),
         description: z.string(),
         longDescription: z.string(),
-        liveUrl: z.string().url().optional(),
-        repoUrl: z.string().url().optional(),
+        liveUrl: z.union([z.string().url(), z.literal('')]).optional(),
+        repoUrl: z.union([z.string().url(), z.literal('')]).optional(),
         tech: z.array(z.string()),
         coverImage: z.string(),
         screenshots: z.array(z.string()),
@@ -101,7 +104,7 @@ export default defineContentConfig({
           })
         ),
         learnings: z.string(),
-        openSource: z.boolean(),
+        opensource: z.boolean(),
       }),
     }),
   },
