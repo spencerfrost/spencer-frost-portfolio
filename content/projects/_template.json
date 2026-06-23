@@ -5,11 +5,7 @@
   "longDescription": "A more detailed description of the project, its purpose, and what makes it unique. This appears on the project detail page and can be 2-3 sentences.",
   "liveUrl": "",
   "repoUrl": "",
-  "tech": [
-    "Technology 1",
-    "Technology 2",
-    "Technology 3"
-  ],
+  "tech": ["Technology 1", "Technology 2", "Technology 3"],
   "coverImage": "/images/projects/project-slug/cover.png",
   "screenshots": [
     "/images/projects/project-slug/screenshot1.png",

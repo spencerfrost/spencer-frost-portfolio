@@ -21,9 +21,7 @@
     "/images/projects/plex-wrapped/screenshot2.png"
   ],
   "goals": "Create an engaging, Spotify Wrapped-style year-in-review experience for Plex users that makes viewing statistics fun and shareable. The goal was to build a mobile-first, story-based interface that authenticates securely with Plex, aggregates data from Tautulli, and presents personalized insights with smooth animations and beautiful design.",
-  "role": [
-    "Full-Stack Developer"
-  ],
+  "role": ["Full-Stack Developer"],
   "techStack": "The frontend uses React 19 with functional components and hooks, built with Vite for fast development. Tailwind CSS 4 provides utility-first styling, while Framer Motion handles smooth page transitions and animations. The backend runs on Node.js with Express 4 using ES modules, implementing Plex's OAuth PIN flow for authentication and integrating with the Tautulli API to fetch watch history. The app includes 51 backend tests written with Vitest, uses html2canvas for image export, and features a three-layer architecture (routes → services → external APIs) with localStorage persistence for auth state.",
   "features": [
     {

@@ -19,9 +19,7 @@
     "/images/projects/wipe-right/screenshot2.png"
   ],
   "goals": "Create a user-friendly tool that empowers shoppers to make informed purchasing decisions by providing accurate, side-by-side value comparisons of toilet paper products. The goal was to eliminate the confusion of comparing packages with different roll counts, sheet counts, and dimensions by standardizing measurements.",
-  "role": [
-    "Full-Stack Developer"
-  ],
+  "role": ["Full-Stack Developer"],
   "techStack": "Built with React 19 and TypeScript for type-safe component development, bundled with Vite for optimal developer experience and build performance. The UI leverages Tailwind CSS v4 for styling and shadcn/ui components (new-york style) for a polished interface. State management uses a custom useLocalStorage hook for persistent product comparisons across sessions. Testing is handled by Vitest, and icons are provided by lucide-react.",
   "features": [
     {

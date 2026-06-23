@@ -21,9 +21,7 @@
     "/images/projects/leafydex/screenshot2.png"
   ],
   "goals": "Create a flexible, production-ready plant management system that works seamlessly in both containerized production environments and local development setups. Provide an intuitive interface for tracking plant care routines while maintaining a robust species knowledge base that can be enriched through external APIs.",
-  "role": [
-    "Full-Stack Developer"
-  ],
+  "role": ["Full-Stack Developer"],
   "techStack": "Built with React 19 and TypeScript (strict mode) on the frontend using Vite as the build tool, Tailwind CSS v4 for styling, and shadcn/ui for component primitives. The backend uses Node.js with Express in CommonJS modules, featuring dual database support (PostgreSQL for production with Knex migrations, SQLite for local development and testing). Authentication is handled via JWT Bearer tokens with bcrypt password hashing. The entire stack can be orchestrated with Docker Compose for production deployment or run locally for rapid development.",
   "features": [
     {
