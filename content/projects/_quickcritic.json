@@ -1,35 +1,53 @@
 {
-  "title": "QuickCritic",
-  "slug": "quickcritic",
-  "description": "A React application that fetches movie and TV show ratings from an API.",
-  "longDescription": "QuickCritic is a web app for quickly checking movie and TV show ratings. Built with React and TypeScript. Lorem ipsum dolor sit amet.",
-  "liveUrl": "https://tmdb.mrspinn.ca/",
-  "repoUrl": "",
+  "title": "Marquee",
+  "slug": "marquee",
+  "description": "A high-performance, ad-free alternative for movie and TV show discovery, powered by the TMDB API.",
+  "longDescription": "Marquee is a clean, minimalist web application designed to bypass the bloated interfaces of traditional media tracking sites. It provides a lightning-fast discovery experience, detailed media insights, and unique analytical features like episode rating heatmaps[cite: 1, 2].",
+  "liveUrl": "https://marquee.mrspinn.ca/",
+  "repoUrl": "https://github.com/your-username/tmdb-movie-tv-fetcher",
   "tech": [
     "React",
     "TypeScript",
     "Tailwind CSS",
-    "RESTful API Integration",
+    "TMDB API",
     "CircleCI",
-    "Nginx"
+    "shadcn/ui"
   ],
-  "coverImage": "/images/projects/quick-critic.png",
-  "screenshots": ["/images/projects/quick-critic/screenshot1.png"],
-  "goals": "To make it easy to find ratings for movies and TV shows. Lorem ipsum.",
-  "role": ["Full-Stack Developer"],
-  "techStack": "React, TypeScript, Tailwind CSS, RESTful API, CircleCI, Nginx.",
+  "coverImage": "/images/projects/marquee.png",
+  "screenshots": [
+    "/images/projects/marquee/screenshot1.png",
+    "/images/projects/marquee/screenshot2.png",
+    "/images/projects/marquee/screenshot3.png",
+    "/images/projects/marquee/screenshot4.png",
+    "/images/projects/marquee/screenshot5.png"
+  ],
+  "goals": "To provide a distraction-free, efficient user interface for browsing and analyzing movie and TV metadata without the clutter of sponsored content or advertisements.",
+  "role": ["Frontend Developer"],
+  "techStack": "React, TypeScript, Tailwind CSS, TMDB API, shadcn/ui, Lucide React, CircleCI.",
   "features": [
     {
-      "title": "Ratings Search",
-      "description": "Search for movies and TV shows and view ratings."
+      "title": "Media Discovery Grid",
+      "description": "Responsive poster grid with search, year filtering, and minimum rating controls[cite: 1]."
+    },
+    {
+      "title": "Episode Rating Heatmap",
+      "description": "Visualizes TV show rating trajectories across all seasons, allowing one-click navigation to specific episodes."
+    },
+    {
+      "title": "Deep-Dive Detail Views",
+      "description": "Comprehensive pages for movies, TV shows, cast/crew, and episodes, including integrated image galleries and external links to Seerr/Overseerr[cite: 1, 3, 4, 5, 6]."
     }
   ],
   "challenges": [
     {
-      "challenge": "Integrating with third-party APIs",
-      "solution": "Handled API rate limits and errors gracefully. Lorem ipsum."
+      "challenge": "UI/UX consistency across complex media types",
+      "solution": "Implemented a standardized `DetailContainer` pattern and shared components like `CastAndCrew` and `ScoreRing` to maintain a cohesive dark-themed aesthetic[cite: 1, 10]."
+    },
+    {
+      "challenge": "Efficiently handling multi-step asynchronous data",
+      "solution": "Centralized API logic in `api_2.ts` with explicit type safety via `types_2.ts` to manage loading, error, and success states across deeply nested detail views[cite: 1, 9, 10]."
     }
   ],
-  "learnings": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "opensource": false
+  "learnings": "Developed advanced proficiency in React hook composition for data fetching, implemented responsive design patterns using Tailwind CSS, and optimized PWA accessibility for mobile users[cite: 1, 10].",
+  "opensource": true
 }
