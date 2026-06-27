@@ -25,7 +25,7 @@
             <!-- Image Section -->
             <div class="w-full md:w-1/2">
               <NuxtLink
-                :href="`/projects/${project.slug}`"
+                :to="{ path: '/projects', query: { project: project.slug } }"
                 class="block h-full"
               >
                 <img
@@ -89,7 +89,7 @@
 
               <!-- CTA Buttons -->
               <div class="flex flex-wrap gap-3">
-                <NuxtLink :href="`/projects/${project.slug}`">
+                <NuxtLink :to="{ path: '/projects', query: { project: project.slug } }">
                   <Button
                     size="lg"
                     :class="[
@@ -107,7 +107,7 @@
                 </NuxtLink>
 
                 <NuxtLink
-                  v-if="project.liveUrl"
+                  v-if="hasExternalUrl(project.liveUrl)"
                   :href="project.liveUrl"
                   target="_blank"
                 >
@@ -115,7 +115,7 @@
                 </NuxtLink>
 
                 <NuxtLink
-                  v-if="project.repoUrl"
+                  v-if="hasExternalUrl(project.repoUrl)"
                   :href="project.repoUrl"
                   target="_blank"
                 >
@@ -151,4 +151,6 @@ interface FeaturedHeroProps {
 }
 
 defineProps<FeaturedHeroProps>()
+
+const hasExternalUrl = (url?: string) => Boolean(url?.trim())
 </script>

@@ -15,7 +15,7 @@
               <Card>
                 <NuxtLink
                   as="a"
-                  :href="`/projects/${project.slug}`"
+                  :to="{ path: '/projects', query: { project: project.slug } }"
                   class="block"
                 >
                   <img
@@ -46,17 +46,17 @@
                 <CardFooter
                   class="flex flex-col justify-between gap-2 sm:flex-row"
                 >
-                  <NuxtLink :href="`/projects/${project.slug}`">
+                  <NuxtLink :to="{ path: '/projects', query: { project: project.slug } }">
                     <Button variant="link" class="w-full text-red">
                       Project Page
                     </Button>
                   </NuxtLink>
-                  <NuxtLink :href="project.repoUrl" target="_blank">
+                  <NuxtLink v-if="hasExternalUrl(project.repoUrl)" :href="project.repoUrl" target="_blank">
                     <Button variant="link" class="w-full text-sapphire">
                       View Repo
                     </Button>
                   </NuxtLink>
-                  <NuxtLink :href="project.liveUrl" target="_blank">
+                  <NuxtLink v-if="hasExternalUrl(project.liveUrl)" :href="project.liveUrl" target="_blank">
                     <Button variant="link" class="w-full text-green">
                       Live Demo
                     </Button>
@@ -102,6 +102,10 @@
 </template>
 
 <script setup lang="ts">
+function hasExternalUrl(url?: string): boolean {
+  return Boolean(url?.trim())
+}
+
 const { data: projects } = await useAsyncData('projects-list', () =>
   queryCollection('projects').order('title', 'ASC').all()
 )

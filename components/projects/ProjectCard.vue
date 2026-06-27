@@ -2,7 +2,7 @@
   <Card
     class="group overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
   >
-    <NuxtLink :href="`/projects/${project.slug}`" class="block">
+    <NuxtLink :to="{ path: '/projects', query: { project: project.slug } }" class="block">
       <img
         :src="project.coverImage"
         :alt="`${project.title} cover image`"
@@ -41,12 +41,12 @@
     </CardContent>
 
     <CardFooter class="flex flex-wrap justify-between gap-2">
-      <NuxtLink :href="`/projects/${project.slug}`" class="flex-1">
+      <NuxtLink :to="{ path: '/projects', query: { project: project.slug } }" class="flex-1">
         <Button variant="link" class="w-full text-red"> View Project </Button>
       </NuxtLink>
 
       <NuxtLink
-        v-if="project.liveUrl"
+        v-if="hasExternalUrl(project.liveUrl)"
         :href="project.liveUrl"
         target="_blank"
         class="flex-1"
@@ -55,7 +55,7 @@
       </NuxtLink>
 
       <NuxtLink
-        v-if="project.repoUrl"
+        v-if="hasExternalUrl(project.repoUrl)"
         :href="project.repoUrl"
         target="_blank"
         class="flex-1"
@@ -89,6 +89,8 @@ const props = withDefaults(defineProps<ProjectCardProps>(), {
 const displayTech = computed(() =>
   props.project.tech.slice(0, props.maxTechDisplay)
 )
+
+const hasExternalUrl = (url?: string) => Boolean(url?.trim())
 
 const isComplete = computed(() => {
   const hasContent =
