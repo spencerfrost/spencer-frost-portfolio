@@ -1,0 +1,74 @@
+{
+  "title": "Crafty Q Face Painting",
+  "slug": "crafty-q-face-painting",
+  "description": "Designed and built a single-page marketing site for a face painting business in London, Ontario. Showcases a filterable portfolio, service packages, and a booking inquiry form with email notifications.",
+  "longDescription": "Crafty Q Face Painting is a marketing and booking site built for Roz, a face painting artist with over 20 years of experience serving London, Ontario and the surrounding area. The site presents her work through a category-filterable gallery and a hero slideshow, lays out clear pricing for birthday parties versus corporate and festival events, builds trust with certifications and safety credentials, and converts visitors through a booking form that delivers inquiries straight to her inbox. Built with the Next.js App Router, all page content is driven by typed data modules, so copy, packages, and gallery items can be updated without touching component code.",
+  "liveUrl": "https://craftyqfacepainting.ca",
+  "repoUrl": "https://github.com/spencerfrost/crafty-q",
+  "tech": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "React Server Components",
+    "Server Actions",
+    "Resend",
+    "Vercel Analytics"
+  ],
+  "coverImage": "/images/projects/crafty-q/hero.png",
+  "screenshots": [
+    "/images/projects/crafty-q/hero.png",
+    "/images/projects/crafty-q/portfolio.png",
+    "/images/projects/crafty-q/services.png",
+    "/images/projects/crafty-q/contact.png"
+  ],
+  "goals": "The goal was to give a small local business a fast, polished web presence that turns visitors into booking inquiries. That meant strong local SEO (metadata, sitemap, robots, Open Graph), quick load times on mobile where most party-planning traffic comes from, and a frictionless booking form — while keeping the site simple enough for ongoing content updates through plain data files.",
+  "role": ["Sole Developer (Design & Full-Stack)"],
+  "techStack": "Next.js 16 with the App Router and React 19, using React Server Components for a mostly static, fast-loading page; TypeScript throughout, with all site content (hero, services, gallery, about, contact) defined in typed data modules; Tailwind CSS 4 for styling; a Server Action handling booking form submissions, with Resend delivering formatted email notifications; Vercel Analytics for traffic insight; deployed with PM2 via a custom deploy script.",
+  "features": [
+    {
+      "title": "Filterable Portfolio Gallery",
+      "description": "Browse face painting work by category — animals, fantasy, characters, florals, and FX — with face-centered crops computed via face detection."
+    },
+    {
+      "title": "Hero Slideshow",
+      "description": "Rotating showcase of highlight pieces, with the first slide server-rendered and preloaded as the LCP image for fast first paint."
+    },
+    {
+      "title": "Booking Inquiry Form",
+      "description": "Collects event details (date, location, type, guest count) and emails a formatted booking request via a Server Action and Resend."
+    },
+    {
+      "title": "Services & Pricing",
+      "description": "Clear package tiers for birthday parties alongside custom-quote booth service for festivals and corporate events."
+    },
+    {
+      "title": "Trust & Credentials",
+      "description": "About section highlighting 20+ years of experience, FDA-compliant paints, sanitization protocols, and professional training."
+    },
+    {
+      "title": "Local SEO",
+      "description": "Structured metadata, sitemap, robots rules, and Open Graph images targeting event-planning searches in London, Ontario."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Making a photo-heavy single page load fast on mobile",
+      "solution": "Server-rendered the first hero slide and preloaded it as the LCP image, deferred the remaining slides to the client one rotation ahead, and kept the rest of the page as static Server Components."
+    },
+    {
+      "challenge": "Cropping dozens of gallery photos so faces stay centered in square thumbnails",
+      "solution": "Computed a per-image CSS object-position using face detection and stored it alongside each gallery item, so every crop frames the painted face without manual tweaking."
+    },
+    {
+      "challenge": "Handling booking inquiries without a backend or database",
+      "solution": "Used a Next.js Server Action to validate submissions and send a formatted, HTML-escaped email through Resend, with clear success and error states surfaced back to the form."
+    },
+    {
+      "challenge": "Keeping the site maintainable for future content changes",
+      "solution": "Separated all copy, pricing, and gallery data into typed modules under data/, so sections can be updated or reordered without touching component code."
+    }
+  ],
+  "learnings": "This project was a deep dive into the modern Next.js App Router — Server Components, Server Actions, and file-convention metadata like sitemap and Open Graph image routes. Building for a real client sharpened my focus on conversion and performance: optimizing the LCP image path, writing for local SEO, and designing a booking flow that reduces friction. It also reinforced the value of data-driven content architecture for handoff and long-term maintainability.",
+  "opensource": true
+}

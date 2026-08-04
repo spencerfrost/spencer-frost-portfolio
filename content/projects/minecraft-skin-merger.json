@@ -1,9 +1,9 @@
 {
-  "title": "Minecraft Skin Merger",
-  "slug": "minecraft-skin-merger",
+  "title": "Skin Anvil",
+  "slug": "skin-anvil",
   "description": "A React application for merging Minecraft skins.",
-  "longDescription": "Minecraft Skin Merger allows users to combine multiple Minecraft skins into one. Built with React and Node.js. Lorem ipsum dolor sit amet.",
-  "liveUrl": "https://mcskinmerger.mrspinn.ca/",
+  "longDescription": "Skin Anvil allows users to combine multiple Minecraft skins into one. Built with React and Node.js. Lorem ipsum dolor sit amet.",
+  "liveUrl": "https://skinanvil.mrspinn.ca/",
   "repoUrl": "",
   "tech": [
     "React",
@@ -15,8 +15,12 @@
     "Babel",
     "CircleCI"
   ],
-  "coverImage": "/images/projects/minecraft-skin-merger.png",
-  "screenshots": ["/images/projects/minecraft-skin-merger/screenshot1.png"],
+  "coverImage": "/images/projects/skin-anvil.png",
+  "screenshots": [
+    "/images/projects/skin-anvil/landing.png",
+    "/images/projects/skin-anvil/merging.png",
+    "/images/projects/skin-anvil/result.png"
+  ],
   "goals": "To provide an easy way to merge Minecraft skins. Lorem ipsum.",
   "role": ["Full-Stack Developer"],
   "techStack": "React, Node.js, Express.js, Tailwind CSS, Rollup, Babel, CircleCI.",

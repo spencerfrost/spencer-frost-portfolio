@@ -1,25 +1,30 @@
 {
   "title": "Open Karaoke Studio",
   "slug": "open-karaoke-studio",
-  "description": "Sole developer of an open-source, AI-powered karaoke studio. A modern web application for generating karaoke tracks by separating vocals from music using state-of-the-art AI.",
-  "longDescription": "Open Karaoke Studio is a modern, open-source web application that lets users generate instrumental karaoke tracks from their favorite songs using AI-powered vocal separation. Frustrated by the lack of available karaoke versions for many songs, I built this project to empower anyone to create their own karaoke tracks. The platform is designed for self-hosting, with a user-friendly React frontend and a Python/Flask backend leveraging Demucs for high-quality audio processing.",
+  "description": "Sole developer of a self-hosted, AI-powered karaoke system. Builds a karaoke library from YouTube with AI vocal separation, synchronized lyrics, and real-time multi-device sessions where performers join from their phones.",
+  "longDescription": "Open Karaoke Studio is a self-hosted karaoke platform designed for small gatherings. Frustrated by the lack of karaoke versions for many songs, I built a system that turns any YouTube track into a karaoke track: songs are downloaded, run through AI vocal separation (Demucs + Roformer three-track separation into lead vocals, backing vocals, and instrumental), and analyzed for BPM, guitar chords, vocal range, and loudness — all as background jobs with live progress. At a party, one device hosts the session on the big screen while performers join by QR code from their phones to queue songs and control their performance. Player state, queue, and performance controls stay synchronized across every device in real time over WebSockets, with session-isolated state so multiple sessions can run on one server.",
   "liveUrl": "",
-  "repoUrl": "",
+  "repoUrl": "https://github.com/spencerfrost/open-karaoke-studio",
   "tech": [
     "React 19",
     "TypeScript",
     "Vite",
-    "pnpm",
+    "Tailwind CSS v4",
+    "Shadcn/UI",
     "TanStack Query",
     "Zustand",
-    "Tailwind CSS",
-    "Shadcn/UI",
+    "Web Audio API",
     "Python",
-    "Flask",
-    "Demucs",
-    "Celery",
+    "FastAPI",
     "SQLAlchemy",
-    "Socket.IO"
+    "PostgreSQL",
+    "Celery",
+    "Redis",
+    "WebSockets",
+    "Demucs",
+    "PyTorch",
+    "librosa",
+    "yt-dlp"
   ],
   "coverImage": "/images/projects/open-karaoke-studio/player.png",
   "screenshots": [
@@ -27,53 +32,53 @@
     "/images/projects/open-karaoke-studio/search.png",
     "/images/projects/open-karaoke-studio/library.png"
   ],
-  "goals": "The main goal was to make AI-powered karaoke track generation accessible to everyone, especially for songs not available in traditional karaoke libraries. The project aims to provide a fast, modern, and self-hosted solution for karaoke enthusiasts, with a focus on usability, performance, and open-source collaboration.",
+  "goals": "Make AI-powered karaoke accessible for songs that never got an official karaoke version, and make hosting a karaoke night effortless: one self-hosted server, a big screen, and everyone's phone as a remote. The project prioritizes real-time multi-device synchronization, high-quality audio separation, and a polished party-ready experience over enterprise scale.",
   "role": ["Sole Developer (Full-Stack)"],
-  "techStack": "React 19 and TypeScript for a modern, type-safe frontend; Vite for fast builds; TanStack Query for data fetching; Zustand for state management; Tailwind CSS and Shadcn/UI for styling; Python 3.10+ and Flask for the backend API; Demucs and PyTorch for AI audio processing; Celery (planned) for async task handling; SQLAlchemy for database management; Socket.IO for real-time updates.",
+  "techStack": "React 19 and TypeScript frontend built with Vite, styled with Tailwind CSS v4 and Shadcn/UI; TanStack Query for server state and Zustand for client state; multi-track audio playback with per-track gain via the Web Audio API. FastAPI backend with SQLAlchemy and Alembic on PostgreSQL (SQLite in dev); Celery workers over Redis for background processing; native WebSockets for real-time session sync; JWT authentication. Audio pipeline uses yt-dlp for downloads, Demucs and Roformer (PyTorch, GPU-accelerated) for vocal separation, and librosa for BPM, chord, and vocal-range analysis.",
   "features": [
     {
-      "title": "AI Vocal Separation",
-      "description": "Generate karaoke tracks by separating vocals from music using Demucs."
+      "title": "YouTube to Karaoke",
+      "description": "Search YouTube Music, download any song, and automatically separate vocals from the instrumental using AI — including three-track separation into lead vocals, backing vocals, and instrumental."
     },
     {
-      "title": "Song Upload & Processing",
-      "description": "Upload songs and process them asynchronously to create instrumentals."
+      "title": "Multi-Device Sessions",
+      "description": "Host on the main screen while performers join by session code or QR code from their phones to queue songs and control the performance in real time."
     },
     {
-      "title": "Song Library",
-      "description": "Manage and download your processed karaoke tracks in a user-friendly library."
+      "title": "Synchronized Lyrics",
+      "description": "Auto-fetches LRC lyrics from multiple providers and displays them synced to the music with auto-scroll, tap-to-seek, count-in cues, and timing offset adjustment."
     },
     {
-      "title": "YouTube Song Search",
-      "description": "Search for songs from YouTube and automatically generate karaoke tracks."
+      "title": "Performance Controls",
+      "description": "Independent volume sliders for vocals, backing vocals, and instrumental, plus lyrics size and chord display — synchronized across every connected device via WebSocket."
     },
     {
-      "title": "Modern Web Interface",
-      "description": "Responsive, fast, and easy-to-use interface built with React, Tailwind, and Shadcn/UI."
+      "title": "Audio Analysis",
+      "description": "Automatic BPM detection, guitar chord detection with an in-player chord carousel, vocal range detection (e.g. G2–E5), and per-song loudness normalization."
     },
     {
-      "title": "Self-Hosting",
-      "description": "Designed for easy self-hosting and personal use."
+      "title": "Background Processing",
+      "description": "Celery workers handle downloads, GPU-accelerated separation, and analysis without blocking the UI, with live progress streamed over WebSocket."
     }
   ],
   "challenges": [
     {
-      "challenge": "Integrating AI audio separation (Demucs) into a web workflow",
-      "solution": "Used a Python backend with Flask to orchestrate Demucs and handle file processing, ensuring robust error handling and clear API contracts."
+      "challenge": "Keeping player state, queue, and performance controls in sync across many devices in real time",
+      "solution": "Designed a two-endpoint WebSocket architecture: one global channel for job progress and one unified per-session channel for all karaoke functionality, with every piece of state keyed by session ID so multiple sessions run on one server without interference."
     },
     {
-      "challenge": "Managing asynchronous processing for long-running audio tasks",
-      "solution": "Designed the backend to support task queuing and status polling, with plans to integrate Celery for production-ready async processing."
+      "challenge": "Getting clean karaoke tracks from arbitrary YouTube audio",
+      "solution": "Built a pluggable separation-engine system with five engines, defaulting to a three-stage pipeline (Demucs → Roformer → de-noise) that produces independent lead-vocal, backing-vocal, and instrumental tracks with GPU acceleration and CPU fallback."
     },
     {
-      "challenge": "Building a seamless, modern user experience",
-      "solution": "Leveraged React 19, Vite, Tailwind CSS, and Shadcn/UI to create a responsive and intuitive frontend."
+      "challenge": "Making sessions resilient to real-world network hiccups",
+      "solution": "Implemented a 30-second grace period on host disconnect so a browser refresh or brief network drop doesn't end the session for everyone, with automatic session recovery and reconnection handling on the client."
     },
     {
-      "challenge": "Ensuring easy self-hosting and open-source contribution",
-      "solution": "Structured the project as a pnpm monorepo, provided clear documentation, and used permissive open-source licensing."
+      "challenge": "Mixing multiple audio stems in the browser with per-song volume consistency",
+      "solution": "Used the Web Audio API to play the separated tracks simultaneously through independent gain nodes, applying per-song loudness correction (measured server-side via RMS analysis) so every song plays at a consistent volume."
     }
   ],
-  "learnings": "This project deepened my experience with full-stack development, AI audio processing, and modern frontend tooling. I learned to integrate state-of-the-art machine learning models into a web workflow, manage asynchronous tasks, and design for both usability and maintainability. Open sourcing the project also gave me insight into documentation and community-driven development.",
+  "learnings": "This project pushed me well beyond typical frontend work: designing a session-isolated real-time WebSocket architecture, orchestrating GPU-accelerated ML pipelines with Celery, and doing DSP-adjacent work like chord detection, vocal range analysis, and loudness normalization with librosa. I also migrated the backend from Flask to FastAPI mid-project, which taught me a lot about async Python, Pydantic-driven API design, and managing a large refactor without breaking a live app. Above all, I learned to design for the actual use case — a living room with 5–10 people — making deliberate architecture trade-offs instead of defaulting to enterprise patterns.",
   "opensource": true
 }
