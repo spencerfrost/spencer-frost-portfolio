@@ -1,14 +1,5 @@
 <template>
   <div class="container mx-auto px-4 py-8">
-    <div class="mb-6 text-center">
-      <h1 class="font-rounded text-4xl font-black text-rosewater md:text-5xl">
-        Projects Workspace
-      </h1>
-      <p class="mt-2 text-subtext0">
-        Select a project below to explore its details instantly.
-      </p>
-    </div>
-
     <div id="projects-top-sentinel" ref="sentinel" class="h-1 w-full" />
 
     <WorkspaceProjectSelectorRail
