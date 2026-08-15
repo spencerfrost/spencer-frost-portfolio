@@ -56,76 +56,77 @@ export default {
   			md: '1rem'
   		},
   		colors: {
-  			background: 'rgba(var(--background), 1)',
-  			foreground: 'rgba(var(--foreground), 1)',
-  			'semantic-foreground': 'rgba(var(--semantic-foreground), 1)',
+  			background: 'rgba(var(--background), <alpha-value>)',
+  			foreground: 'rgba(var(--foreground), <alpha-value>)',
+  			'semantic-foreground': 'rgba(var(--semantic-foreground), <alpha-value>)',
   			primary: {
-  				DEFAULT: 'rgba(var(--primary), 1)',
-  				foreground: 'rgba(var(--semantic-foreground), 1)'
+  				DEFAULT: 'rgba(var(--primary), <alpha-value>)',
+  				foreground: 'rgba(var(--semantic-foreground), <alpha-value>)'
   			},
   			secondary: {
-  				DEFAULT: 'rgba(var(--secondary), 1)',
-  				foreground: 'rgba(var(--semantic-foreground), 1)'
+  				DEFAULT: 'rgba(var(--secondary), <alpha-value>)',
+  				foreground: 'rgba(var(--semantic-foreground), <alpha-value>)'
   			},
   			muted: {
-  				DEFAULT: 'rgba(var(--muted), 1)',
-  				foreground: 'rgba(var(--muted-foreground), 1)'
+  				DEFAULT: 'rgba(var(--muted), <alpha-value>)',
+  				foreground: 'rgba(var(--muted-foreground), <alpha-value>)'
   			},
   			accent: {
-  				DEFAULT: 'rgba(var(--accent), 1)',
-  				foreground: 'rgba(var(--accent-foreground), 1)'
+  				DEFAULT: 'rgba(var(--accent), <alpha-value>)',
+  				foreground: 'rgba(var(--accent-foreground), <alpha-value>)'
   			},
   			success: {
-  				DEFAULT: 'rgba(var(--success), 1)',
-  				foreground: 'rgba(var(--semantic-foreground), 1)'
+  				DEFAULT: 'rgba(var(--success), <alpha-value>)',
+  				foreground: 'rgba(var(--semantic-foreground), <alpha-value>)'
   			},
   			warning: {
-  				DEFAULT: 'rgba(var(--warning), 1)',
-  				foreground: 'rgba(var(--semantic-foreground), 1)'
+  				DEFAULT: 'rgba(var(--warning), <alpha-value>)',
+  				foreground: 'rgba(var(--semantic-foreground), <alpha-value>)'
   			},
   			destructive: {
-  				DEFAULT: 'rgba(var(--destructive), 1)',
-  				foreground: 'rgba(var(--semantic-foreground), 1)'
+  				DEFAULT: 'rgba(var(--destructive), <alpha-value>)',
+  				foreground: 'rgba(var(--semantic-foreground), <alpha-value>)'
   			},
   			card: {
-  				DEFAULT: 'rgba(var(--card), 1)',
-  				foreground: 'rgba(var(--card-foreground), 1)'
+  				DEFAULT: 'rgba(var(--card), <alpha-value>)',
+  				foreground: 'rgba(var(--card-foreground), <alpha-value>)'
   			},
   			'card-nested': {
-  				DEFAULT: 'rgba(var(--card-nested), 1)',
-  				foreground: 'rgba(var(--card-foreground), 1)'
+  				DEFAULT: 'rgba(var(--card-nested), <alpha-value>)',
+  				foreground: 'rgba(var(--card-foreground), <alpha-value>)'
   			},
   			popover: {
-  				DEFAULT: 'rgba(var(--popover), 1)',
-  				foreground: 'rgba(var(--popover-foreground), 1)'
+  				DEFAULT: 'rgba(var(--popover), <alpha-value>)',
+  				foreground: 'rgba(var(--popover-foreground), <alpha-value>)'
   			},
-  			rosewater: 'rgba(var(--rosewater), 1)',
-  			flamingo: 'rgba(var(--flamingo), 1)',
-  			pink: 'rgba(var(--pink), 1)',
-  			mauve: 'rgba(var(--mauve), 1)',
-  			red: 'rgba(var(--red), 1)',
-  			maroon: 'rgba(var(--maroon), 1)',
-  			peach: 'rgba(var(--peach), 1)',
-  			yellow: 'rgba(var(--yellow), 1)',
-  			green: 'rgba(var(--green), 1)',
-  			teal: 'rgba(var(--teal), 1)',
-  			sky: 'rgba(var(--sky), 1)',
-  			sapphire: 'rgba(var(--sapphire), 1)',
-  			blue: 'rgba(var(--blue), 1)',
-  			lavender: 'rgba(var(--lavender), 1)',
-  			crust: 'rgba(var(--crust), 1)',
-  			mantle: 'rgba(var(--mantle), 1)',
-  			'surface-0': 'rgba(var(--surface-0), 1)',
-  			'surface-1': 'rgba(var(--surface-1), 1)',
-  			'surface-2': 'rgba(var(--surface-2), 1)',
-  			input: 'rgba(var(--input), 1)',
-  			ring: 'rgba(var(--ring), 1)',
+  			project: 'rgba(var(--project-accent), <alpha-value>)',
+  			rosewater: 'rgba(var(--rosewater), <alpha-value>)',
+  			flamingo: 'rgba(var(--flamingo), <alpha-value>)',
+  			pink: 'rgba(var(--pink), <alpha-value>)',
+  			mauve: 'rgba(var(--mauve), <alpha-value>)',
+  			red: 'rgba(var(--red), <alpha-value>)',
+  			maroon: 'rgba(var(--maroon), <alpha-value>)',
+  			peach: 'rgba(var(--peach), <alpha-value>)',
+  			yellow: 'rgba(var(--yellow), <alpha-value>)',
+  			green: 'rgba(var(--green), <alpha-value>)',
+  			teal: 'rgba(var(--teal), <alpha-value>)',
+  			sky: 'rgba(var(--sky), <alpha-value>)',
+  			sapphire: 'rgba(var(--sapphire), <alpha-value>)',
+  			blue: 'rgba(var(--blue), <alpha-value>)',
+  			lavender: 'rgba(var(--lavender), <alpha-value>)',
+  			crust: 'rgba(var(--crust), <alpha-value>)',
+  			mantle: 'rgba(var(--mantle), <alpha-value>)',
+  			'surface-0': 'rgba(var(--surface-0), <alpha-value>)',
+  			'surface-1': 'rgba(var(--surface-1), <alpha-value>)',
+  			'surface-2': 'rgba(var(--surface-2), <alpha-value>)',
+  			input: 'rgba(var(--input), <alpha-value>)',
+  			ring: 'rgba(var(--ring), <alpha-value>)',
   			chart: {
-  				'1': 'rgba(var(--chart-1), 1)',
-  				'2': 'rgba(var(--chart-2), 1)',
-  				'3': 'rgba(var(--chart-3), 1)',
-  				'4': 'rgba(var(--chart-4), 1)',
-  				'5': 'rgba(var(--chart-5), 1)'
+  				'1': 'rgba(var(--chart-1), <alpha-value>)',
+  				'2': 'rgba(var(--chart-2), <alpha-value>)',
+  				'3': 'rgba(var(--chart-3), <alpha-value>)',
+  				'4': 'rgba(var(--chart-4), <alpha-value>)',
+  				'5': 'rgba(var(--chart-5), <alpha-value>)'
   			},
   			sidebar: {
   				DEFAULT: 'hsl(var(--sidebar-background))',

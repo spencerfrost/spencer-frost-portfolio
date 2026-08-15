@@ -28,6 +28,10 @@
     --popover: var(--ctp-surface0);
     --popover-foreground: var(--ctp-text);
 
+    /* The accent the active project tints the page with. Overridden per
+       project on the page wrapper; transitions when switching projects. */
+    --project-accent: var(--ctp-mauve);
+
     --rosewater: var(--ctp-rosewater);
     --flamingo: var(--ctp-flamingo);
     --pink: var(--ctp-pink);
