@@ -33,7 +33,7 @@
             <p class="text-sm md:text-md">
               As a UI specialist, I craft interfaces that balance visual appeal
               with intuitive functionality. My approach is shaped by the belief
-              that the simplest solution is often the strongest—incorprorating
+              that the simplest solution is often the strongest, incorporating
               the latest technologies and best practices to ensure that every
               project is something I can be proud of.
             </p>
