@@ -1,6 +1,6 @@
 // Theme definitions using Catppuccin flavors
 export const LightThemes = ['latte'] as const
-export const DarkThemes = ['mocha', 'macchiato', 'frappe'] as const
+export const DarkThemes = ['frappe', 'macchiato', 'mocha'] as const
 
 export type LightTheme = (typeof LightThemes)[number]
 export type DarkTheme = (typeof DarkThemes)[number]
