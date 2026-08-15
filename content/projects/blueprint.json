@@ -1,0 +1,125 @@
+{
+  "title": "Blueprint",
+  "slug": "blueprint",
+  "description": "Lead frontend developer on a community content hub for Minecraft's Create mod, where the work that mattered turned out to be the engineering process seven volunteers built on top of.",
+  "longDescription": "Blueprint was an open-source platform for discovering Create mod addons and sharing player-built schematics, in the middle of a full React rewrite when I joined it. I came in as lead frontend developer and, over eleven weeks, wrote 371 of the project's 756 commits and merged 112 pull requests. The features I built matter less than the thing I'd point at now: the project had seven other contributors, no shared standards, and no review process, so the first work I did was making correctness structural rather than remembered, and making it possible for volunteers of very different experience levels to contribute without breaking each other's work.",
+  "liveUrl": "",
+  "repoUrl": "https://github.com/blueprint-site/blueprint-create",
+  "tech": [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "TanStack Query",
+    "TanStack Table",
+    "Zustand",
+    "Zod",
+    "Tailwind CSS",
+    "Shadcn/UI",
+    "Radix UI",
+    "i18next",
+    "React Compiler",
+    "Appwrite",
+    "Meilisearch",
+    "ESLint",
+    "Prettier",
+    "Husky",
+    "GitHub Actions"
+  ],
+  "coverImage": "/images/projects/blueprint/landing_page.png",
+  "screenshots": [
+    "/images/projects/blueprint/landing_page.png",
+    "/images/projects/blueprint/addons_page.png",
+    "/images/projects/blueprint/admin_dashboard.png",
+    "/images/projects/blueprint/about_page.png"
+  ],
+  "goals": "Create mod content lives scattered across CurseForge, Modrinth, Discord servers, and personal file hosts, and the question players actually ask — will this addon work with my Create version and my mod loader — is answerable nowhere. Blueprint set out to be the one place that could answer it, alongside a home for player-built schematics. My own goal on joining was narrower: the rewrite had real contributors and real momentum but no engineering discipline, and I wanted to find out whether the bottleneck on an open-source project of that size is talent or coordination. It was coordination.",
+  "role": ["Lead Front-End Developer"],
+  "techStack": [
+    "React 19 and TypeScript on Vite, with the React Compiler enabled through Babel. Server state runs through TanStack Query and TanStack Table; client state sits in Zustand. The component layer is Shadcn/UI over Radix primitives with Tailwind, and the whole interface is translated through i18next with a browser language detector and HTTP backend, so locales load on demand rather than shipping in the bundle.",
+    "The data layer is split by source rather than by feature: `src/api/` separates `appwrite/`, `meilisearch/`, `external/`, and `stores/`, so each upstream has exactly one module that knows its shape. Eight Zod schemas in `src/schemas/` (addon, schematic, blog, user, tag, featuredAddon, featureFlag, adminLogs) validate at that boundary, which matters because Appwrite's SDK returns loosely-typed documents and Meilisearch returns whatever the index was built with. Nothing downstream trusts an upstream shape it hasn't parsed.",
+    "Appwrite (auth, database, storage) and Meilisearch were owned by the project's backend lead; I consumed both from the client and fed suggestions back rather than building them. My side was everything from the API boundary forward, plus the repository's tooling and workflow."
+  ],
+  "features": [
+    {
+      "title": "Create version and mod loader compatibility resolution",
+      "description": "The site's core question is whether a given addon runs on a player's setup. A version processor normalizes Modrinth's raw version payloads into the cross-product that actually matters — addon version × Minecraft version × mod loader — resolves each declared dependency's project ID into real project metadata so dependencies render as names rather than opaque IDs, and filters game versions through a strict pattern so snapshots and pre-releases never reach the version picker. Users see a compatibility answer; the messy part is upstream data that was never shaped for the question."
+    },
+    {
+      "title": "Multi-step schematic upload flow",
+      "description": "Uploading a schematic means a file, a preview image, metadata, tags, and version/loader targeting, which is far too much for one form. It went through several iterations of a stepper as we tested it on real users, with client-side image compression before upload so the browser does the resizing instead of the storage bucket absorbing full-resolution screenshots. The iterations are the honest story here: the first version worked and people still abandoned it partway through."
+    },
+    {
+      "title": "Faceted addon discovery",
+      "description": "Search over the addon catalogue with filtering by mod loader, Minecraft version, and category, backed by Meilisearch and paged with infinite scroll. Result shaping, filter state, and URL synchronization are client-side; the index itself is the backend lead's."
+    },
+    {
+      "title": "Localization across the whole interface",
+      "description": "i18next with language detection and lazy-loaded locale files, retrofitted into an app that had been written entirely in hardcoded English strings. The retrofit is most of the work: every literal has to be found, keyed, and grouped into namespaces that a translator can actually work through without seeing the code."
+    },
+    {
+      "title": "Admin dashboard and feature flags",
+      "description": "An admin surface for moderating addons, schematics, and blog content, with TanStack Table for sortable and filterable data views, plus a feature-flag layer and a beta-tester role so unfinished work could sit in the main branch without being visible to the community."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Seven volunteers, no shared code standards, and diffs where the actual change was buried in formatting churn.",
+      "solution": "Prettier and ESLint wired into a Husky pre-commit hook through lint-staged, formatting every staged file and auto-fixing what ESLint could before the commit lands. The point wasn't the specific style, it was removing formatting from code review entirely: reviewers on a volunteer project have limited attention and spending it on brace placement is the most expensive way to lose contributors. After the hook, a diff showed only what someone meant to change."
+    },
+    {
+      "challenge": "Quality depended on everyone remembering to run the checks, which on a volunteer project means it depended on nothing at all.",
+      "solution": "Moved the checks into the build itself. `build` runs `tsc --noEmit && vite build` so a type error fails the build rather than shipping, `prebuild` runs the linter so it can't be skipped by going straight to a build, and ESLint runs with `--max-warnings 5` — a deliberate ratchet rather than zero, since a threshold nobody can currently meet just gets disabled. The principle I keep coming back to applies here too: the durable fix is never asking people to be careful, it's making the careless path unavailable."
+    },
+    {
+      "challenge": "Contributions arrived as unstructured issues, so triage meant a conversation before anyone could tell what was even being proposed.",
+      "solution": "Seven typed issue templates — hotfix, bug, feature, documentation, design, infrastructure, refactor — each asking for what that kind of work actually needs, plus a pull request template and a GitHub Action that assigns priority labels automatically. Paired with a kanban board, the taxonomy did the triage: the act of picking a template forced the submitter to classify their own work, and the board made the queue visible to people who'd otherwise have to ask what needed doing."
+    },
+    {
+      "challenge": "Volunteers of wildly varying experience, arriving and leaving unpredictably, with no way to get oriented except asking someone.",
+      "solution": "Wrote the contributing guide, the README, and API documentation, and standardized on a git flow with a protected `develop` branch and typed branch prefixes (`feature/`, `refactor/`, `infra/`, `fix/`) so the branch list doubled as a status board. Added automation to flag stale pull requests and a dependency vulnerability check, because on a project where a contributor can simply stop showing up, an abandoned PR needs to surface on its own rather than waiting for someone to notice."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Spent the first stretch on tooling, templates, and documentation instead of shipping features.",
+      "alternatives": [
+        "Start on feature work immediately and add process once the rewrite shipped",
+        "Enforce standards through review comments rather than automation"
+      ],
+      "rationale": "The project had more contributors than coordination, which meant added effort was being lost to rework, review friction, and onboarding rather than turning into progress. Fixing the multiplier before adding to the input was the higher-leverage order, and automation enforces standards without anyone having to play the person who nitpicks other volunteers.",
+      "tradeoff": "Weeks where visible progress on the actual product was close to zero, on a rewrite whose delivery date was already the project's sore point. On a volunteer project the payback only arrives if contributors stay long enough to benefit, so it's a bet on the team's half-life, and I'd rather make that bet early than never."
+    },
+    {
+      "decision": "Ran React 19 with the React Compiler on a live community project.",
+      "alternatives": ["Stay on React 18 until the compiler stabilized"],
+      "rationale": "The rewrite was greenfield and unreleased, which is the cheapest moment to absorb an unstable dependency — no migration, no users to break.",
+      "tradeoff": "A bleeding-edge build pipeline on a codebase maintained by volunteers who mostly weren't tracking React's release cycle, which raises the floor on who can debug a build failure. Justifiable while the project had an active lead and considerably less so afterward."
+    }
+  ],
+  "learnings": [
+    "The process work is the part that lasted, which I mean literally: after I stepped away the site was reverted to plain HTML and JavaScript, and every feature I wrote is gone. What I'd still do the same is the order of operations. I joined a project where seven capable people were producing less than they should have, and none of it was a talent problem — it was that nothing was written down, nothing was enforced automatically, and there was no shared idea of what state a piece of work was in. Fixing that first is why 371 commits in eleven weeks was possible at all.",
+    "The rewrite never shipped, and that's the lesson I actually carry. Version 2 was perpetually 'Coming Soon,' long enough that it became a running joke in our own Discord — when your community is making memes about your release date, the feedback loop is telling you something specific. There was no ship date, so nothing was ever cut, and scope grew to fill the absence. The part that stings is that I'd built the feature-flag infrastructure that would have solved it: we had the mechanism to put v2 in front of real users incrementally and never used it. Having the tooling for incremental delivery is not the same as having the discipline, and I now treat a rewrite without a published ship date as the warning sign rather than the plan.",
+    "It was also the first time in years I'd worked closely with another developer rather than alone, and the difference was stark. Working with the backend lead — reviewing each other's thinking, arguing about type boundaries, splitting a problem down the API seam — produced better decisions than I reach on my own, and it's the thing I most want back from solo work. Reviewing and merging 112 pull requests taught me the other half of that: that review is mostly about making it safe to contribute, and that a comment which is technically correct and discouraging is a net loss on a project people work on for free."
+  ],
+  "opensource": true,
+  "kind": "Open source",
+  "accent": "sapphire",
+  "year": "2025",
+  "order": 4,
+  "metrics": [
+    {
+      "label": "Commits",
+      "value": "371",
+      "note": "of 756 total, in 11 weeks"
+    },
+    {
+      "label": "PRs merged",
+      "value": "112"
+    },
+    {
+      "label": "Contributors",
+      "value": "8",
+      "note": "coordinated across the rewrite"
+    }
+  ]
+}

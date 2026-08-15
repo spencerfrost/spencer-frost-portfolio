@@ -1,0 +1,150 @@
+{
+  "title": "Spencer+",
+  "slug": "spencer-plus",
+  "description": "The Linux server every other project on this site deploys onto, and a public dashboard that draws its own live container topology from the machine serving the page.",
+  "longDescription": "Spencer+ is a self-hosted server running 48 containers, and the dashboard in front of it is a Laravel and Vue application that reports on the host it lives on. The centrepiece is a force-directed graph of the server's real Docker networks, laid out by a hand-written physics simulation on canvas, with node size derived from each container's actual memory use. Around it sit live host metrics, DNS resolution health, storage pools, and a catalogue of every service running. Nothing on the page is a mockup or a fixture: the container count in the headline is a number the page fetches about itself every fifteen seconds, and it drifts as the fleet changes.",
+  "liveUrl": "https://mrspinn.ca",
+  "repoUrl": "",
+  "tech": [
+    "PHP 8.3",
+    "Laravel 11",
+    "Inertia.js",
+    "Vue 3",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS v4",
+    "Shadcn/Vue",
+    "Canvas API",
+    "FrankenPHP",
+    "Docker",
+    "SQLite",
+    "Prometheus",
+    "Loki",
+    "Grafana",
+    "Pi-hole",
+    "Unbound",
+    "NGINX",
+    "Cloudflare"
+  ],
+  "coverImage": "/images/projects/spencer-plus/hero.png",
+  "screenshots": [
+    "/images/projects/spencer-plus/hero.png",
+    "/images/projects/spencer-plus/topology-hover.png",
+    "/images/projects/spencer-plus/dns-panel.png",
+    "/images/projects/spencer-plus/pulse-strip.png",
+    "/images/projects/spencer-plus/storage.png"
+  ],
+  "goals": "Every deployed project in this portfolio runs on one machine I administer, and for years the only public evidence of that was a bullet point claiming '40+ Docker containers.' The goal was to replace the claim with the thing itself: a page that reads the server's real state and renders it, so the infrastructure argues for itself rather than being asserted. The secondary goal was scope discipline. This serves a handful of visitors and one operator, which makes the interesting question not how it scales but which complexity is worth spending — a hand-written physics simulation, yes; a message bus for four polling widgets, no.",
+  "role": [
+    "Sole Developer (Full-Stack)",
+    "Server & Infrastructure Administration"
+  ],
+  "techStack": [
+    "A Laravel 11 monolith with Inertia.js bridging to Vue 3, served by FrankenPHP inside Docker behind host NGINX with Cloudflare in front. There is deliberately no REST API for page rendering — controllers return `Inertia::render()` with props — and the only JSON endpoints that exist are the ones the live widgets poll. Vue components are `<script setup>` in strict TypeScript, styled with Tailwind CSS v4 using its CSS-first `@theme` configuration, over Shadcn/Vue components built on Reka UI. SQLite backs the whole thing, holding essentially one meaningful row: the admin user.",
+    "Data reaches the page three different ways, chosen per source rather than uniformly. Values that change slowly — storage pools, DNS health, the service catalogue — are server-rendered into Inertia props at request time. Values that need to move — container topology, host CPU and memory, Pi-hole counts — are polled from small JSON endpoints, each cached server-side at a cadence matched to how fast the underlying thing actually changes: ten seconds for CPU, fifteen for the container fleet, five minutes for Pi-hole and Tdarr, an hour for media rails, a day for poster art. Nothing is fetched at build time and nothing holds a socket open.",
+    "Nine distinct data sources feed it. Six are HTTP integrations with their own service class (Pi-hole, Tautulli, Sonarr, Radarr, Tdarr, Plex), each with an explicit timeout and its own auth scheme — a session ID refreshed ahead of expiry for Pi-hole, an `X-Plex-Token` header for Plex, API keys for the rest. Prometheus supplies host metrics and the entire DNS panel, including custom metrics pushed through the node_exporter textfile collector by a shell collector on the host. Loki backs an admin-only error summary. Docker itself is read by shelling out to the CLI against a read-only socket mount, with `docker network inspect`, `docker stats` and `docker ps -a` composing into the topology payload."
+  ],
+  "features": [
+    {
+      "title": "Live container topology, laid out from scratch",
+      "description": "The graph is the server's real Docker networks: each network is a hub node, each container a leaf, and every edge is literal network membership. Node radius comes from measured memory as `min(16, 4.5 + sqrt(memMiB) / 2.4)` — square-root scaling so area rather than diameter tracks memory, with a floor that keeps tiny containers clickable. Three pseudo-nodes are synthesised for topology that Docker can't report: the LAN itself, the host's NGINX, and host-network Plex. Ephemeral tooling containers are filtered out by image prefix, including the Docker MCP gateway that AI tooling spawns while building this very page."
+    },
+    {
+      "title": "A physics simulation written for one graph",
+      "description": "Layout runs in the browser on canvas with no graph library: pairwise repulsion, Hooke's-law springs along edges, and a gravity well deliberately placed right of centre so the graph balances the hero copy beside it. Hubs repel each other roughly three and a half times harder than leaves, which spreads the network rings apart. Two details make it feel finished: the simulation is pre-solved for 260 iterations before first paint, so the graph appears settled instead of exploding outward, and re-polls carry position and velocity across by node ID, so a container restarting doesn't scramble the layout."
+    },
+    {
+      "title": "Independent failure per data source",
+      "description": "Every upstream returns null rather than throwing — unconfigured, timed out, or erroring all produce the same absence — and because each section of the pulse response is cached separately, one dead service degrades exactly one tile. Pi-hole being unreachable cannot take out the CPU sparkline. On the client, both pollers treat an HTTP error identically to an exception and keep rendering the last good frame, so a rate-limit response leaves the page intact rather than blanking it. Tiles that lose their source keep their shape and show 'unreachable' where the number was."
+    },
+    {
+      "title": "Media artwork without leaking a token",
+      "description": "Poster images need a Plex token, and putting one in an `<img src>` hands it to every visitor. Instead every poster URL is rewritten to a proxy route, fetched server-side, and re-emitted with a day-long cache header, so the token never leaves the server. The proxy is constrained against becoming an open relay by a different mechanism per source type: a path prefix allowlist for Plex library art, an explicit host allowlist plus an HTTPS check for CDN art, and a numeric-ID check for Sonarr and Radarr. Error logs record only the URL path, so a token in a query string never reaches a log file."
+    },
+    {
+      "title": "DNS panel that knows when it's blind",
+      "description": "Rather than reporting whether the DNS containers are running, the panel reports where queries actually went, with only two upstreams treated as trusted and everything else labelled as unencrypted. It also carries a staleness flag: if the collector hasn't reported in thirty minutes, the panel says so instead of showing stale numbers as current. The distinction it exists to make is between 'DNS is healthy' and 'I have no idea whether DNS is healthy.'"
+    },
+    {
+      "title": "Subscription odometer",
+      "description": "A counter of what the server has replaced, computed client-side from a priced list and a start date, ticking at four decimal places against a mean month length. The modelling subtlety is in what it refuses to claim: stacks whose replaced services aren't priced fall back to a count-only tile and contribute nothing to the total, because inventing a number that can't be sourced would be worse than showing fewer."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "The container metrics page rendered empty cells, and nothing anywhere reported an error.",
+      "solution": "Per-container stats were queried from Prometheus by container name. This host's cAdvisor emits no name label, so those queries matched nothing — and a PromQL query that matches nothing returns 200 with an empty result set, not a failure. Valid query, successful response, blank UI, no logs. The fix was to stop asking Prometheus for that particular data and shell out to `docker stats` instead, accepting a real cost (it samples over roughly two seconds) in exchange for numbers that exist. The superseded Prometheus methods are still in the codebase as dead code, which is a more honest record of the detour than deleting them. The general lesson is that a monitoring system returning success while telling you nothing is a worse failure than one that errors."
+    },
+    {
+      "challenge": "DNS silently regressed for six weeks while every health check stayed green.",
+      "solution": "A fallback resolver added in one of the thirteen places DNS is configured across this network meant roughly ninety percent of queries left in cleartext to an upstream nobody chose. Every container was up, no alerts fired, and nothing looked wrong, because everything being monitored was liveness rather than correctness. The response was three concrete things: new metrics measuring the property that actually matters — what share of queries reached the intended resolver, and how many leaked — rather than whether processes were running; a per-upstream breakdown in the UI that hardcodes the only two acceptable answers and labels everything else unencrypted; and a staleness flag, because a panel that can't distinguish 'healthy' from 'not receiving data' is precisely how the original problem hid for six weeks."
+    },
+    {
+      "challenge": "Inspecting containers one at a time made the ops console fifteen times slower than it needed to be.",
+      "solution": "The N+1 was in process spawns rather than SQL: a `docker inspect` per container costs about 0.78 seconds across this host's containers, against roughly 0.05 seconds for a single batched call. The fix takes a list of names, filters them through the container-name guard, escapes each, and issues one `docker inspect`, then re-keys the results by name — Docker prefixes them with a slash, which has to be stripped. There's a test asserting the console builds its fleet view from exactly one batched inspect, so the loop can't quietly come back."
+    },
+    {
+      "challenge": "Vue destroys elements that change parents, which breaks the animation that makes service tiles fly into their stack.",
+      "solution": "Clicking a stack morphs its service tiles out of category lanes and into a receipt layout, which means elements move across DOM parents. Keying them and letting Vue transition doesn't work: a keyed element that changes parent is unmounted and recreated, so there is no continuous node left to animate. The workaround gives each tile a stable identity attribute, snapshots bounding rectangles before the state change, then animates the freshly-mounted elements from their predecessors' recorded positions. Two subtleties fell out of it — responsive duplicate markup was poisoning the snapshot with zero-size rectangles from hidden elements, and the wrapper had to slide rather than leap because tiles overflow it mid-flight."
+    },
+    {
+      "challenge": "The Docker CLI is a human interface, and this reads it as an API.",
+      "solution": "Shelling out to `docker` means parsing formats meant for people: memory arrives as strings like '77.6MiB / 31.21GiB' and has to be picked apart with a regex handling four unit suffixes. It also means a hand-written injection guard, since container names reach the shell — names are validated against a strict pattern and every argument is escaped, belt and braces, with compose working directories validated separately because those come from container labels rather than from the application. The HTTP API would have made the guard unnecessary; the CLI's `--format '{{json .}}'` made everything else simpler, and that was the trade."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Wrote the force-directed layout by hand instead of using d3-force.",
+      "alternatives": [
+        "d3-force with d3-selection",
+        "A general graph library such as Cytoscape"
+      ],
+      "rationale": "Most of what makes this graph readable is specific to it — the off-centre gravity well that balances the hero text, hubs repelling harder than leaves, the pre-solve before first paint, and carrying velocity across polls so restarts don't scramble the layout. Those customisations are the bulk of the code, so the library would have been a dependency I fought rather than used.",
+      "tradeoff": "It's O(n²) with no spatial partitioning, which is fine at 63 nodes and would need a quadtree well before 500. There's no collision detection, so labels can overlap on dense networks. And the layout quality rests on hand-tuned constants rather than a well-studied algorithm, which means the tuning doesn't transfer to a differently-shaped graph. It's a solved problem reimplemented, and 'why not d3' is a fair question with a real answer."
+    },
+    {
+      "decision": "Polled JSON endpoints with per-source cache TTLs, rather than pushing updates over SSE or WebSockets.",
+      "alternatives": ["Server-sent events", "WebSockets"],
+      "rationale": "Polling survives proxy buffering with no special configuration, is trivially cacheable and rate-limitable, and lets each upstream be cached at its own cadence, which is what produces the independent-failure behaviour. For a page with a handful of concurrent viewers, a push channel would have been infrastructure serving an imaginary scale.",
+      "tradeoff": "Every viewer polls whether or not anything changed, updates are up to one interval stale by construction, and nothing pauses polling in a background tab. There's also a subtler cost: the topology cache TTL and the poll interval are the same fifteen seconds, so a lone visitor lands on an expired entry nearly every time and pays the full uncached cost — the cache only earns its keep once several people are watching at once."
+    },
+    {
+      "decision": "Kept the service catalogue in version-controlled config files rather than a database.",
+      "alternatives": ["Database tables with an admin CRUD interface"],
+      "rationale": "Thirty-six catalogue entries and nine subscription prices are content that changes rarely and benefits from being diffable and reviewable in git. Framework config caching makes reads free, and it avoided building admin screens for a single-operator system.",
+      "tradeoff": "Every catalogue change needs a redeploy, and container names are hand-maintained strings with nothing verifying they refer to anything real. That cost is not hypothetical: a mismatch between a catalogue entry and its actual container name is exactly how one tile ended up quietly reporting itself offline. A foreign key would have made it impossible, and a five-line test asserting every declared container exists would have caught it."
+    }
+  ],
+  "learnings": [
+    "The DNS incident is the thing I actually took from this project. Every check was green for six weeks while most of the network's queries leaked in cleartext, because everything being measured was whether processes were alive rather than whether they were doing the right thing. Liveness is not correctness, and the gap between them is where problems live longest — precisely because nothing is complaining. Rebuilding the panel around the property that mattered, and then adding a staleness flag so it could admit when it had stopped knowing anything, changed how I think about monitoring generally: an observability surface that cannot distinguish 'fine' from 'no data' is worse than none, because it manufactures confidence.",
+    "The cAdvisor bug taught the same lesson from a different angle. A query that returns success with an empty result is the hardest kind of failure to notice, and the judgement call it forced — abandon the 'proper' metrics pipeline for a CLI call that costs two seconds but returns real numbers — was the right one, but it propagated. That two-second cost is why there's a cache layer, why container stats live on their own endpoint, and why the topology poll works the way it does. One upstream misconfiguration ended up shaping the architecture of two pages, which is a good reminder of how far a small constraint travels.",
+    "Building the poster proxy was the most satisfying piece. It starts as a small problem — artwork needs a token, tokens can't go in the browser — and becomes a textbook SSRF surface the moment you write a server-side fetcher that takes a URL. Constraining each source type by the mechanism that actually fits it, rather than reaching for one generic filter, is what made it defensible, and keeping the token out of the error logs was the detail I was most pleased to have thought of before it mattered.",
+    "Finally, this is the project where scope discipline was the whole exercise. It serves a handful of visitors and one operator, so nearly every complexity question had an obvious cheap answer, and the interesting work was deciding where to spend anyway. A hand-written physics simulation was worth it because the customisations are the point. A push channel for four widgets was not."
+  ],
+  "opensource": false,
+  "kind": "Infrastructure",
+  "accent": "pink",
+  "year": "2026 – present",
+  "order": 2,
+  "metrics": [
+    {
+      "label": "Containers",
+      "value": "48",
+      "note": "live, not a static figure"
+    },
+    {
+      "label": "Data sources",
+      "value": "9",
+      "note": "6 HTTP services, Prometheus, Loki, Docker"
+    },
+    {
+      "label": "Hand-written LOC",
+      "value": "7,793",
+      "note": "71 files, excluding generated components"
+    },
+    {
+      "label": "Landing render",
+      "value": "0.35s"
+    }
+  ]
+}
