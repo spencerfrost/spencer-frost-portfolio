@@ -1,11 +1,9 @@
 <template>
+  <!-- Opaque on purpose: the hero screenshot sits directly behind this bar and
+       fades on every route change, so any translucency would show as the rail
+       shifting colour mid-transition. Only height and type compact on scroll. -->
   <nav
-    :class="[
-      'sticky top-16 z-40 border-b transition-all duration-300',
-      isCompact
-        ? 'border-surface0 bg-base/85 backdrop-blur-md'
-        : 'border-transparent bg-transparent',
-    ]"
+    class="sticky top-16 z-40 border-b border-surface0 bg-base"
     aria-label="Projects"
   >
     <div
@@ -86,12 +84,31 @@ defineProps<{
 
 const isCompact = ref(false)
 
+/** Compacting gives up ~30px of height, and the browser's scroll anchoring
+ *  takes that off scrollY to keep the page still. On a single threshold that
+ *  drop re-expands the rail, which restores the scroll, which compacts it
+ *  again — a flicker loop. These two points sit further apart than the height
+ *  involved, so a state change can never undo itself. */
+const COMPACT_AT = 96
+const EXPAND_AT = 32
+
+let queued = false
+
+function measure() {
+  queued = false
+  const y = window.scrollY
+  if (!isCompact.value && y > COMPACT_AT) isCompact.value = true
+  else if (isCompact.value && y < EXPAND_AT) isCompact.value = false
+}
+
 function onScroll() {
-  isCompact.value = window.scrollY > 24
+  if (queued) return
+  queued = true
+  requestAnimationFrame(measure)
 }
 
 onMounted(() => {
-  onScroll()
+  measure()
   window.addEventListener('scroll', onScroll, { passive: true })
 })
 

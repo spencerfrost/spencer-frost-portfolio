@@ -1,5 +1,7 @@
 <template>
-  <header class="fixed top-0 z-50 w-full bg-base/85 px-4 backdrop-blur-md">
+  <header
+    :class="['fixed top-0 z-50 w-full px-4', isSolid ? 'bg-base' : 'bg-base/0']"
+  >
     <div class="mdcontainer mx-auto">
       <nav class="flex h-16 items-center justify-between">
         <div class="flex flex-1 items-center gap-2">
@@ -20,29 +22,36 @@
         </div>
 
         <!-- Desktop Navigation - hidden on mobile -->
+        <!-- One translucent pill holds the group, and each link takes its own
+             on hover. Four coloured pills side by side would fight; a neutral
+             container keeps the per-link colours as the only accent while
+             still giving the labels something to sit on when the header is
+             transparent over page content. -->
         <div class="hidden flex-1 md:flex md:justify-center">
-          <div class="flex items-center space-x-12">
+          <div
+            class="flex items-center gap-1 rounded-full border border-surface1/50 bg-surface0/40 px-2 py-1 backdrop-blur-md"
+          >
             <NuxtLink
               href="/about"
-              class="text-lg font-medium text-green transition-colors hover:text-flamingo lg:text-xl"
+              class="rounded-full px-4 py-1 text-lg font-medium text-green transition-colors hover:bg-surface1/60 hover:text-flamingo lg:text-xl"
             >
               About
             </NuxtLink>
             <NuxtLink
               href="/projects"
-              class="text-lg font-medium text-red transition-colors hover:text-blue lg:text-xl"
+              class="rounded-full px-4 py-1 text-lg font-medium text-red transition-colors hover:bg-surface1/60 hover:text-blue lg:text-xl"
             >
               Projects
             </NuxtLink>
             <NuxtLink
               href="/contact"
-              class="text-lg font-medium text-sapphire transition-colors hover:text-yellow lg:text-xl"
+              class="rounded-full px-4 py-1 text-lg font-medium text-sapphire transition-colors hover:bg-surface1/60 hover:text-yellow lg:text-xl"
             >
               Contact
             </NuxtLink>
             <NuxtLink
               href="/spencer-plus"
-              class="text-lg font-medium text-flamingo transition-colors hover:text-yellow lg:text-xl"
+              class="rounded-full px-4 py-1 text-lg font-medium text-flamingo transition-colors hover:bg-surface1/60 hover:text-yellow lg:text-xl"
             >
               Spencer+
             </NuxtLink>
@@ -110,8 +119,14 @@
 
 <script setup lang="ts">
 import { MenuIcon } from 'lucide-vue-next'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const isSheetOpen = ref(false)
 const showThemeDialog = ref(false)
+
+const route = useRoute()
+
+/** The project rail is a second bar right below the header; letting the page
+ *  show through both reads as a gap, so /projects gets a solid header. */
+const isSolid = computed(() => route.path.startsWith('/projects'))
 </script>
