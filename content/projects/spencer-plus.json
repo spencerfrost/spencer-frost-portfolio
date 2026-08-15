@@ -26,13 +26,41 @@
     "NGINX",
     "Cloudflare"
   ],
-  "coverImage": "/images/projects/spencer-plus/hero.png",
+  "coverImage": "/images/projects/spencer-plus/landing.png",
   "screenshots": [
-    "/images/projects/spencer-plus/hero.png",
-    "/images/projects/spencer-plus/topology-hover.png",
-    "/images/projects/spencer-plus/dns-panel.png",
-    "/images/projects/spencer-plus/pulse-strip.png",
-    "/images/projects/spencer-plus/storage.png"
+    "/images/projects/spencer-plus/landing.png",
+    "/images/projects/spencer-plus/self-hosted.png",
+    "/images/projects/spencer-plus/media.png",
+    "/images/projects/spencer-plus/details.png"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/spencer-plus/landing.png",
+      "alt": "Spencer+ landing page with a force-directed graph of Docker containers",
+      "caption": "The graph is the real server. Every node is a running container, sized by the memory it's actually using, and the lines are shared Docker networks. The number underneath is what nine cancelled subscriptions would have cost me since 2020."
+    },
+    {
+      "src": "/images/projects/spencer-plus/self-hosted.png",
+      "alt": "Receipt-style cards for cancelled subscriptions above a catalog of self-hosted services",
+      "caption": "Every subscription I dropped, written up as a receipt. Netflix, Disney+ and Crave cost $58.97 a month between them; eleven containers cover the same ground for nothing. Below that is the whole catalog, Spencer+ included — showing as offline, because it was."
+    },
+    {
+      "src": "/images/projects/spencer-plus/flip-demo.mp4",
+      "type": "video",
+      "poster": "/images/projects/spencer-plus/flip-demo-poster.jpg",
+      "alt": "Subscription cards flipping over to reveal the self-hosted pipeline that replaced them",
+      "caption": "Flip a card and you get the machinery behind it — request, find, fetch, organize, polish, serve. Nine pieces doing what one subscription used to."
+    },
+    {
+      "src": "/images/projects/spencer-plus/media.png",
+      "alt": "Top 10 most-played titles and an upcoming releases rail",
+      "caption": "Top ten by plays that actually happened, counted by Tautulli, plus whatever Sonarr and Radarr are waiting on. The poster art is fetched server-side so my Plex token never goes out to a visitor."
+    },
+    {
+      "src": "/images/projects/spencer-plus/details.png",
+      "alt": "Live host metrics and storage pool usage",
+      "caption": "The live tiles, each one fed by its own source so a dead service takes out one number instead of the row. The pool is 86.4% full and gives me about 59 days."
+    }
   ],
   "goals": "Every deployed project in this portfolio runs on one machine I administer, and for years the only public evidence of that was a bullet point claiming '40+ Docker containers.' The goal was to replace the claim with the thing itself: a page that reads the server's real state and renders it, so the infrastructure argues for itself rather than being asserted. The secondary goal was scope discipline. This serves a handful of visitors and one operator, which makes the interesting question not how it scales but which complexity is worth spending — a hand-written physics simulation, yes; a message bus for four polling widgets, no.",
   "role": [

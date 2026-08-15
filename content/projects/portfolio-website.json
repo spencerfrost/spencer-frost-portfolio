@@ -17,8 +17,22 @@
     "CircleCI",
     "PM2"
   ],
-  "coverImage": "/images/projects/portfolio.png",
-  "screenshots": ["/images/projects/portfolio.png"],
+  "coverImage": "/images/projects/portfolio/landing.png",
+  "screenshots": ["/images/projects/portfolio/landing.png"],
+  "visuals": [
+    {
+      "src": "/images/projects/portfolio/landing.png",
+      "alt": "The portfolio home page in the mocha flavour, with drifting background bubbles",
+      "caption": "The home page in mocha. The bubbles behind it are worked out ahead of time rather than at random on load, so the server and the browser draw the same thing and nothing shifts under you."
+    },
+    {
+      "src": "/images/projects/portfolio/theme-demo.mp4",
+      "type": "video",
+      "poster": "/images/projects/portfolio/theme-demo-poster.jpg",
+      "alt": "The theme switcher cycling the site through the four Catppuccin flavours",
+      "caption": "Four flavours, one click. Every colour on the site resolves through one layer of CSS variables, so the page, the bubbles and the accents all move together and no component has to know which theme is on."
+    }
+  ],
   "goals": "I needed a portfolio, but a wall of project cards tells an employer nothing; it proves you can render a grid. What I actually wanted was a place where each project gets room to explain its architecture, the problems worth talking about, and how they were solved, and where adding one is writing a JSON file rather than building a page. The second goal was less about the audience: a portfolio is the one project where I answer to nobody, so it's where I get to build the thing properly instead of shipping the quick fix, and where the choices (SSR, a typed content layer, my own deployment pipeline) are ones I have to live with rather than argue for.",
   "role": [
     "Sole Developer (Full-Stack)",

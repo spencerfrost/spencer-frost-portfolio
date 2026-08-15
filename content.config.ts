@@ -123,9 +123,12 @@ export default defineContentConfig({
               src: z.string(),
               caption: z.string(),
               alt: z.string().optional(),
-              // Diagrams render unframed and theme-aware; screenshots keep
-              // the crust backing and accent ring.
-              type: z.enum(['screenshot', 'diagram']).optional(),
+              // Diagrams render unframed and theme-aware; screenshots and
+              // videos keep the crust backing and accent ring.
+              type: z.enum(['screenshot', 'diagram', 'video']).optional(),
+              // Videos only: first-frame still, shown until the clip paints
+              // and left in place for anyone who prefers reduced motion.
+              poster: z.string().optional(),
             })
           )
           .optional(),

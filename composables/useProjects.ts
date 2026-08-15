@@ -20,7 +20,8 @@ export interface ProjectVisual {
   src: string
   caption: string
   alt?: string
-  type?: 'screenshot' | 'diagram'
+  type?: 'screenshot' | 'diagram' | 'video'
+  poster?: string
 }
 
 export interface ProjectTimelineEntry {
