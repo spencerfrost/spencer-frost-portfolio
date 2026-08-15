@@ -42,6 +42,8 @@
   },
   "devDependencies": {
     "@catppuccin/tailwindcss": "^0.1.6",
+    "@iconify-json/lucide": "^1.2.121",
+    "@iconify-json/lucide-lab": "^1.2.3",
     "autoprefixer": "^10.4.21",
     "class-variance-authority": "^0.7.1",
     "eslint-config-prettier": "10.1.2",
