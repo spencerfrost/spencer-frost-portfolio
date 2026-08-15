@@ -17,7 +17,7 @@
           <!-- Timeline Line -->
           <div
             class="absolute left-4 top-0 h-full w-0.5 bg-gradient-to-b from-red via-sapphire to-transparent md:left-8"
-          ></div>
+          />
 
           <!-- Job Entries -->
           <div
@@ -33,18 +33,28 @@
                   ? 'border-red bg-red/50'
                   : 'border-sapphire bg-sapphire/50'
               "
-            ></div>
+            />
 
             <!-- Job Card -->
             <div
               class="rounded-lg bg-surface0 p-6 shadow-sm transition-shadow hover:shadow-md"
             >
-              <h3
-                class="mb-4 text-xl font-semibold"
-                :class="index === 0 ? 'text-red' : 'text-sapphire'"
-              >
-                {{ job.role }}
-              </h3>
+              <div class="mb-4">
+                <h3
+                  class="text-xl font-semibold"
+                  :class="index === 0 ? 'text-red' : 'text-sapphire'"
+                >
+                  {{ job.role }}
+                </h3>
+                <p
+                  v-if="job.company"
+                  class="mt-1 text-sm font-medium text-muted-foreground"
+                >
+                  {{ job.company }}
+                  <span v-if="job.period">· {{ job.period }}</span>
+                  <span v-if="job.location">· {{ job.location }}</span>
+                </p>
+              </div>
 
               <ul v-if="job.points?.length" class="space-y-2">
                 <li
@@ -68,20 +78,22 @@
 
       <Separator class="my-12 bg-mantle" />
 
-      <!-- Career Break Section -->
-      <div v-if="data.careerBreak" class="mt-16">
+      <!-- Independent Work Section -->
+      <div v-if="data.independentWork" class="mt-16">
         <h2
           class="mb-8 text-center font-rounded text-3xl font-bold text-green md:text-4xl"
         >
-          {{ data.careerBreak.title }}
+          {{ data.independentWork.title }}
         </h2>
 
         <div class="flex flex-col gap-8 md:flex-row md:gap-12">
           <!-- Image -->
           <div class="flex-shrink-0 md:w-1/3">
             <CircleImage
-              src="/images/spencer/barista.webp"
-              alt="Spencer Frost during career break"
+              :src="
+                data.independentWork.image ?? '/images/spencer/barista.webp'
+              "
+              alt="Spencer Frost"
               color="green"
               size="lg"
               class="mx-auto"
@@ -94,19 +106,19 @@
               class="rounded-lg bg-gradient-to-br from-green/10 to-teal/10 p-6 md:p-8"
             >
               <p
-                v-if="data.careerBreak.desc"
+                v-if="data.independentWork.desc"
                 class="mb-6 text-base leading-relaxed text-text"
               >
-                {{ data.careerBreak.desc }}
+                {{ data.independentWork.desc }}
               </p>
 
               <h3 class="mb-4 text-lg font-semibold text-green">
-                Accomplishments During This Time:
+                {{ data.independentWork.pointsTitle ?? 'Selected work' }}
               </h3>
 
-              <ul v-if="data.careerBreak.points?.length" class="space-y-3">
+              <ul v-if="data.independentWork.points?.length" class="space-y-3">
                 <li
-                  v-for="(point, index) in data.careerBreak.points"
+                  v-for="(point, index) in data.independentWork.points"
                   :key="index"
                   class="flex items-start gap-3"
                 >
@@ -131,12 +143,17 @@ interface ExperienceJourneyProps {
     professionalExperience?: {
       jobs?: Array<{
         role: string
+        company?: string
+        period?: string
+        location?: string
         points: string[]
       }>
     }
-    careerBreak?: {
+    independentWork?: {
       title: string
       desc?: string
+      pointsTitle?: string
+      image?: string
       points?: string[]
     }
   }

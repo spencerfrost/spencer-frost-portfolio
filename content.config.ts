@@ -7,6 +7,9 @@ export default defineContentConfig({
       source: 'about.json',
       schema: z.object({
         title: z.string(),
+        // Hero copy. Lives here rather than in Introduction.vue so the
+        // positioning can change without touching a component.
+        tagline: z.string(),
         overview: z.string(),
         keyHighlights: z.array(
           z.object({
@@ -19,27 +22,26 @@ export default defineContentConfig({
           jobs: z.array(
             z.object({
               role: z.string(),
+              company: z.string().optional(),
+              period: z.string().optional(),
+              location: z.string().optional(),
               points: z.array(z.string()),
             })
           ),
         }),
-        careerBreak: z.object({
+        // The period since Aug 2023. Same shape the old `careerBreak` had,
+        // but framed as work done rather than time explained.
+        independentWork: z.object({
           title: z.string(),
           desc: z.string(),
+          pointsTitle: z.string().optional(),
+          image: z.string().optional(),
           points: z.array(z.string()),
         }),
         skills: z.array(
           z.object({
             title: z.string(),
             points: z.array(z.string()),
-          })
-        ),
-        projects: z.array(
-          z.object({
-            title: z.string(),
-            desc: z.string(),
-            tech: z.string(),
-            contribution: z.string(),
           })
         ),
         education: z.array(

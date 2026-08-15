@@ -1,185 +1,156 @@
 {
   "title": "About Me",
-  "overview": "Spencer is a highly motivated and technically proficient web developer with a strong foundation in frontend development, a growing expertise in DevOps and infrastructure management, and a proven ability to lead and contribute effectively in project environments, including significant open-source contributions. With formal education in web development and hands-on professional experience, Spencer has leveraged a recent period of self-directed learning to dramatically expand their skill set, particularly in modern React and robust Linux server administration. Known for a commitment to building \"clean solutions, not qck fixes,\" Spencer values sustainable code practices, technical excellence, and bringing a unique blend of technical precision and creative problem-solving derived from diverse personal experiences.",
+  "tagline": "Full-stack developer · Clean solutions, not quick fixes",
+  "overview": "I'm a full-stack developer in London, Ontario. I started out building interfaces in Vue and React, and over the last few years I've followed the stack down: Python and FastAPI services, PostgreSQL and background job queues, real-time WebSocket layers, and the Linux server that all of it deploys onto. The thread running through my work is finding the one seam where a change belongs, so that swapping a theme, moving an API key server-side, or replacing a machine-learning pipeline is a contained edit rather than a rewrite. I'd rather spend an afternoon making the careless path impossible than spend a year remembering to be careful.",
   "keyHighlights": [
     {
-      "title": "Frontend Expertise",
-      "desc": "Specializing in component-driven architecture, UI development, and modern JavaScript frameworks (Vue, React, Nuxt)."
+      "title": "Full-Stack, End to End",
+      "desc": "React and Vue on the front, FastAPI/Express and PostgreSQL behind them, and the deployment pipeline and server underneath. I ship and operate what I build."
     },
     {
-      "title": "DevOps & Infrastructure",
-      "desc": "Extensive practical experience building, securing, and managing a robust self-hosted Linux server environment with 40+ Docker containers."
+      "title": "Architecture That Makes Change Cheap",
+      "desc": "One chokepoint per concern: a single module that knows the API key, one variable layer driving four themes, one allowlist standing between a request body and the database."
     },
     {
-      "title": "Leadership & Project Management",
-      "desc": "Currently serving as Lead Frontend Developer for a significant open-source project (400+ commits)."
+      "title": "Security by Structure",
+      "desc": "Found and fixed real flaws in my own systems — an identifier being trusted as a credential, an API key shipped in a client bundle, mass-assignable update endpoints — by removing the failure mode rather than patching the symptom."
     },
     {
-      "title": "Technical Depth",
-      "desc": "Proficient in TypeScript, modern CSS (Tailwind, SCSS, Shadcn UI), state management, build tools (Vite), CI/CD, Python/Flask."
+      "title": "Leading Contributors",
+      "desc": "Lead frontend developer on an open-source platform with seven other contributors: 371 commits and 112 pull requests reviewed and merged in eleven weeks, on standards and tooling I introduced."
     },
     {
-      "title": "Problem Solver",
-      "desc": "Enjoys diving into complex challenges and implementing the \"right\" solution."
+      "title": "Infrastructure & DevOps",
+      "desc": "A self-administered Linux server running 47 containers behind NGINX and Cloudflare, with Prometheus, Grafana and Loki for observability. It's the production environment my own projects deploy to."
     },
     {
-      "title": "Unique Perspective",
-      "desc": "Background in music, event organization, and travel fosters creativity and collaboration."
+      "title": "Real-Time & Applied ML",
+      "desc": "GPU-accelerated audio separation pipelines, Celery and Redis job orchestration with progress streamed over WebSockets, and browser-side audio graphs built on the Web Audio API."
     }
   ],
   "professionalExperience": {
     "title": "Professional Experience",
     "jobs": [
       {
-        "role": "Vue.js Front-End Developer (First Role)",
+        "role": "Frontend Developer",
+        "company": "EventConnect Inc.",
+        "period": "July 2021 – August 2023",
+        "location": "London, ON",
         "points": [
-          "Initially focused on core frontend development using Vue.js.",
-          "Stepped into an interim lead developer role during a period of transition."
+          "Built and maintained a comprehensive shared component library used across the product.",
+          "Collaborated closely on a complex sports bracketing system, one of the platform's most involved features.",
+          "Expanded from dedicated frontend work into full-stack tasks over the course of the role."
         ]
       },
       {
-        "role": "UI/Full-Stack Developer (Second Role)",
+        "role": "Vue.js Frontend Developer",
+        "company": "Sport-Travel / Tournkey",
+        "period": "January 2019 – July 2021",
+        "location": "London, ON",
         "points": [
-          "Began as a dedicated frontend developer, successfully building a comprehensive component library.",
-          "Collaborated closely on a complex feature involving a sports bracketing system.",
-          "Later transitioned to full-stack tasks."
+          "Core frontend development on the company's Vue.js application.",
+          "Stepped into an interim lead developer role during a period of team transition."
         ]
       }
     ]
   },
-  "careerBreak": {
-    "title": "The Pivotal \"Career Break\"",
-    "desc": "Following a period of intense professional challenges and personal focus on mental health, Spencer took an intentional break from traditional employment (approx. 1.5-2 years). This time was strategically utilized as a period of intensive self-directed learning and practical skill acquisition, transforming existing knowledge and adding significant new areas of expertise. This period was marked by:",
+  "independentWork": {
+    "title": "Independent Development",
+    "desc": "Since August 2023 I've worked independently: client projects, open-source contribution, and a set of applications I designed, built, deployed, and now operate myself. This is where most of my backend, infrastructure, and applied machine-learning experience comes from, and every project below is documented as a full case study with the architecture and the trade-offs written down.",
+    "pointsTitle": "Selected work from this period",
     "points": [
-      "Deepening existing web development skills.",
-      "Aggressively learning and gaining hands-on experience with the React ecosystem.",
-      "Building and mastering personal DevOps and server administration skills through a large-scale home lab project.",
-      "Taking a lead role in a significant open-source project.",
-      "Initiating and developing a new open-source, AI-powered full-stack application."
+      "Open Karaoke Studio — a self-hosted karaoke platform with GPU-accelerated vocal separation, Celery/Redis job orchestration, and WebSocket state synchronised across every device in a session. Migrated Flask to FastAPI and Socket.IO to native WebSockets mid-project, raising backend test coverage from 47% to 80%.",
+      "Crafty Q Face Painting — a Next.js 16 marketing and booking site delivered for a working client, cutting image payload by 89% and taking bookings through a Server Action with no database or third-party form service.",
+      "Blueprint — lead frontend developer on an open-source Minecraft content platform, contributing 371 of its 756 commits and merging 112 pull requests in eleven weeks while introducing the linting, review, documentation, and issue-triage process seven volunteers worked within.",
+      "Marquee, TaskMaster and Skin Anvil — full-stack applications covering API proxying and third-party integration, httpOnly-cookie JWT auth with versioned migrations and transactional tests, and browser-side 3D raycasting and canvas pixel manipulation.",
+      "Spencer+ — a Linux server running 47 Docker containers behind NGINX and Cloudflare, secured with UFW, Fail2ban and Let's Encrypt, monitored with Prometheus, Grafana and Loki, and serving as the deployment target for the projects above."
     ]
   },
   "skills": [
     {
-      "title": "Advanced Frontend Development",
+      "title": "Frontend",
       "points": [
-        "React Proficiency",
-        "TypeScript Mastery",
-        "Modern Frameworks & Styling (React 19, Tailwind v4, Shadcn UI, SCSS)",
-        "Build Tools (Vite)",
-        "State Management & Data Fetching (Pinia, Zustand, TanStack Query)",
-        "Performance & Best Practices (useMemo, Error Boundaries)"
+        "React 19 and Vue 3 / Nuxt 3, with SSR and hydration-safe patterns",
+        "TypeScript in strict mode, end to end",
+        "Next.js App Router, React Server Components and Server Actions",
+        "Tailwind CSS, Shadcn/UI and Radix primitives, SCSS",
+        "TanStack Query, Zustand, Pinia; React Hook Form and Zod",
+        "Web Audio API, Three.js raycasting, canvas pixel manipulation",
+        "Accessibility and performance: LCP request ordering, prefers-reduced-motion, semantic markup"
       ]
     },
     {
-      "title": "Backend Development (Python/Flask)",
-      "points": ["RESTful API Development", "Core Backend Logic Implementation"]
-    },
-    {
-      "title": "AI/ML Integration",
-      "points": ["Integration of Demucs (PyTorch-based) AI model"]
-    },
-    {
-      "title": "DevOps & Infrastructure Management (\"Spencer Plus\")",
+      "title": "Backend",
       "points": [
-        "Linux Server Administration",
-        "Docker Ecosystem (40+ containers)",
-        "Web Server & Proxying (NGINX, Cloudflare)",
-        "Security (UFW, Fail2ban, Let's Encrypt)",
-        "Networking & DNS (Pi-hole, Unbound)",
-        "Monitoring & Logging (Grafana, Prometheus, Loki, cAdvisor)",
-        "Self-Hosting Philosophy"
-      ],
-      "note": "Acknowledges foundational Linux/Docker/Networking skills applicable to cloud environments (AWS/Azure/GCP)."
-    },
-    {
-      "title": "Project Leadership & Management",
-      "points": [
-        "Lead Frontend Developer (Open Source Project)",
-        "Managing and Contributing (400+ commits)",
-        "Leading Major Migrations",
-        "Implementing Structured Project Management",
-        "Initiating and Leading New Projects"
+        "Python with FastAPI and Flask; Node.js with Express",
+        "PostgreSQL with SQLAlchemy/Alembic and Knex; versioned migrations",
+        "Celery and Redis for background jobs with streamed progress",
+        "Native WebSockets for real-time, session-isolated state",
+        "JWT auth, httpOnly cookie sessions, CORS allowlists, threat modelling",
+        "REST API design with Pydantic and Zod validation at the boundary"
       ]
     },
     {
-      "title": "CI/CD & Deployment",
+      "title": "Infrastructure & DevOps",
       "points": [
-        "Automated Deployments (CircleCI)",
-        "Deployment Strategies (PM2, SCP, rsync, Docker)"
+        "Linux server administration; Docker and Docker Compose across 47 containers",
+        "NGINX reverse proxying, Cloudflare, Let's Encrypt TLS",
+        "Security hardening with UFW and Fail2ban; Pi-hole and Unbound for DNS",
+        "Observability with Prometheus, Grafana, Loki and cAdvisor",
+        "CI/CD with CircleCI and GitHub Actions; PM2 clusters, rsync deploys, rollback and health-gated releases"
       ]
     },
     {
-      "title": "General Technical Proficiency",
+      "title": "Applied ML & Audio",
       "points": [
-        "Linux Command Line",
-        "Networking Fundamentals (DNS, Routing)",
-        "Monorepo Management (pnpm)"
+        "PyTorch model integration: Demucs, Mel-Band Roformer, WhisperX",
+        "Forced alignment for lyric timing, in place of speech recognition",
+        "DSP with librosa: beat tracking, chroma-based chord detection, probabilistic YIN pitch tracking",
+        "GPU resource management and VRAM lifecycle across concurrent consumers"
       ]
-    }
-  ],
-  "projects": [
-    {
-      "title": "Open Karaoke Studio",
-      "desc": "AI-powered web application for creating karaoke tracks.",
-      "tech": "Technologies: React 19, Python/Flask, Demucs, Docker, etc.",
-      "contribution": "Contribution: Initiated, designed, and built core functionality."
     },
     {
-      "title": "Create Mod Website",
-      "desc": "Official website for a popular Minecraft mod.",
-      "tech": "Technologies: React 19, TypeScript, Tailwind v4, Shadcn UI, etc.",
-      "contribution": "Contribution: Led frontend development, implemented type safety, handled migrations."
-    },
-    {
-      "title": "Minecraft Skin Merger",
-      "desc": "Application for merging Minecraft skins.",
-      "tech": "Technologies: React, Tailwind, Canvas API, Node.js backend.",
-      "contribution": "Contribution: Designed and built unique application demonstrating complex interactions."
-    },
-    {
-      "title": "Artist Portfolio",
-      "desc": "Implemented a self-hosted CMS solution for a client.",
-      "tech": "Technologies: Strapi JS.",
-      "contribution": "Contribution: Demonstrated ability to work with content management systems."
-    },
-    {
-      "title": "PowerLevel10K Catppuccin Theme",
-      "desc": "Created a popular, niche theme for a ZSH prompt.",
-      "contribution": "Contribution: Demonstrates attention to detail and contributing to the developer tool ecosystem."
+      "title": "Testing & Tooling",
+      "points": [
+        "Vitest, Jest, Supertest and Testing Library; transaction-per-test isolation against real databases",
+        "ESLint, Prettier, Husky and lint-staged; type-checking and linting as build gates",
+        "Vite, pnpm workspaces, monorepo management",
+        "Git flow with typed branch prefixes, PR review, and issue triage at team scale"
+      ]
     }
   ],
   "education": [
     {
       "degree": "College Diploma, Internet Applications and Web Development",
-      "desc": "Graduated with Honors, Dean's List, 4.2 GPA. Graduated: 2018",
-      "extra": "Completed an online course focusing on Vue.js which provided the foundation for first professional role."
+      "desc": "Graduated 2018 with Honours and Dean's List standing, 4.2 GPA.",
+      "extra": "Followed with self-directed study in Vue.js, which led directly into my first professional role."
     }
   ],
   "philosophy": [
     {
-      "title": "Core Philosophy: \"Clean Solutions, Not Qck Fixes.\"",
-      "desc": "Strong belief in building sustainable, maintainable code bases."
+      "title": "Clean Solutions, Not Quick Fixes",
+      "desc": "The durable fix is rarely remembering to be careful. It's changing the structure so the careless path stops existing."
     },
     {
-      "title": "Problem-Solving",
-      "desc": "Enjoys tackling challenging technical problems and finding the most effective solution."
+      "title": "Find the One Seam",
+      "desc": "A change should have exactly one place it belongs. When it does, security fixes get cheap and features stop rippling; when it doesn't, everything is a rewrite."
     },
     {
-      "title": "Learning & Curiosity",
-      "desc": "Constantly learning new technologies and skills. Known for having a broad base of knowledge."
+      "title": "Complexity Spent Deliberately",
+      "desc": "I'd rather defend an architecture against a stated scale than build for an imaginary one. Knowing what complexity you declined matters as much as what you built."
     },
     {
-      "title": "UI/Aesthetic",
-      "desc": "Drawn to clean, fun, and visually appealing designs."
+      "title": "Shipping Is Part of the Application",
+      "desc": "Tests that gate the build, a release that can roll back, a health check that has to pass. Deployment isn't a step after the work; it's part of it."
     },
     {
-      "title": "Unique Perspective",
-      "desc": "Life experiences outside of tech foster a creative, adaptable, and user-centered approach."
+      "title": "Curiosity, Downward",
+      "desc": "Most of what I know came from following a problem past the layer I was comfortable in — into the audio graph, the GPU, the reverse proxy, the migration."
     },
     {
-      "title": "Work Style",
-      "desc": "Described as \"good vibes\" and \"chill,\" while internally driven by a desire for technical correctness."
+      "title": "Good Company to Work With",
+      "desc": "Relaxed on the surface, quietly uncompromising about getting it right. Code review should make contributing feel safe, not expensive."
     }
   ],
-  "targetCareer": "Primarily targeting Frontend Developer roles initially, leveraging extensive experience in UI, component development, Vue, and React. Also open to roles involving DevOps or a blend of frontend and infrastructure where acquired skills in Linux, Docker, and system management could provide unique value. Seeking a role where skills can be fully utilized, contribution is valued, and there's opportunity for continued learning and growth in a positive technical environment that aligns with a philosophy of building quality, sustainable software."
+  "targetCareer": "I'm looking for a full-stack role where I can work across the whole surface — interface, API, data model, and the pipeline that ships it — on a team that reviews each other's thinking rather than just each other's syntax. My strongest work is architectural: finding where a system's seams belong so it stays cheap to change. Based in London, Ontario, and open to remote, hybrid, or on-site."
 }

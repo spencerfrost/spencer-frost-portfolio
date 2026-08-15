@@ -16,10 +16,10 @@
         >
           <!-- Category Header -->
           <button
-            @click="toggleCategory(index)"
             class="flex w-full items-center justify-between text-left"
             :aria-expanded="expandedCategories.includes(index)"
             :aria-controls="`skill-content-${index}`"
+            @click="toggleCategory(index)"
           >
             <h3
               class="text-xl font-semibold"
@@ -69,7 +69,7 @@
               </p>
               <NuxtLink href="/spencer-plus">
                 <Button variant="link" class="h-auto p-0 text-blue">
-                  Check out Spencer Plus →
+                  Check out Spencer+ →
                 </Button>
               </NuxtLink>
             </div>

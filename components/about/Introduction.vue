@@ -18,16 +18,21 @@
         <h1 class="font-rounded font-black text-rosewater">
           Spencer<span class="text-mauve">Frost</span>
         </h1>
-        <h5 class="italic text-peach">
-          Composing Clean Code & Crafting Engaging UIs
-        </h5>
-        <p class="max-w-prose text-lg md:text-xl">
-          Hi there! I'm a passionate web developer who loves building beautiful
-          user interfaces and understanding how everything works under the hood.
-          I believe in creating robust, maintainable code that lasts.
-        </p>
+        <h5 class="italic text-peach">{{ data.tagline }}</h5>
+        <p class="max-w-prose text-lg md:text-xl">{{ data.overview }}</p>
       </div>
     </div>
     <Separator class="mt-16 bg-mantle md:mt-24" />
   </section>
 </template>
+
+<script setup lang="ts">
+interface IntroductionProps {
+  data: {
+    tagline: string
+    overview: string
+  }
+}
+
+defineProps<IntroductionProps>()
+</script>
