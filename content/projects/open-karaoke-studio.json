@@ -1,8 +1,8 @@
 {
   "title": "Open Karaoke Studio",
   "slug": "open-karaoke-studio",
-  "description": "Sole developer of a self-hosted, AI-powered karaoke system. Builds a karaoke library from YouTube with AI vocal separation, synchronized lyrics, and real-time multi-device sessions where performers join from their phones.",
-  "longDescription": "Open Karaoke Studio is a self-hosted karaoke platform designed for small gatherings. Frustrated by the lack of karaoke versions for many songs, I built a system that turns any YouTube track into a karaoke track: songs are downloaded, run through AI vocal separation (Demucs + Roformer three-track separation into lead vocals, backing vocals, and instrumental), and analyzed for BPM, guitar chords, vocal range, and loudness — all as background jobs with live progress. At a party, one device hosts the session on the big screen while performers join by QR code from their phones to queue songs and control their performance. Player state, queue, and performance controls stay synchronized across every device in real time over WebSockets, with session-isolated state so multiple sessions can run on one server.",
+  "description": "A self-hosted karaoke platform that turns any YouTube song into a karaoke track with AI vocal separation, then runs the whole party in real time across everyone's phones.",
+  "longDescription": "Open Karaoke Studio solves a specific annoyance: most songs never got an official karaoke version. Songs are downloaded from YouTube, split by a GPU-accelerated ML pipeline into independent lead vocal, backing vocal, and instrumental stems, and analyzed for BPM, guitar chords, vocal range, and loudness, all as background jobs with progress streamed to the browser. At showtime one screen hosts the session while performers join by QR code from their phones to queue songs and control the mix, with player state, queue, and performance controls synchronized across every device over WebSockets and every piece of state isolated per session.",
   "liveUrl": "",
   "repoUrl": "https://github.com/spencerfrost/open-karaoke-studio",
   "tech": [
@@ -14,17 +14,23 @@
     "TanStack Query",
     "Zustand",
     "Web Audio API",
+    "Tone.js",
     "Python",
     "FastAPI",
     "SQLAlchemy",
+    "Alembic",
     "PostgreSQL",
     "Celery",
     "Redis",
     "WebSockets",
-    "Demucs",
+    "JWT",
     "PyTorch",
+    "Demucs",
+    "Roformer",
+    "WhisperX",
     "librosa",
-    "yt-dlp"
+    "yt-dlp",
+    "Docker"
   ],
   "coverImage": "/images/projects/open-karaoke-studio/player.png",
   "screenshots": [
@@ -32,53 +38,73 @@
     "/images/projects/open-karaoke-studio/search.png",
     "/images/projects/open-karaoke-studio/library.png"
   ],
-  "goals": "Make AI-powered karaoke accessible for songs that never got an official karaoke version, and make hosting a karaoke night effortless: one self-hosted server, a big screen, and everyone's phone as a remote. The project prioritizes real-time multi-device synchronization, high-quality audio separation, and a polished party-ready experience over enterprise scale.",
+  "goals": "Make karaoke work for songs that never got an official karaoke version, and make hosting a karaoke night effortless: one self-hosted server, a big screen, and everyone's phone as a remote. The scope was deliberately fixed at 5–10 concurrent users in a living room, which made the interesting engineering question not 'how does this scale' but 'what is the right architecture when it explicitly doesn't need to': where to spend complexity (session isolation, the separation pipeline, real-time sync) and where to refuse it.",
   "role": ["Sole Developer (Full-Stack)"],
-  "techStack": "React 19 and TypeScript frontend built with Vite, styled with Tailwind CSS v4 and Shadcn/UI; TanStack Query for server state and Zustand for client state; multi-track audio playback with per-track gain via the Web Audio API. FastAPI backend with SQLAlchemy and Alembic on PostgreSQL (SQLite in dev); Celery workers over Redis for background processing; native WebSockets for real-time session sync; JWT authentication. Audio pipeline uses yt-dlp for downloads, Demucs and Roformer (PyTorch, GPU-accelerated) for vocal separation, and librosa for BPM, chord, and vocal-range analysis.",
+  "techStack": [
+    "The frontend is React 19 with strict TypeScript, built on Vite and styled with Tailwind CSS v4 over Radix primitives (Shadcn/UI). Server state lives in TanStack Query; client state is split across focused Zustand stores rather than one monolithic player store, with React Hook Form and Zod for forms. Playback is a hand-built Web Audio graph: each separated stem gets its own AudioBufferSource and GainNode, all three feed a single normalization gain node that applies the server-measured per-song correction as 10^(dB/20), and that feeds an analyser before the destination, so per-stem volume and loudness correction are independent stages of one graph rather than competing multipliers. Lyrics rendering is a custom LRC renderer written to replace react-lrc, because the off-the-shelf component couldn't express count-in overlays during instrumental gaps or vertical centering of first and last lines. The app ships as a PWA via vite-plugin-pwa/Workbox.",
+    "The backend is FastAPI on Uvicorn with SQLAlchemy and Alembic (37 migrations) against PostgreSQL, with a repository layer between services and models and Pydantic schemas at the API boundary; 17 routers cover songs, sessions, queue, lyrics, jobs, users, and the metadata providers. Auth is JWT via python-jose with host/admin dependency guards. All heavy work runs as Celery tasks over Redis, with progress reported back through a global job WebSocket, so a five-minute separation is a progress bar rather than a hung request. Real-time state uses exactly two native WebSocket endpoints (/ws/jobs for global job progress and /ws/session/{session_id} for all karaoke functionality) with a connection manager that maintains per-session rooms and per-session cleanup locks.",
+    "The audio pipeline is where most of the depth is. yt-dlp handles ingestion; separation runs through seven interchangeable engines behind a common function interface, the default being a three-stage chain of Demucs htdemucs_ft → Mel-Band Roformer karaoke model → Roformer de-noise, which yields genuinely independent lead vocal, backing vocal, and instrumental stems. Analysis is librosa: BPM via beat tracking, chord detection by syncing chroma features to detected beat frames and matching each beat against 24 major/minor templates, vocal range via probabilistic YIN (pyin) on the isolated vocal track, and RMS loudness. Lyrics are fetched from LRCLIB/syncedlyrics and then optionally re-timed by WhisperX forced alignment, running the wav2vec2 phoneme model against the isolated vocal stem with the known LRC text fed in as segments, so no ASR transcription is needed. Metadata is enriched from MusicBrainz, iTunes, and AcoustID. Because upstream Demucs pinned an old torchaudio, the project depends on a personal fork of Demucs with relaxed requirements."
+  ],
   "features": [
     {
-      "title": "YouTube to Karaoke",
-      "description": "Search YouTube Music, download any song, and automatically separate vocals from the instrumental using AI — including three-track separation into lead vocals, backing vocals, and instrumental."
+      "title": "Three-track separation behind a pluggable engine interface",
+      "description": "Seven interchangeable separation engines implement a common interface and are selected per job, from a fast 2-stem Demucs baseline to multi-stage three-track variants built on different Roformer models. The default chains Demucs → Roformer karaoke → de-noise, running Roformer on vocals-only audio so lead and backing vocals separate without instrumental bleed-through. Treating separation quality as an interface problem made it possible to evaluate seven approaches against real audio and swap the default without touching the pipeline."
     },
     {
-      "title": "Multi-Device Sessions",
-      "description": "Host on the main screen while performers join by session code or QR code from their phones to queue songs and control the performance in real time."
+      "title": "Forced alignment to fix lyric timing",
+      "description": "LRC files from public sources are frequently misaligned. Rather than transcribing audio from scratch, the system feeds the known lyric text into WhisperX's wav2vec2 forced-alignment model and aligns it against the song's own isolated vocal stem: a much easier and more accurate problem than ASR, since the correct words are already known. This runs as its own Celery job with its own progress reporting."
     },
     {
-      "title": "Synchronized Lyrics",
-      "description": "Auto-fetches LRC lyrics from multiple providers and displays them synced to the music with auto-scroll, tap-to-seek, count-in cues, and timing offset adjustment."
+      "title": "Session-isolated real-time sync",
+      "description": "Player state, queue, and performance controls propagate to every connected device over a single per-session WebSocket endpoint. Every piece of session state is keyed by session_id with no global state dictionaries anywhere (the project's hard invariant), so multiple independent karaoke sessions share one server without leaking into each other."
     },
     {
-      "title": "Performance Controls",
-      "description": "Independent volume sliders for vocals, backing vocals, and instrumental, plus lyrics size and chord display — synchronized across every connected device via WebSocket."
+      "title": "Browser-side stem mixing with loudness normalization",
+      "description": "Separated stems play simultaneously through independent Web Audio gain nodes, so a singer can drop lead vocals, keep backing vocals for support, and adjust the instrumental mid-song. A separate normalization node applies the per-song correction measured server-side during analysis, so nobody gets blasted when the queue moves between a quiet acoustic track and a loud one."
     },
     {
-      "title": "Audio Analysis",
-      "description": "Automatic BPM detection, guitar chord detection with an in-player chord carousel, vocal range detection (e.g. G2–E5), and per-song loudness normalization."
+      "title": "Non-blocking ML pipeline with live progress",
+      "description": "Download, GPU separation, and analysis run as Celery tasks with progress mapped into phase-scoped ranges (download 0–30%, separation 30–90%, analysis 90–100%) and streamed over WebSocket. Engine sub-progress is remapped into the phase window, so a Demucs model reporting '45% of 2 models' becomes a coherent overall percentage. Three-track engines also expose an on_vocals_ready callback so downstream work can start the moment vocals exist, before the full job finishes."
     },
     {
-      "title": "Background Processing",
-      "description": "Celery workers handle downloads, GPU-accelerated separation, and analysis without blocking the UI, with live progress streamed over WebSocket."
+      "title": "Demo account pool for public access",
+      "description": "A published username/password resolves to a pool of real host accounts, so two visitors get two isolated sessions instead of colliding in one. Sessions are short-lived, new-song downloads are quota-limited per session and per day across the pool, and queuing existing library songs is unlimited; the compute-expensive operation is the only one metered. It runs the real application with no crippled demo mode, while a leaked credential can't run up unbounded GPU jobs."
     }
   ],
   "challenges": [
     {
-      "challenge": "Keeping player state, queue, and performance controls in sync across many devices in real time",
-      "solution": "Designed a two-endpoint WebSocket architecture: one global channel for job progress and one unified per-session channel for all karaoke functionality, with every piece of state keyed by session ID so multiple sessions run on one server without interference."
+      "challenge": "Roformer's karaoke model left instrumental bleed-through when separating lead from backing vocals, and the obvious fix (subtracting stems) sounded worse.",
+      "solution": "Restructured the pipeline instead of the model. Demucs runs first to produce a combined vocal track and a clean instrumental; Roformer then runs on the vocals-only audio, where there is no instrumental content left to bleed through, and a final Roformer de-noise pass cleans the extracted backing vocals. The insight was that the model was fine; it was being handed the wrong input. Because engines sit behind a shared interface, this was a new engine implementation rather than a pipeline rewrite, and the losing approaches stayed in the repo as comparison points."
     },
     {
-      "challenge": "Getting clean karaoke tracks from arbitrary YouTube audio",
-      "solution": "Built a pluggable separation-engine system with five engines, defaulting to a three-stage pipeline (Demucs → Roformer → de-noise) that produces independent lead-vocal, backing-vocal, and instrumental tracks with GPU acceleration and CPU fallback."
+      "challenge": "The WebSocket layer treated a device ID as proof of host authority, but device IDs are handed out by unauthenticated endpoints.",
+      "solution": "Any client that guessed or replayed a device ID could have claimed host control of someone else's session: skip songs, end the session, change the queue. The fix was to make host authority derive from the authenticated user: the socket verifies the JWT and compares its subject against KaraokeSession.host_user_id, and a device ID is treated as an identifier for routing, never as a credential. The broader lesson was that an identifier handed out without authentication can never be promoted to a credential later, no matter how unguessable it looks."
     },
     {
-      "challenge": "Making sessions resilient to real-world network hiccups",
-      "solution": "Implemented a 30-second grace period on host disconnect so a browser refresh or brief network drop doesn't end the session for everyone, with automatic session recovery and reconnection handling on the client."
+      "challenge": "A host refreshing their browser tore down the session for everyone else.",
+      "solution": "Added a 30-second grace period: on host disconnect the session schedules an async termination task rather than terminating immediately, and a host reconnecting within the window cancels the pending task. That introduced a race between disconnect cleanup and reconnect, so each session gets its own asyncio lock guarding the cleanup path (per-session rather than global, since a global lock would serialize unrelated sessions)."
     },
     {
-      "challenge": "Mixing multiple audio stems in the browser with per-song volume consistency",
-      "solution": "Used the Web Audio API to play the separated tracks simultaneously through independent gain nodes, applying per-song loudness correction (measured server-side via RMS analysis) so every song plays at a consistent volume."
+      "challenge": "Separation, Whisper ASR, and forced alignment all want the GPU, and each holds VRAM after finishing.",
+      "solution": "Built a small refcounted GPU activity tracker that every GPU consumer brackets its work with. While any consumer is active, cleanup is cancelled; when the last one finishes, a timer schedules VRAM release after a configurable idle period. The idle delay matters more than it looks: releasing immediately means paying model reload cost on every song in a batch, while never releasing means a single long-running worker slowly starves the card. The refcount, not the timer, is what makes concurrent consumers safe."
+    },
+    {
+      "challenge": "Two framework migrations mid-project on an app that was actively being used at parties.",
+      "solution": "Moved Flask → FastAPI for async and Pydantic-driven APIs, and Socket.IO → native WebSockets to match. Both were staged: the FastAPI work started as a parallel proof of concept, the WebSocket layer was migrated first since it was the actual blocker, and the endpoint surface was consolidated to exactly two endpoints during the move rather than porting the Socket.IO event sprawl one-for-one. Backend test coverage was pushed from 47% to 80% as part of stabilizing it; the migration is what forced the test suite to become real."
+    },
+    {
+      "challenge": "The queue could jump between a quiet acoustic recording and a loud modern master, and per-stem volume controls made naive gain fixes worse.",
+      "solution": "Loudness is measured server-side during analysis as a per-song dB correction and stored with the song. In the browser it becomes a dedicated normalization GainNode that the three stem gain nodes feed into, converting dB to linear amplitude as 10^(dB/20). Keeping normalization as a separate stage in the audio graph rather than folding it into the per-stem gains means a user's vocal-volume setting stays meaningful across songs instead of silently meaning something different on every track."
     }
   ],
-  "learnings": "This project pushed me well beyond typical frontend work: designing a session-isolated real-time WebSocket architecture, orchestrating GPU-accelerated ML pipelines with Celery, and doing DSP-adjacent work like chord detection, vocal range analysis, and loudness normalization with librosa. I also migrated the backend from Flask to FastAPI mid-project, which taught me a lot about async Python, Pydantic-driven API design, and managing a large refactor without breaking a live app. Above all, I learned to design for the actual use case — a living room with 5–10 people — making deliberate architecture trade-offs instead of defaulting to enterprise patterns.",
-  "opensource": true
+  "learnings": [
+    "This project is where I stopped being only a frontend developer. Designing the WebSocket layer taught me that real-time architecture is mostly a state-ownership problem, not a messaging one; the discipline of keying everything by session ID and holding the endpoint count at two is what kept it tractable, and every bug I had in that layer came from somewhere that invariant leaked. The security fix around host authority was the sharpest lesson: I had built a system where an identifier issued without authentication was later trusted as a credential, which is an easy mistake to make incrementally and an obvious one in hindsight.",
+    "On the ML and audio side, I learned that pipeline composition often beats model selection: the biggest quality win came from reordering existing models so Roformer received vocals-only input, not from finding a better model. Building the engines behind a shared interface is what let me actually compare seven approaches instead of arguing about them. I also got a real feel for GPU resource management, DSP concepts like chroma-based chord matching and probabilistic YIN pitch tracking, and the difference between ASR and forced alignment.",
+    "The migrations taught me how to carry out large refactors on software people are using: proof of concept alongside the running app, migrate the blocking layer first, and use the migration as the moment to consolidate rather than porting mistakes forward. Above all, I learned to make architectural trade-offs explicitly against a stated scale (5–10 people in a living room) and to be able to defend both the complexity I spent and the complexity I declined."
+  ],
+  "opensource": true,
+  "kind": "Self-hosted platform",
+  "accent": "peach",
+  "year": "2024 – present",
+  "order": 1
 }

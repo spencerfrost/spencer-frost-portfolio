@@ -1,42 +1,112 @@
 {
   "title": "TaskMaster",
   "slug": "taskmaster",
-  "description": "A React application for managing tasks and to-do lists.",
-  "longDescription": "TaskMaster is a productivity tool for managing tasks and to-do lists. Built with React and TypeScript, it features a modern UI and robust backend. Lorem ipsum dolor sit amet.",
+  "description": "A full-stack task manager that matches your task list against the time and energy you actually have right now.",
+  "longDescription": "TaskMaster is a React + TypeScript task manager backed by an Express/PostgreSQL API, where every task carries an estimated time and an energy level alongside the usual due date and priority. The main screen groups work into date buckets (Overdue, Today, Upcoming, Someday, Done) and dims anything that doesn't fit the capacity you tell it you have, so the list answers \"what can I actually do right now\" instead of just listing everything. It authenticates with JWTs delivered in httpOnly cookies, scopes every query to the owning user, and ships through a single deploy script that runs tests, migrations, and a post-deploy health check.",
   "liveUrl": "https://taskmaster.mrspinn.ca/",
-  "repoUrl": "",
+  "repoUrl": "https://github.com/spencerfrost/taskmaster",
   "tech": [
     "React",
     "TypeScript",
+    "Vite",
     "Tailwind CSS",
+    "Radix UI",
     "Node.js",
-    "Express.js",
+    "Express",
     "PostgreSQL",
-    "RESTful API design",
-    "JWT authentication",
-    "CircleCI"
+    "Knex",
+    "JWT",
+    "Vitest",
+    "Jest"
   ],
   "coverImage": "/images/projects/taskmaster.png",
-  "screenshots": ["/images/projects/taskmaster/screenshot1.png"],
-  "goals": "To help users organize and track their daily tasks efficiently. Lorem ipsum.",
-  "role": ["Full-Stack Developer"],
-  "techStack": "React, TypeScript, Node.js, Express.js, PostgreSQL, Tailwind CSS, CircleCI.",
+  "screenshots": ["/images/projects/taskmaster.png"],
+  "goals": "Most todo apps are good at capturing work and bad at helping you pick the next thing: a flat list of forty items tells you nothing when you have twenty minutes and no energy left. TaskMaster attaches an estimated time and an energy level to every task and uses them as first-class filters, so the interface can answer \"what fits right now\" rather than \"what exists.\" The second goal was to build the whole thing as a real production system rather than a demo: a multi-user data model with enforced ownership, an auth scheme that survives an XSS review, versioned schema migrations, tests on both sides of the API, and a repeatable deploy with rollback and a health gate.",
+  "role": ["Sole Developer (Full-Stack)"],
+  "techStack": [
+    "The frontend is React 18 + TypeScript on Vite (migrated off Create React App), styled with Tailwind CSS over a flat set of semantic CSS custom properties, with Radix UI primitives wrapped shadcn-style in `components/ui/` for accessible dialogs, selects, menus, and checkboxes. All HTTP goes through a single Axios instance with `withCredentials: true` and a response interceptor that redirects to /login on a 401 from any non-auth endpoint (/me is explicitly exempt, since it legitimately 401s when logged out). Auth state lives in a context that bootstraps from `GET /api/me` on mount and renders a skeleton boot screen until it resolves; the JWT itself is never visible to JS.",
+    "Task sorting, priority filtering, and capacity matching all run client-side against the full task set, a deliberate simplification for a per-user list of this size, and the first thing that would need to move server-side with pagination.",
+    "The backend is Express + TypeScript over PostgreSQL via Knex: `server.ts` hard-fails at boot if JWT_SECRET or any DB variable is missing, applies a credentialed CORS allowlist (never `*`, because cookies are in play), and mounts every route under /api behind `authenticateToken` except register/login/logout/check-email/health. The middleware reads the JWT from the httpOnly cookie and falls back to an `Authorization: Bearer` header so non-browser clients and the test suite still work; it injects `req.userId`, and every controller query is scoped by `user_id` so ownership is enforced at the query boundary rather than in a separate check.",
+    "Write endpoints never spread `req.body` into Knex: a `pickFields` helper filters bodies against per-controller allowlists so `id`, `user_id`, and `created_at` can't be mass-assigned. Database columns, API payloads, and TypeScript types on both sides are snake_case end-to-end with no hidden transformation layer; task reads left-join `categories` and alias `category_name`/`category_color` as explicitly derived read-only fields.",
+    "Schema lives in eight versioned Knex migrations written in TypeScript and compiled to JS for production, since knexfile loads .ts in dev/test but .js in prod. Tests are Vitest + Testing Library on the client and Jest + Supertest on the API, the latter running against a real PostgreSQL test database with per-test transactions rolled back in `afterEach`.",
+    "Deployment is a single `deploy.sh` run on the host: pull, `npm ci`, run both test suites, build client (Vite) and server (tsc, plus a separate migrations compile), tar the current release as a rollback, sync into /var/www/taskmaster, run migrations under NODE_ENV=production, reload pm2 and nginx, then poll `/api/health` (a real `SELECT 1` against the DB) for up to two minutes and dump pm2 logs if it never comes up."
+  ],
   "features": [
     {
-      "title": "Task Management",
-      "description": "Create, edit, and delete tasks."
+      "title": "\"Right Now\" capacity matcher",
+      "description": "Tasks carry an energy level (Low/Medium/High) and an estimated time in minutes. You pick your current energy and free time from a segmented control, and tasks that demand more than you have dim in place rather than disappearing; the header shows a fit count against the open-task total. Tasks missing a value on a constrained axis are treated as fitting, so unlabeled work is never silently hidden."
     },
     {
-      "title": "User Authentication",
-      "description": "Secure login with JWT."
+      "title": "Date-bucketed task list",
+      "description": "Instead of one flat list, tasks group into Overdue / Today / Upcoming / Someday / Done, with the bucket derived from the due date at render time. Due dates arrive as \"YYYY-MM-DD\" strings and are parsed component-wise into local Dates, so \"Today\" means the user's today rather than UTC's."
+    },
+    {
+      "title": "httpOnly cookie sessions with a server-side bootstrap",
+      "description": "The JWT is set as an httpOnly, sameSite=lax cookie and is never readable by client JS. Since the app can't inspect its own token, it bootstraps session state from GET /api/me behind a boot screen. The middleware still accepts a bearer token, which keeps API clients and the test suite (which signs its own JWTs) working against the same endpoints."
+    },
+    {
+      "title": "Self-reseeding public demo account",
+      "description": "A POST /api/demo-login endpoint issues a session for a shared demo user after wiping and re-seeding that user's tasks, categories, and settings inside a single transaction. Visitors get a curated dataset spanning every priority, energy level, and due-date state (overdue through unscheduled) without credentials, and can't degrade it for the next visitor."
+    },
+    {
+      "title": "Mass-assignment-proof write endpoints",
+      "description": "No request body reaches Knex unfiltered. A `pickFields` helper intersects the body with a per-resource allowlist (TASK_WRITABLE_FIELDS, SETTINGS_WRITABLE_FIELDS), so server-controlled columns can't be set by a client that guesses the column names, and an empty result is rejected as \"no update data\" instead of issuing an empty UPDATE."
+    },
+    {
+      "title": "Per-user categories and persisted display settings",
+      "description": "Categories are user-owned rows with a color that carries through to the task row's left rule and chip; the task read joins them as derived fields rather than denormalizing. Sort field, sort order, priority filter, and show-completed persist per user in a settings table, so the list comes back the way you left it on any device."
+    },
+    {
+      "title": "Deploy with rollback and a health gate",
+      "description": "deploy.sh runs both test suites before it builds, tars the current release before overwriting it, validates that the compiled server entrypoint actually exists before restarting pm2, and then polls the database-backed /api/health endpoint twelve times before declaring success, printing pm2 logs and exiting non-zero if it never returns ok."
     }
   ],
   "challenges": [
     {
-      "challenge": "Implementing secure authentication",
-      "solution": "Used JWT and best practices for user security. Lorem ipsum."
+      "challenge": "Moving the JWT out of localStorage broke the client's ability to know whether it was logged in.",
+      "solution": "The original design stored the token in localStorage and decoded it client-side for auth state: convenient, but readable by any XSS payload. Switching to an httpOnly cookie fixed the exfiltration risk and immediately created a new problem: the app can no longer see its own token, so \"am I logged in?\" became a server round-trip. I added GET /api/me as the bootstrap probe, rendered a boot skeleton while it resolves, and exempted /me from the 401 redirect interceptor since it legitimately 401s when logged out. That exposed a race: if a user logged in while the boot probe was still in flight, the stale probe result would clobber the fresh state back to logged-out. The provider now sets an `authoritative` ref on any explicit login/logout and the probe's resolution is discarded if that ref is set. The cookie choice also forced CORS to keep `credentials: true` with an explicit origin allowlist, since a wildcard origin breaks credentialed requests."
+    },
+    {
+      "challenge": "Update endpoints spread req.body straight into Knex, so any column was client-writable.",
+      "solution": "`db('tasks').where({id}).update(req.body)` is the obvious implementation and it lets a client set user_id, id, or created_at by simply including them; a task could be reassigned to another user's account through a normal update call. I added a `pickFields` utility that projects the body onto an explicit per-resource allowlist, applied it in the task and settings controllers, and treated an empty projection as a 400 rather than an empty UPDATE. The allowlist is a `const` tuple typed against the resource, so adding a column to the schema doesn't make it writable by accident; you have to opt it in."
+    },
+    {
+      "challenge": "The API and the frontend disagreed on naming conventions, and the docs described a translation layer that didn't exist.",
+      "solution": "Postgres columns are snake_case, JS convention is camelCase, and the README claimed the API layer converted between them. It never did; snake_case was flowing untouched all the way into React components. The two honest options were to build a real transformation boundary or to commit to snake_case end-to-end. I chose the latter: one convention across columns, API payloads, and TypeScript types on both sides, and fixed the docs. A mapping layer would be more idiomatic JS, but it also means every field exists under two names and every bug report needs translating; consistency was worth more here than idiom. Joined fields like `category_name`/`category_color` are documented as derived read-only aliases so they aren't mistaken for columns."
+    },
+    {
+      "challenge": "Migrating off Create React App touched far more than the build tool.",
+      "solution": "Dropping react-scripts for Vite meant replacing the entire test stack (CRA's Jest → Vitest with jsdom and a new setup file), switching env access from process.env/REACT_APP_ to import.meta.env/VITE_, moving index.html to the project root with an explicit module entry, and resolving the src-baseUrl imports the app relied on via vite-tsconfig-paths. Setting `type: module` then broke the PostCSS and Tailwind configs until they were renamed to .cjs, and the output directory changing from build/ to dist/ silently invalidated the CI job that tarred client/build, which is part of why the CircleCI pipeline was retired in favour of a single deploy script whose steps I can actually read top to bottom."
+    },
+    {
+      "challenge": "Due dates rendered a day off for anyone west of UTC.",
+      "solution": "The API returns due dates as \"YYYY-MM-DD\" from a Postgres DATE column, and `new Date(\"2026-08-04\")` parses as UTC midnight, which is the previous calendar day in any negative-offset timezone. That put tasks in the wrong bucket at exactly the moment the bucket mattered most: things due today showed as overdue. The fix is to split the date string and construct the Date from its parts so it's local midnight, and to run all bucketing and formatting through that one parser. The lesson generalized: never let a date-only value round-trip through a UTC timestamp parser."
+    },
+    {
+      "challenge": "Showing the app to someone without either handing out credentials or letting them wreck it.",
+      "solution": "A portfolio project nobody can get into is worth much less, but a shared public account accumulates junk and eventually looks broken. The demo endpoint issues a session for a fixed demo user and, on every login, deletes and re-seeds that user's tasks, categories, and settings inside a transaction, so a concurrent visitor always reads a complete dataset, never a half-wiped one. The seed data is deliberately built to exercise the UI: every priority and energy level, due dates spanning overdue to a week out to none at all, and a mix of completed states so sorting, filtering, and the capacity matcher all have something to show."
+    },
+    {
+      "challenge": "API tests needed to be real without being slow or order-dependent.",
+      "solution": "The server suite runs against an actual PostgreSQL test database rather than mocking Knex, which is the only way to catch the things that actually break: constraint violations, join shapes, the SET NULL behavior on category deletion. Isolation comes from wrapping each test in a transaction that's rolled back in afterEach, with a separate set of TEST_DB_* environment variables so a stray NODE_ENV can't point the suite at development data. The suite signs its own JWTs and passes them as bearer tokens, which is precisely why the cookie migration kept the Authorization header as a fallback rather than removing it."
     }
   ],
-  "learnings": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "opensource": false
+  "learnings": [
+    "The biggest shift was learning to reason about auth as a threat model rather than a feature checklist. \"Uses JWT\" says nothing on its own; where the token lives is the entire security question, and moving it into an httpOnly cookie traded an XSS exfiltration risk for a CSRF surface that sameSite=lax and an explicit CORS origin allowlist had to cover. It also taught me that security changes propagate: one cookie decision cascaded into a new /me endpoint, a boot-state race condition, a redesigned interceptor, and a bearer fallback to keep the test suite alive.",
+    "Related: mass assignment is the kind of bug that looks like clean, idiomatic code. Spreading req.body into an update reads as elegant and is a privilege-escalation vector, and the durable fix isn't remembering to be careful; it's making the allowlist the only path to the database.",
+    "I also came away with a much stronger bias toward one convention consistently applied over the locally idiomatic choice. Keeping snake_case from Postgres through to React components is not what a JS codebase usually looks like, but every alternative meant maintaining a bidirectional mapping and mentally translating field names at every layer boundary. Choosing boring consistency, then documenting it loudly enough that nobody re-litigates it, was worth more than idiom.",
+    "On the operational side, building the deploy script taught me that shipping is part of the application. The valuable parts of deploy.sh aren't the build commands, they're the guardrails: tests gate the build, the previous release is tarred before it's overwritten, the compiled entrypoint is verified to exist before pm2 restarts, and a database-backed health check has to return ok or the deploy fails loudly with logs attached. It also made a subtle production/dev asymmetry concrete: migrations are TypeScript in development but must be compiled to JS in production, which is a footgun you only find by deploying.",
+    "Finally, testing against a real Postgres instead of mocking the query builder changed what my tests were worth. Transaction-per-test isolation kept them fast and order-independent while still exercising real constraints and joins, and the client tests taught me to pin the contracts users actually depend on (test IDs and accessible names) so a restyle can't quietly break behavior while the tests still pass."
+  ],
+  "opensource": true,
+  "kind": "Personal tool",
+  "accent": "sky",
+  "year": "2023 – present",
+  "order": 8,
+  "metrics": [
+    {
+      "label": "Commits",
+      "value": "118"
+    }
+  ]
 }

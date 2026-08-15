@@ -1,8 +1,8 @@
 {
   "title": "Crafty Q Face Painting",
   "slug": "crafty-q-face-painting",
-  "description": "Designed and built a single-page marketing site for a face painting business in London, Ontario. Showcases a filterable portfolio, service packages, and a booking inquiry form with email notifications.",
-  "longDescription": "Crafty Q Face Painting is a marketing and booking site built for Roz, a face painting artist with over 20 years of experience serving London, Ontario and the surrounding area. The site presents her work through a category-filterable gallery and a hero slideshow, lays out clear pricing for birthday parties versus corporate and festival events, builds trust with certifications and safety credentials, and converts visitors through a booking form that delivers inquiries straight to her inbox. Built with the Next.js App Router, all page content is driven by typed data modules, so copy, packages, and gallery items can be updated without touching component code.",
+  "description": "A single-page marketing and booking site for a London, Ontario face painting artist, built on the Next.js App Router with a filterable portfolio and a serverless booking form.",
+  "longDescription": "Crafty Q Face Painting is a marketing site built for Roz, a face painting artist with over 20 years of experience working birthday parties, festivals, and corporate events around London, Ontario. The site presents her work through a category-filterable gallery with a lightbox, lays out birthday package pricing against custom-quote booth service, and converts visitors through a booking form that emails inquiries straight to her inbox: no database, no CMS, no admin login. Every piece of copy, pricing tier, and gallery entry lives in typed data modules, so the whole site is a handful of React Server Components rendering content that can be updated without touching component code.",
   "liveUrl": "https://craftyqfacepainting.ca",
   "repoUrl": "https://github.com/spencerfrost/crafty-q",
   "tech": [
@@ -13,7 +13,7 @@
     "React Server Components",
     "Server Actions",
     "Resend",
-    "Vercel Analytics"
+    "Vercel"
   ],
   "coverImage": "/images/projects/crafty-q/hero.png",
   "screenshots": [
@@ -22,53 +22,82 @@
     "/images/projects/crafty-q/services.png",
     "/images/projects/crafty-q/contact.png"
   ],
-  "goals": "The goal was to give a small local business a fast, polished web presence that turns visitors into booking inquiries. That meant strong local SEO (metadata, sitemap, robots, Open Graph), quick load times on mobile where most party-planning traffic comes from, and a frictionless booking form — while keeping the site simple enough for ongoing content updates through plain data files.",
+  "goals": "A working artist needed a web presence that does one job well: turn someone planning a kid's birthday party into a booking inquiry. That ruled out a heavy CMS or a booking platform with a monthly fee, and it put the weight on three things: loading fast on a phone with twenty full-bleed photos on the page, being findable for local event-planning searches, and making the inquiry form short enough that nobody abandons it. The secondary goal was ownership: the site had to be cheap to run and simple enough that content changes are a small edit and a redeploy, not a support request.",
   "role": ["Sole Developer (Design & Full-Stack)"],
-  "techStack": "Next.js 16 with the App Router and React 19, using React Server Components for a mostly static, fast-loading page; TypeScript throughout, with all site content (hero, services, gallery, about, contact) defined in typed data modules; Tailwind CSS 4 for styling; a Server Action handling booking form submissions, with Resend delivering formatted email notifications; Vercel Analytics for traffic insight; deployed with PM2 via a custom deploy script.",
+  "techStack": [
+    "Next.js 16 with the App Router and React 19, written in TypeScript under strict mode. The page is a single route composed of section components, with the Server/Client boundary drawn deliberately: Hero, Services, About, and Footer stay Server Components and ship no JavaScript, while only the four pieces that need state opt into \"use client\": Nav (mobile menu), Portfolio (category filter and lightbox), HeroSlideshow (rotation), and Contact (form state).",
+    "The booking form has no API route and no database behind it; it posts to a Server Action that validates required fields, escapes user input into an HTML table, and hands off to Resend for delivery, with the client side using React 19's useActionState to drive pending and success/error states from the same action.",
+    "Styling is Tailwind CSS 4 using its CSS-first configuration: the palette, font families, and a --spacing-nav token are declared in an @theme block in globals.css, which lets the same value back both the sticky header height (h-nav) and the scroll offset on every section (scroll-mt-nav) so anchor links don't land under the header. Fonts are Fredoka and Nunito self-hosted through next/font/google, so there are no third-party font requests and no layout shift. All imagery runs through next/image for automatic AVIF/WebP and responsive srcsets.",
+    "Content lives in six typed modules under data/ (site, hero, gallery, services, about, contact), and hero.ts composes its slideshow by looking up gallery IDs and throwing on an unknown ID, so a bad reference fails the build rather than rendering a blank slide. Production is deployed on Vercel with Vercel Analytics; the repo also carries a PM2 ecosystem config and an rsync-based deploy script for running the same build self-hosted behind nginx on a VPS."
+  ],
   "features": [
     {
-      "title": "Filterable Portfolio Gallery",
-      "description": "Browse face painting work by category — animals, fantasy, characters, florals, and FX — with face-centered crops computed via face detection."
+      "title": "Filterable Portfolio with Lightbox",
+      "description": "Twenty pieces across five categories (animals, fantasy, characters, florals, and abstract/FX), filtered client-side with no refetch, each opening into a full-size lightbox. Every image carries a hand-written descriptive alt string rather than a filename."
     },
     {
-      "title": "Hero Slideshow",
-      "description": "Rotating showcase of highlight pieces, with the first slide server-rendered and preloaded as the LCP image for fast first paint."
+      "title": "Progressively-Mounted Hero Slideshow",
+      "description": "A six-slide rotation where only the first slide is rendered and preloaded on load; subsequent slides mount one rotation ahead of being shown, so images fetch while hidden instead of competing with the LCP image for bandwidth. Rotation is suppressed entirely under prefers-reduced-motion."
     },
     {
-      "title": "Booking Inquiry Form",
-      "description": "Collects event details (date, location, type, guest count) and emails a formatted booking request via a Server Action and Resend."
+      "title": "Backend-Free Booking Form",
+      "description": "An eight-field inquiry form handled end-to-end by a Server Action: server-side validation of the four required fields, HTML-escaped values rendered into an email table, and Resend delivery with the submitter's address set as reply-to so the artist can answer directly from her inbox."
     },
     {
-      "title": "Services & Pricing",
-      "description": "Clear package tiers for birthday parties alongside custom-quote booth service for festivals and corporate events."
+      "title": "Face-Aware Square Crops",
+      "description": "Gallery thumbnails are square object-cover crops of portrait photos, so each gallery item stores its own CSS object-position value that keeps the painted face inside the crop instead of relying on a single centered default."
     },
     {
-      "title": "Trust & Credentials",
-      "description": "About section highlighting 20+ years of experience, FDA-compliant paints, sanitization protocols, and professional training."
+      "title": "Data-Driven Content Layer",
+      "description": "Copy, pricing, certifications, gallery entries, and form labels are typed exports in data/ rather than JSX literals; a price change or new gallery photo is a one-line edit, and the hero slideshow references gallery items by ID with a build-time guard against broken references."
     },
     {
-      "title": "Local SEO",
-      "description": "Structured metadata, sitemap, robots rules, and Open Graph images targeting event-planning searches in London, Ontario."
+      "title": "Local Business SEO & Structured Data",
+      "description": "schema.org LocalBusiness JSON-LD covering service area, price range, and an offer catalog for the two service lines, alongside canonical/OpenGraph metadata and file-convention sitemap and robots routes."
     }
   ],
   "challenges": [
     {
-      "challenge": "Making a photo-heavy single page load fast on mobile",
-      "solution": "Server-rendered the first hero slide and preloaded it as the LCP image, deferred the remaining slides to the client one rotation ahead, and kept the rest of the page as static Server Components."
+      "challenge": "A hero slideshow is naturally hostile to LCP: the naive version mounts every slide on load, and six full-bleed photos all race the one image the user is actually looking at.",
+      "solution": "Split the problem in two. The first slide renders in the initial HTML and is the only one marked for preload, so the browser gets an explicit rel=preload with a responsive srcset for exactly the image that will be the LCP element. The remaining slides are gated behind a mountedCount that advances to stay one rotation ahead of the active index, so slide N+1 begins fetching while slide N is on screen and no image is requested before it's nearly needed. It keeps the LCP path down to a single image while the rotation still feels instant by the time it reaches each new slide."
     },
     {
-      "challenge": "Cropping dozens of gallery photos so faces stay centered in square thumbnails",
-      "solution": "Computed a per-image CSS object-position using face detection and stored it alongside each gallery item, so every crop frames the painted face without manual tweaking."
+      "challenge": "Deciding how much of a mostly-static page should be a Client Component. It's tempting to mark the whole page \"use client\" and stop thinking about it.",
+      "solution": "Kept the boundary as low in the tree as the interactivity actually goes. Hero stays a Server Component and passes slide data into a client HeroSlideshow child; Services, About, and Footer ship zero JavaScript. The result is that the three heaviest content sections cost nothing on the client, and the bundle only carries the mobile menu toggle, the gallery filter/lightbox state, and the form. The trade-off I had to reason through was prop serialization: the data modules stay plain serializable objects specifically so they can cross that boundary."
     },
     {
-      "challenge": "Handling booking inquiries without a backend or database",
-      "solution": "Used a Next.js Server Action to validate submissions and send a formatted, HTML-escaped email through Resend, with clear success and error states surfaced back to the form."
+      "challenge": "Taking booking inquiries with no backend, no database, and no per-month service cost, while still handling failure honestly.",
+      "solution": "A Server Action does the whole job: it validates the four required fields server-side rather than trusting the browser's required attributes, escapes every submitted value before interpolating it into the email HTML (the one real injection surface here; a name field containing markup would otherwise render in the artist's mail client), and sets reply-to to the submitter so a reply goes straight back to them. Resend's response is checked explicitly and a failed send returns an error state instead of a false success, since a silently dropped booking is worse than an error message. The client half uses useActionState, so pending and result states come from the same action with no separate fetch wrapper or loading flag to keep in sync."
     },
     {
-      "challenge": "Keeping the site maintainable for future content changes",
-      "solution": "Separated all copy, pricing, and gallery data into typed modules under data/, so sections can be updated or reordered without touching component code."
+      "challenge": "Twenty portrait photos rendered as square thumbnails: a centered object-cover crop cuts off foreheads on some and chins on others, and the whole point of the gallery is the painted face.",
+      "solution": "Made the crop a property of the content rather than the component: each gallery item carries its own object-position string, which the Portfolio grid, the lightbox, and the hero slideshow all apply from the same source. Adding a photo means adding one value alongside it, and the three surfaces stay consistent for free."
+    },
+    {
+      "challenge": "An auto-rotating slideshow is a vestibular accessibility problem and a sticky header quietly breaks every anchor link on a single-page site.",
+      "solution": "The rotation checks prefers-reduced-motion via matchMedia and never starts the interval when it's set; the first slide simply stays put, which is the correct degraded state rather than a disabled feature. Inactive slides are marked aria-hidden so a screen reader doesn't read six alt strings for one visual element. For the anchors, the header height lives in a single --spacing-nav design token that drives both the header's own height and the scroll-mt on every section, so the two can't drift apart the way hardcoded values do."
     }
   ],
-  "learnings": "This project was a deep dive into the modern Next.js App Router — Server Components, Server Actions, and file-convention metadata like sitemap and Open Graph image routes. Building for a real client sharpened my focus on conversion and performance: optimizing the LCP image path, writing for local SEO, and designing a booking flow that reduces friction. It also reinforced the value of data-driven content architecture for handoff and long-term maintainability.",
-  "opensource": true
+  "learnings": [
+    "This was my first real build on Next.js 16, and the App Router rewarded treating the Server/Client split as an architectural decision rather than an annoyance: figuring out where to draw that line, and that data crossing it must stay serializable, changed how I structure component trees generally. Server Actions genuinely collapsed what I'd previously have built as an API route plus a fetch wrapper plus loading state into one function and one hook, and made it obvious how much of a typical form stack is ceremony.",
+    "On performance, I learned that LCP on an image-heavy page isn't about total bytes so much as request ordering: one preloaded image plus deferred siblings beats six well-compressed images fetched at once, and the fix was scheduling rather than optimization.",
+    "Tailwind 4's CSS-first @theme also shifted how I think about design tokens: putting the nav height in the theme so it drives both a height and a scroll offset eliminated a class of bug I'd previously fixed by hand every time.",
+    "Building for a real client rather than for myself is the part that stuck most: it pushed content out of components and into typed data purely so the site would be maintainable by someone else later, and it forced honest handling of failure states, because a dropped booking is a lost customer rather than a log line."
+  ],
+  "opensource": true,
+  "kind": "Client work",
+  "accent": "mauve",
+  "order": 3,
+  "metrics": [
+    {
+      "label": "Image payload",
+      "value": "-89%",
+      "note": "37.3 MB to 4.2 MB across 12 photos"
+    },
+    {
+      "label": "Commits",
+      "value": "34",
+      "note": "three working days"
+    }
+  ]
 }

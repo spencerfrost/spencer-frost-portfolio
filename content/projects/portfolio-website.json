@@ -1,28 +1,137 @@
 {
   "title": "Portfolio Website",
   "slug": "portfolio-website",
-  "description": "A Vue.js application for showcasing my work and skills.",
-  "longDescription": "This portfolio website is built with Vue.js 3 and Vite, designed to showcase my projects and skills. Lorem ipsum dolor sit amet.",
+  "description": "The site you're reading: a server-rendered Nuxt 3 portfolio whose case studies are type-checked JSON, themed in four Catppuccin flavours, deployed to my own hardware.",
+  "longDescription": "This is the third incarnation of a site I first pushed in October 2018: a Vue 2 CLI app that became Vue 3 + Vite in 2024 and Nuxt 3 in 2025, carried across all three rewrites in one unbroken git history. Every case study here is a JSON file validated by a Zod schema at build time rather than a hand-built page, and the entire colour system resolves through a single layer of CSS variables, so all four Catppuccin flavours work without one conditional in component code. It builds and deploys itself over CircleCI to a PM2 cluster on a Linux box I administer.",
   "liveUrl": "https://spencerfrost.ca",
-  "repoUrl": "",
-  "tech": ["Vue.js 3", "Vite", "Vue Router", "Tailwind CSS", "CircleCI"],
+  "repoUrl": "https://github.com/spencerfrost/spencer-frost-portfolio",
+  "tech": [
+    "Nuxt 3",
+    "Vue 3",
+    "TypeScript",
+    "Nuxt Content",
+    "Zod",
+    "Tailwind CSS",
+    "ShadCN/Vue",
+    "GSAP",
+    "CircleCI",
+    "PM2"
+  ],
   "coverImage": "/images/projects/portfolio.png",
-  "screenshots": ["/images/projects/portfolio/screenshot1.png"],
-  "goals": "To present my work and skills in a modern, responsive format. Lorem ipsum.",
-  "role": ["Sole Developer"],
-  "techStack": "Vue.js 3, Vite, Vue Router, Tailwind CSS, CircleCI.",
+  "screenshots": ["/images/projects/portfolio.png"],
+  "goals": "I needed a portfolio, but a wall of project cards tells an employer nothing; it proves you can render a grid. What I actually wanted was a place where each project gets room to explain its architecture, the problems worth talking about, and how they were solved, and where adding one is writing a JSON file rather than building a page. The second goal was less about the audience: a portfolio is the one project where I answer to nobody, so it's where I get to build the thing properly instead of shipping the quick fix, and where the choices (SSR, a typed content layer, my own deployment pipeline) are ones I have to live with rather than argue for.",
+  "role": [
+    "Sole Developer (Full-Stack)",
+    "Designer",
+    "Deployment & Server Administration"
+  ],
+  "techStack": [
+    "Nuxt 3 with SSR on, rendering through Nitro; Vue 3 `<script setup>` in TypeScript throughout. Content is the interesting part: rather than Markdown pages, every project, the about page, and the Spencer+ service list are Nuxt Content `type: 'data'` collections of JSON, each fronted by a Zod schema in `content.config.ts`, so an unknown field or a bad accent name fails at build time, and `queryCollection('projects')` returns typed objects. A `**/_*` exclude pattern lets unfinished case studies sit in the repo without publishing.",
+    "Nuxt Content 3 backs those collections with SQLite via better-sqlite3, which is what makes the deploy step non-trivial. Styling is Tailwind v3 with ShadCN/Vue components (reka-ui primitives, `cn()` = clsx + tailwind-merge) generated into `components/ui`.",
+    "The theme system is two layers of indirection: `@catppuccin/tailwindcss` emits a class per flavour that redefines every `--ctp-*` variable, `assets/styles/tailwind.css` maps each semantic token (`--background`, `--primary`, `--card`, `--project-accent`) onto one of those, and `tailwind.config.js` consumes them as `rgba(var(--token), <alpha-value>)` so Tailwind's opacity modifiers still work against variable-driven colours. The active flavour lives in a cookie via `useState` + `useCookie` and is applied to `<html>` through `useHead`, which means the server renders the right flavour on the first byte. Each project declares an `accent`, set as an inline `--project-accent` on the page wrapper and read back as a `project` colour token.",
+    "The contact form is vee-validate + Zod on the client and a Nitro route on the server that proxies to my self-hosted mail API, so no credentials reach the browser. GSAP ScrollTrigger drives the scroll-linked background field. pnpm manages dependencies, with native postinstalls explicitly allowlisted in `pnpm-workspace.yaml`. CircleCI installs and caches, rsyncs source to the server, and the server builds, rebuilds the native SQLite binding, and reloads a PM2 cluster on port 3032 behind NGINX."
+  ],
   "features": [
     {
-      "title": "Project Showcase",
-      "description": "Display and describe my projects."
+      "title": "Case studies as validated data, not pages",
+      "description": "Projects are JSON files in a Nuxt Content collection with a Zod schema. Adding one is writing a file; the schema catches a typo'd accent or a missing `challenges` array before the site builds, and the page component receives typed data rather than parsing anything at runtime."
+    },
+    {
+      "title": "Four themes, one set of styles",
+      "description": "Latte, Frappé, Macchiato and Mocha all render from the same components. No component references a flavour, and nothing branches on light versus dark; swapping the class on `<html>` redefines the variables that every Tailwind colour already resolves through."
+    },
+    {
+      "title": "Per-project accent colour",
+      "description": "Each project picks a Catppuccin accent that tints its whole case study (rail indicator, section rules, buttons, figure borders) by setting one CSS variable on the page wrapper. Because it resolves per flavour rather than to a hex value, a project's accent stays legible in latte and mocha alike."
+    },
+    {
+      "title": "A rail instead of a gallery",
+      "description": "`/projects` has no index page; it redirects to the strongest project, and a sticky rail of every project doubles as the navigation. It compacts on scroll, each entry carries its own accent, and the case study cross-fades in place, so browsing the work never means going back to a grid."
+    },
+    {
+      "title": "Contact form that talks to my own mail server",
+      "description": "The form validates with Zod through vee-validate, then posts to a Nitro server route that forwards to a mail API running on my own infrastructure. No third-party form service, no API key in the client bundle."
+    },
+    {
+      "title": "Scroll-driven background that survives SSR",
+      "description": "A field of blurred Catppuccin circles appears and pops as you scroll, positioned by a generator that does collision rejection and biases toward the page margins. The randomness is generated once on the server and serialised into the payload, so the client hydrates the exact same layout."
     }
   ],
   "challenges": [
     {
-      "challenge": "Building a flexible and maintainable site",
-      "solution": "Used modular components and modern tooling. Lorem ipsum."
+      "challenge": "A randomly generated background is a hydration mismatch waiting to happen. The bubble field picks positions, sizes, colours and scroll trigger points from `Math.random()`, which means the server and the client would each roll their own set and Vue would find a completely different DOM than the one it was handed.",
+      "solution": "The generator runs inside Nuxt's `useState`, so it executes once during SSR and its output is serialised into the payload for the client to reuse instead of recompute. Hydration then only has to reconcile identical markup. GSAP is a second, subtler mismatch: the server has no way to emit the transforms ScrollTrigger will apply, so the component renders static inline transforms during SSR and swaps to GSAP-controlled ones behind an `isHydrated` flag set in `onMounted`; the animation takes over only once the DOM it's animating is the client's."
+    },
+    {
+      "challenge": "Four themes is where design systems usually go wrong. The naive version (a colour set per flavour, or `dark:` variants everywhere) means every new component is four decisions and one of them eventually gets forgotten.",
+      "solution": "Two layers of indirection instead. The Catppuccin plugin emits a class per flavour that redefines the `--ctp-*` palette; my own layer maps semantic roles (`--background`, `--card`, `--primary`, `--ring`) onto those palette variables; Tailwind's config never names a colour, only `rgba(var(--token), <alpha-value>)`. Components ask for `bg-card` and get the right answer in every flavour, with zero conditionals. The `<alpha-value>` placeholder is the part that makes it usable in practice: without it you lose Tailwind's opacity modifiers the moment your colours come from variables, and things like the rail's `bg-project/10` active state become impossible to express."
+    },
+    {
+      "challenge": "Server-rendered theming has a flash problem. Read the preference from localStorage and the server has already committed to a default, so the first paint is the wrong theme and it snaps on hydration, the exact ugliness SSR was supposed to avoid.",
+      "solution": "The preference is a cookie, not localStorage, specifically because cookies arrive with the request. A `useCookie`-backed `useState` resolves during SSR and a `useHead` `htmlAttrs` binding puts the flavour class and the `dark` class on `<html>` in the server-rendered document, so the first byte is already correct. localStorage stays for the one thing it's genuinely right for: the first-visit flag that decides whether to offer the theme picker, which is client-only by nature."
+    },
+    {
+      "challenge": "I adopted Tailwind v4 during the Nuxt migration and had to walk it back a day later. The config format, the plugin API and the Catppuccin plugin's v3-style `require()` registration didn't line up, and the generated ShadCN components were pinned to a different expectation than what I had installed.",
+      "solution": "Reverted to Tailwind 3.4 and regenerated the ShadCN component set at the matching version, rather than trying to port or fork the plugin ecosystem to v4. Costing an afternoon to reverse a bad bet is cheaper than carrying a patched dependency indefinitely, and this is a personal site; being on the newest major was never the point. Worth knowing which one of us was actually wrong here; my read at the time was the ecosystem, but that's an assumption I'd want to re-test before moving to v4 now."
+    },
+    {
+      "challenge": "The deployment broke on a native module. Nuxt Content 3 stores its collections in SQLite through better-sqlite3, which is a compiled C++ binding; the artifact I built inside CircleCI's Node container was not a binary the server could load. On top of that, pnpm 10 refuses to run postinstall build scripts unless you allowlist them, so the native modules silently never compiled at all.",
+      "solution": "Moved the build to where the binary has to run. CI installs and caches dependencies to validate the lockfile, then rsyncs source (explicitly excluding `node_modules` and `.output`) and the server does `pnpm install && pnpm build && pnpm rebuild better-sqlite3` against its own toolchain. The build-script allowlist is declared as `onlyBuiltDependencies` in `pnpm-workspace.yaml` so better-sqlite3, sharp and esbuild are permitted to compile, with `pnpm approve-builds` as a fallback in the deploy step. PM2 then reloads a cluster on port 3032, so the swap doesn't drop requests."
+    },
+    {
+      "challenge": "The projects rail changes shape on scroll: full height with a category eyebrow above each title, compacting to a dense bar once you're into the page. Two different layouts is something no CSS transition can tween between, and animating `height` from `auto` doesn't work either.",
+      "solution": "The eyebrow lives in a grid whose row track animates from `1fr` to `0fr` with the content in an `overflow: hidden` child. Grid track sizes are interpolatable where `height: auto` isn't, so the row genuinely collapses to zero over 300ms instead of popping. Everything else (padding, font size, the backdrop blur that fades in) is a plain transition on the same duration, so the whole rail reads as one movement."
+    },
+    {
+      "challenge": "Optional URLs broke the content schema. `liveUrl` and `repoUrl` are genuinely optional (some projects are closed-source, some were never deployed), but the natural expression, `z.string().url().optional()`, rejects the empty string, which is what an author writes when there's nothing to link.",
+      "solution": "`z.union([z.string().url(), z.literal('')]).optional()`, so the schema accepts a real URL, a deliberate blank, or nothing at all. The components then treat empty and absent identically via a `hasUrl` guard that trims before testing. The lesson generalises: schema validation has to accept the shapes humans actually author, not just the shapes the data model finds tidy, or people work around the schema."
     }
   ],
-  "learnings": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "opensource": true
+  "learnings": [
+    "The four-flavour theme system is the thing I'd point at, and its lesson is that the win came from indirection, not effort: one variable layer between Tailwind and the palette bought four themes, where the obvious approach would have bought four maintenance burdens.",
+    "Rendering on the server changed what I consider state: anything nondeterministic has to be computed once and serialised, not recomputed on both sides, and the bubble field taught me that the hard way.",
+    "Native modules taught me the limits of build-once-deploy-the-artifact: a compiled binding has to be built for the machine that will load it, which is a constraint on the pipeline shape and not a step you can bolt on. The Tailwind v4 rollback was a lesson in the actual cost of being early: it's not the migration, it's every plugin that isn't ready, and recognising that fast is worth more than being right about where the ecosystem is heading.",
+    "Most of all, rewriting the same application three times across eight years has been more instructive than any greenfield project. I've watched exactly which parts of my 2018 code aged into liabilities (component-local styling, no type safety at the data boundary, a build pipeline I couldn't reason about) and it made me much more suspicious of decisions that feel fast to make and slow to unmake."
+  ],
+  "opensource": true,
+  "kind": "This site",
+  "accent": "lavender",
+  "year": "2018 – present",
+  "order": 7,
+  "timeline": [
+    {
+      "date": "Oct 2018",
+      "title": "Vue 2 and vue-cli",
+      "description": "The first version, built the year I graduated.",
+      "stack": ["Vue 2", "vue-cli"]
+    },
+    {
+      "date": "Jul 2024",
+      "title": "Rebuilt on Vue 3 and Vite",
+      "description": "Same git history, near-total rewrite. Composition API throughout.",
+      "stack": ["Vue 3", "Vite"]
+    },
+    {
+      "date": "2025 – present",
+      "title": "Nuxt 3, SSR, typed content",
+      "description": "Moved to Nuxt for server rendering, and put every project behind a Zod schema so bad content fails the build instead of the page.",
+      "stack": ["Nuxt 3", "Nuxt Content", "Zod"]
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Commits",
+      "value": "237"
+    },
+    {
+      "label": "Maintained",
+      "value": "8 yrs",
+      "note": "Oct 2018 – present"
+    },
+    {
+      "label": "Rewrites",
+      "value": "3",
+      "note": "one git history throughout"
+    }
+  ]
 }

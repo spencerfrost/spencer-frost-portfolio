@@ -1,17 +1,22 @@
 {
   "title": "Marquee",
   "slug": "marquee",
-  "description": "A high-performance, ad-free alternative for movie and TV show discovery, powered by the TMDB API.",
-  "longDescription": "Marquee is a clean, minimalist web application designed to bypass the bloated interfaces of traditional media tracking sites. It provides a lightning-fast discovery experience, detailed media insights, and unique analytical features like episode rating heatmaps[cite: 1, 2].",
+  "description": "A self-hosted movie and TV discovery app built on the TMDB API, with layered discover filters, infinite scroll, and an episode-rating heatmap for TV shows.",
+  "longDescription": "Marquee is a React + Express app for browsing TMDB's movie and TV catalogue: a filterable poster grid backed by TMDB's /discover endpoints, plus detail pages for movies, shows, seasons, episodes, and cast/crew. It started as a frontend-only Create React App project that shipped the TMDB API key in the browser bundle, and was later restructured around a minimal Express proxy so the key lives only on the server. Each result links out to TMDB and to a self-hosted Seerr instance, so browsing and requesting a title are one step apart.",
   "liveUrl": "https://marquee.mrspinn.ca/",
-  "repoUrl": "https://github.com/your-username/tmdb-movie-tv-fetcher",
+  "repoUrl": "https://github.com/spencerfrost/marquee",
   "tech": [
     "React",
     "TypeScript",
+    "Vite",
     "Tailwind CSS",
+    "shadcn/ui",
+    "React Router",
+    "Express",
+    "Node.js",
     "TMDB API",
-    "CircleCI",
-    "shadcn/ui"
+    "PM2",
+    "Nginx"
   ],
   "coverImage": "/images/projects/marquee.png",
   "screenshots": [
@@ -21,33 +26,116 @@
     "/images/projects/marquee/screenshot4.png",
     "/images/projects/marquee/screenshot5.png"
   ],
-  "goals": "To provide a distraction-free, efficient user interface for browsing and analyzing movie and TV metadata without the clutter of sponsored content or advertisements.",
-  "role": ["Frontend Developer"],
-  "techStack": "React, TypeScript, Tailwind CSS, TMDB API, shadcn/ui, Lucide React, CircleCI.",
+  "goals": "Marquee exists to answer \"what should I watch?\" rather than \"where is this specific title?\" The discover grid is built around browsing by genre, studio, network, year, rating, and vote count instead of starting from a search box. It doubles as the front door to a self-hosted media setup: every card and detail page links straight to a Seerr instance, so a title found while browsing can be requested without leaving the flow. A secondary goal, and the reason the architecture changed mid-project, was fixing a real security flaw: the original build embedded the TMDB API key in the client bundle, which meant anyone could lift it from the network tab.",
+  "role": ["Sole Developer (Full-Stack)"],
+  "techStack": [
+    "The client is React 19 + TypeScript on Vite, styled with Tailwind CSS v4 (via @tailwindcss/vite, config-free) and shadcn/ui components built on @base-ui/react, with React Router for client-side routing and oxlint for linting. The server is a deliberately minimal Express + TypeScript proxy whose only job is to hold TMDB_API_KEY; server/src/tmdb.ts is the single chokepoint that injects the key, and no other file reads it.",
+    "Data flows one way: components call typed functions in client/src/utils/api.ts, which hit same-origin /api/* routes; each route in server/src/routes/ is a thin wrapper that returns TMDB's JSON untouched, and all response shaping (poster URL construction, field defaulting, snake_case-to-app-type mapping) happens client-side in api.ts against the types in utils/types.ts. That split keeps the server stateless and dumb, one file per TMDB resource (discover, media, season, episode, person, genre, company, network), and keeps all presentation concerns in one place on the client.",
+    "The two exceptions to \"thin wrapper\" are deliberate and documented: discoverFiltered.ts, which composes the discover query and applies media-type-specific vote floors, and network.ts, which maintains an in-memory cache of TMDB's daily network ID export because no search endpoint exists for networks.",
+    "There is no database, no auth, and no client-side data-fetching library. State is plain React hooks (useState/useCallback/useRef), and the deploy target is a self-hosted box: deploy.sh builds both packages, PM2 (ecosystem.config.js) runs the server, and Nginx serves the static client and proxies /api/* to it. Dev and prod ports are split (3223 / 3224) so local development can run against the live host without colliding."
+  ],
   "features": [
     {
-      "title": "Media Discovery Grid",
-      "description": "Responsive poster grid with search, year filtering, and minimum rating controls[cite: 1]."
+      "title": "Server-side API key proxy",
+      "description": "All TMDB traffic goes through an Express layer where a single function (tmdbFetch) injects the API key; the server boots-fails if TMDB_API_KEY is missing, and the key never appears in a request or response the browser can see. This replaced an earlier design where the key was compiled into the client bundle."
     },
     {
-      "title": "Episode Rating Heatmap",
-      "description": "Visualizes TV show rating trajectories across all seasons, allowing one-click navigation to specific episodes."
+      "title": "Layered discover filters with per-media-type semantics",
+      "description": "Search text, year, minimum rating, minimum vote count, genres, studios, and (TV-only) networks compose into a single /discover request. Multi-select values are OR'd within a param and AND'd across params; sort keys are stored abstractly (popularity/rating/date/title) because TMDB uses different sort_by field names for movies and TV, so a chosen sort survives toggling media type."
     },
     {
-      "title": "Deep-Dive Detail Views",
-      "description": "Comprehensive pages for movies, TV shows, cast/crew, and episodes, including integrated image galleries and external links to Seerr/Overseerr[cite: 1, 3, 4, 5, 6]."
+      "title": "TV network filter backed by TMDB's daily ID export",
+      "description": "TMDB exposes no /search/network or /network/list endpoint, so the server downloads TMDB's daily gzipped network ID export (~5,400 records, ~50KB, no API key required), gunzips it with node:zlib, and searches it in memory with a 24-hour TTL, including a fallback to yesterday's file before the day's export publishes, single-flight refresh, and stale-on-error serving."
+    },
+    {
+      "title": "Vote-count floors that make sorting usable",
+      "description": "Sorting TMDB by rating without a vote floor surfaces one-vote 10/10s; sorting by date surfaces unreleased noise. The server applies a media-type-aware default floor (200 for movies, 50 for TV) that the UI exposes as an adjustable control, where an explicit 0 means \"no floor at all\" and re-entering the default clears the override."
+    },
+    {
+      "title": "Infinite-scroll grid with page dedupe",
+      "description": "An IntersectionObserver sentinel with a 400px root margin loads the next page. The observer is created once and reads the latest loadMore through a ref, because re-creating it on every filter change caused it to fire immediately and trigger repeat fetches; results from overlapping TMDB pages are de-duplicated by ID so React keys stay stable."
+    },
+    {
+      "title": "Episode rating heatmap",
+      "description": "On a TV show page, an opt-in grid fetches every season in parallel (Promise.all) and renders episodes as a season-by-episode matrix colour-banded by rating, with each cell linking directly to that episode's detail page. It's lazy: nothing is fetched until the user opens it, since a long-running series means one request per season."
     }
   ],
   "challenges": [
     {
-      "challenge": "UI/UX consistency across complex media types",
-      "solution": "Implemented a standardized `DetailContainer` pattern and shared components like `CastAndCrew` and `ScoreRing` to maintain a cohesive dark-themed aesthetic[cite: 1, 10]."
+      "challenge": "The TMDB API key was exposed in the client bundle. The app began as a frontend-only CRA project calling TMDB directly, which meant REACT_APP_API_KEY was compiled into the shipped JavaScript and visible to anyone with dev tools open: a real leak, not a theoretical one.",
+      "solution": "Restructured the repo into client/ and server/ siblings and introduced a minimal Express proxy. Rather than scattering fetch calls, I made server/src/tmdb.ts the only module that reads the key: every route calls tmdbFetch(path, params), and the key is injected there. The client switched to same-origin /api/* calls with its data-shaping logic unchanged, so the migration touched transport only. The server throws on boot if the key is missing, so a misconfigured deploy fails loudly instead of silently serving 401s. In hindsight the deeper lesson was structural: the fix was cheap because all TMDB access already ran through one client-side module, so there was exactly one seam to move."
     },
     {
-      "challenge": "Efficiently handling multi-step asynchronous data",
-      "solution": "Centralized API logic in `api_2.ts` with explicit type safety via `types_2.ts` to manage loading, error, and success states across deeply nested detail views[cite: 1, 9, 10]."
+      "challenge": "TMDB has no way to search TV networks. Filtering by network (\"show me HBO shows\") is the most natural TV filter, but /search/network and /network/list both return 404; only /network/{id} exists, which is useless without knowing the ID.",
+      "solution": "Found that TMDB publishes daily ID export files outside the REST API (files.tmdb.org/p/exports/tv_network_ids_MM_DD_YYYY.json.gz): newline-delimited JSON, no API key needed. The server lazily downloads and gunzips it on first search, parses it into memory with a 24-hour TTL, and matches locally with prefix hits ranked ahead of substring hits. Three failure modes needed handling: the day's export isn't published until ~08:00 UTC (fall back to yesterday's file), a refresh can fail after a successful one (serve stale rather than error), and concurrent first-requests could each trigger a download (single in-flight promise shared across callers). Malformed lines are skipped individually so one bad record doesn't discard the file. No new dependencies; node:zlib covers it."
+    },
+    {
+      "challenge": "TMDB's default sort ordering is close to useless without a vote floor. Sorting by rating puts titles with a single 10/10 vote on page one; sorting by date fills the grid with unreleased entries that have no votes at all.",
+      "solution": "The server applies a default vote_count.gte floor that differs by media type (200 for movies, 50 for TV; TV titles accumulate far fewer votes), surfaced in the UI as a slider plus number input. The subtlety is representing three distinct states in one value: \"use the default\", \"use my number\", and \"explicitly no floor\". The client stores null for default and sends nothing; 0 is a real user choice and must reach the server, so the query builder checks `minVoteCount !== undefined` rather than truthiness; a truthiness check would silently swallow it. On the server, a parsed 0 maps to undefined (omit the param) while a missing value falls through to the type default. Setting the control back to the default normalizes to null, so the active-filter badge clears itself."
+    },
+    {
+      "challenge": "Infinite scroll fired repeat fetches. Recreating the IntersectionObserver whenever filters changed meant a fresh observer immediately reported the sentinel as intersecting, kicking off duplicate page loads while the user sat near the bottom of the grid.",
+      "solution": "Created the observer exactly once on mount and had its callback read the current loadMore from a ref that a separate effect keeps up to date, so the callback always sees fresh filter state without the observer itself being torn down. loadMore keeps its own guards (already loading, or past the last page) so any stray firing is a no-op. Separately, TMDB pages can overlap, so appended results are filtered against a Set of already-rendered IDs to keep React keys unique."
+    },
+    {
+      "challenge": "The most useful discover capability, combining free-text search with structured filters, depends on an undocumented TMDB parameter. /search/* ignores discover filters, and /discover/* officially takes no text query, so \"1990s sci-fi with 'star' in the title\" isn't expressible with documented endpoints.",
+      "solution": "TMDB's discover endpoint accepts an undocumented with_text_query param that does exactly this. Rather than spreading that dependency around, I isolated it in a single route file (discoverFiltered.ts) with a header comment stating what's experimental, what's standard documented behavior, and the precise removal plan if TMDB drops it: delete this file and the one client function that calls it, because nothing else depends on that path. The risk is contained to two named places rather than being invisible until it breaks."
+    },
+    {
+      "challenge": "Migrating from Create React App to Vite mid-project, on an app that had just been split into client and server packages.",
+      "solution": "Moved the client to Vite with the @ alias pointing at client/src, replaced CRA's \"proxy\" package.json field with Vite's server.proxy pointing /api/* at the dev server, and upgraded to Tailwind v4 via @tailwindcss/vite, which drops the config file and PostCSS setup entirely. Dev and production ports were deliberately kept distinct (3223 dev, 3224 under PM2) so local development can run beside the live self-hosted instance. The migration also removed a stale CircleCI pipeline in favour of the PM2 + Nginx deploy script the project actually uses."
     }
   ],
-  "learnings": "Developed advanced proficiency in React hook composition for data fetching, implemented responsive design patterns using Tailwind CSS, and optimized PWA accessibility for mobile users[cite: 1, 10].",
-  "opensource": true
+  "learnings": [
+    "The biggest lesson was that a single-chokepoint architecture is what makes security fixes cheap. Moving the TMDB key server-side would have been a sprawling change if every component fetched TMDB directly; because all API access already ran through one client module, the entire fix was a transport swap plus a new Express layer, with zero changes to data shaping. That generalized into the rule the codebase now follows: one direction of data flow, one place that knows about the key, one place that maps external shapes to app types.",
+    "I also learned how much of integration work is compensating for what a third-party API doesn't give you: TMDB has no network search, so the filter is built on a daily export file published outside the REST API; TMDB's raw sort ordering is unusable, so the app has to impose vote floors of its own. Handling those well meant thinking about cache TTLs, publication timing, single-flight refresh, and stale-on-error fallbacks, which is a different discipline from writing UI.",
+    "On the frontend, the infinite-scroll bug taught me the ref-holds-the-latest-callback pattern and, more generally, that effect dependencies control not just when code runs but when observers and subscriptions are destroyed and rebuilt; a re-created IntersectionObserver is not a no-op. And the tri-state vote-count filter was a small but sharp reminder that truthiness checks quietly lose 0, and that \"unset\" and \"explicitly zero\" are different values that need to stay different from the UI all the way through to the query string.",
+    "Finally, documenting an undocumented dependency in the file that uses it, including how to remove it, turned out to be more valuable than avoiding it: the feature shipped, and the cleanup path is written down instead of living in my head."
+  ],
+  "opensource": true,
+  "kind": "Personal tool",
+  "accent": "blue",
+  "year": "2023 – present",
+  "order": 5,
+  "timeline": [
+    {
+      "date": "Aug 2024",
+      "title": "First build, key in the browser",
+      "description": "A frontend-only React app calling TMDB directly. Fast to ship, and it shipped the API key to every visitor.",
+      "stack": ["Create React App", "TMDB API"]
+    },
+    {
+      "date": "Sep 2024 – Jun 2026",
+      "title": "Dormant",
+      "description": "Twenty-one months untouched. Coming back to it with fresh eyes is what made the flaw obvious."
+    },
+    {
+      "date": "Jun 2026",
+      "title": "Express proxy and repo restructure",
+      "description": "Moved the key behind a server whose only job is to hold it. Because every call already ran through one client module, the fix was a transport swap rather than a rewrite.",
+      "stack": ["Express", "TypeScript"]
+    },
+    {
+      "date": "Jun 2026",
+      "title": "Create React App to Vite",
+      "description": "Replaced the build tool and the test stack together.",
+      "stack": ["Vite", "React 19"]
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Filter system",
+      "description": "Discover queries with media-type-specific vote floors, and a network filter built on TMDB's daily export."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Commits",
+      "value": "53"
+    },
+    {
+      "label": "Span",
+      "value": "23 mo",
+      "note": "Aug 2024 – Jul 2026"
+    }
+  ]
 }
