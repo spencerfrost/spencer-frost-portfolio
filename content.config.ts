@@ -76,7 +76,7 @@ export default defineContentConfig({
       type: 'data',
       source: {
         include: 'projects/**.json',
-        exclude: ['**/_*']
+        exclude: ['**/_*'],
       },
       schema: z.object({
         title: z.string(),
@@ -88,9 +88,84 @@ export default defineContentConfig({
         tech: z.array(z.string()),
         coverImage: z.string(),
         screenshots: z.array(z.string()),
-        goals: z.string(),
+        // What kind of thing this is, shown as the rail eyebrow.
+        kind: z.string().optional(),
+        // Catppuccin accent this project tints the page with. Resolved as a
+        // flavour-adaptive CSS var, so it stays legible in latte through mocha.
+        accent: z
+          .enum([
+            'rosewater',
+            'flamingo',
+            'pink',
+            'mauve',
+            'red',
+            'maroon',
+            'peach',
+            'yellow',
+            'green',
+            'teal',
+            'sky',
+            'sapphire',
+            'blue',
+            'lavender',
+          ])
+          .optional(),
+        year: z.string().optional(),
+        // Lower sorts first. Projects without one fall to the end, alphabetically.
+        order: z.number().optional(),
+        // Captioned visuals, interleaved between the case study sections.
+        // Falls back to `screenshots` when absent.
+        visuals: z
+          .array(
+            z.object({
+              src: z.string(),
+              caption: z.string(),
+              alt: z.string().optional(),
+              // Diagrams render unframed and theme-aware; screenshots keep
+              // the crust backing and accent ring.
+              type: z.enum(['screenshot', 'diagram']).optional(),
+            })
+          )
+          .optional(),
+        // Only for projects with a real arc worth showing — a rebuild, a
+        // migration, years of maintenance. Most projects should omit it.
+        timeline: z
+          .array(
+            z.object({
+              date: z.string(),
+              title: z.string(),
+              description: z.string().optional(),
+              stack: z.array(z.string()).optional(),
+            })
+          )
+          .optional(),
+        // Distinct from `challenges`: these are calls made, not problems
+        // solved. `tradeoff` is what it cost, and is the point of the field.
+        decisions: z
+          .array(
+            z.object({
+              decision: z.string(),
+              alternatives: z.array(z.string()).optional(),
+              rationale: z.string(),
+              tradeoff: z.string(),
+            })
+          )
+          .optional(),
+        // Measured figures only. An unverified number is worse than none.
+        metrics: z
+          .array(
+            z.object({
+              label: z.string(),
+              value: z.string(),
+              note: z.string().optional(),
+            })
+          )
+          .optional(),
+        // Long-form prose accepts an array of paragraphs. A bare string still
+        // works, so existing entries keep validating.
+        goals: z.union([z.string(), z.array(z.string())]),
         role: z.array(z.string()),
-        techStack: z.string(),
+        techStack: z.union([z.string(), z.array(z.string())]),
         features: z.array(
           z.object({
             title: z.string(),
@@ -101,202 +176,20 @@ export default defineContentConfig({
           z.object({
             challenge: z.string(),
             solution: z.string(),
+            // Kept on the challenge so the snippet stays attached to the
+            // problem it answers.
+            code: z
+              .object({
+                language: z.string(),
+                snippet: z.string(),
+                caption: z.string().optional(),
+              })
+              .optional(),
           })
         ),
-        learnings: z.string(),
+        learnings: z.union([z.string(), z.array(z.string())]),
         opensource: z.boolean(),
       }),
     }),
   },
 })
-
-// About Example Object
-// {
-//   "title": "About Me",
-//   "overview": "Spencer is a highly motivated and technically proficient web developer with a strong foundation in frontend development, a growing expertise in DevOps and infrastructure management, and a proven ability to lead and contribute effectively in project environments, including significant open-source contributions. With formal education in web development and hands-on professional experience, Spencer has leveraged a recent period of self-directed learning to dramatically expand their skill set, particularly in modern React and robust Linux server administration. Known for a commitment to building \"clean solutions, not qck fixes,\" Spencer values sustainable code practices, technical excellence, and bringing a unique blend of technical precision and creative problem-solving derived from diverse personal experiences.",
-//   "keyHighlights": [
-//     {
-//       "title": "Frontend Expertise",
-//       "desc": "Specializing in component-driven architecture, UI development, and modern JavaScript frameworks (Vue, React, Nuxt)."
-//     },
-//     {
-//       "title": "DevOps & Infrastructure",
-//       "desc": "Extensive practical experience building, securing, and managing a robust self-hosted Linux server environment with 40+ Docker containers."
-//     },
-//     {
-//       "title": "Leadership & Project Management",
-//       "desc": "Currently serving as Lead Frontend Developer for a significant open-source project (400+ commits)."
-//     },
-//     {
-//       "title": "Technical Depth",
-//       "desc": "Proficient in TypeScript, modern CSS (Tailwind, SCSS, Shadcn UI), state management, build tools (Vite), CI/CD, Python/Flask."
-//     },
-//     {
-//       "title": "Problem Solver",
-//       "desc": "Enjoys diving into complex challenges and implementing the \"right\" solution."
-//     },
-//     {
-//       "title": "Unique Perspective",
-//       "desc": "Background in music, event organization, and travel fosters creativity and collaboration."
-//     }
-//   ],
-//   "professionalExperience": {
-//     "title": "Professional Experience",
-//     "jobs": [
-//     {
-//       "role": "Vue.js Front-End Developer (First Role)",
-//       "points": [
-//         "Initially focused on core frontend development using Vue.js.",
-//         "Stepped into an interim lead developer role during a period of transition."
-//       ]
-//     },
-//     {
-//       "role": "UI/Full-Stack Developer (Second Role)",
-//       "points": [
-//         "Began as a dedicated frontend developer, successfully building a comprehensive component library.",
-//         "Collaborated closely on a complex feature involving a sports bracketing system.",
-//         "Later transitioned to full-stack tasks."
-//       ]
-//     }
-//   ]},
-//   "careerBreak": {
-//     "title": "The Pivotal \"Career Break\"",
-//     "desc": "Following a period of intense professional challenges and personal focus on mental health, Spencer took an intentional break from traditional employment (approx. 1.5-2 years). This time was strategically utilized as a period of intensive self-directed learning and practical skill acquisition, transforming existing knowledge and adding significant new areas of expertise. This period was marked by:",
-//     "points": [
-//       "Deepening existing web development skills.",
-//       "Aggressively learning and gaining hands-on experience with the React ecosystem.",
-//       "Building and mastering personal DevOps and server administration skills through a large-scale home lab project.",
-//       "Taking a lead role in a significant open-source project.",
-//       "Initiating and developing a new open-source, AI-powered full-stack application."
-//     ]
-//   },
-//   "skills": [
-//     {
-//       "title": "Advanced Frontend Development",
-//       "points": [
-//         "React Proficiency",
-//         "TypeScript Mastery",
-//         "Modern Frameworks & Styling (React 19, Tailwind v4, Shadcn UI, SCSS)",
-//         "Build Tools (Vite)",
-//         "State Management & Data Fetching (Pinia, Zustand, TanStack Query)",
-//         "Performance & Best Practices (useMemo, Error Boundaries)"
-//       ]
-//     },
-//     {
-//       "title": "Backend Development (Python/Flask)",
-//       "points": [
-//         "RESTful API Development",
-//         "Core Backend Logic Implementation"
-//       ]
-//     },
-//     {
-//       "title": "AI/ML Integration",
-//       "points": [
-//         "Integration of Demucs (PyTorch-based) AI model"
-//       ]
-//     },
-//     {
-//       "title": "DevOps & Infrastructure Management (\"Spencer Plus\")",
-//       "points": [
-//         "Linux Server Administration",
-//         "Docker Ecosystem (40+ containers)",
-//         "Web Server & Proxying (NGINX, Cloudflare)",
-//         "Security (UFW, Fail2ban, Let's Encrypt)",
-//         "Networking & DNS (Pi-hole, Unbound)",
-//         "Monitoring & Logging (Grafana, Prometheus, Loki, cAdvisor)",
-//         "Self-Hosting Philosophy"
-//       ],
-//       "note": "Acknowledges foundational Linux/Docker/Networking skills applicable to cloud environments (AWS/Azure/GCP)."
-//     },
-//     {
-//       "title": "Project Leadership & Management",
-//       "points": [
-//         "Lead Frontend Developer (Open Source Project)",
-//         "Managing and Contributing (400+ commits)",
-//         "Leading Major Migrations",
-//         "Implementing Structured Project Management",
-//         "Initiating and Leading New Projects"
-//       ]
-//     },
-//     {
-//       "title": "CI/CD & Deployment",
-//       "points": [
-//         "Automated Deployments (CircleCI)",
-//         "Deployment Strategies (PM2, SCP, rsync, Docker)"
-//       ]
-//     },
-//     {
-//       "title": "General Technical Proficiency",
-//       "points": [
-//         "Linux Command Line",
-//         "Networking Fundamentals (DNS, Routing)",
-//         "Monorepo Management (pnpm)"
-//       ]
-//     }
-//   ],
-//   "projects": [
-//     {
-//       "title": "Open Karaoke Studio",
-//       "desc": "AI-powered web application for creating karaoke tracks.",
-//       "tech": "Technologies: React 19, Python/Flask, Demucs, Docker, etc.",
-//       "contribution": "Contribution: Initiated, designed, and built core functionality."
-//     },
-//     {
-//       "title": "Create Mod Website",
-//       "desc": "Official website for a popular Minecraft mod.",
-//       "tech": "Technologies: React 19, TypeScript, Tailwind v4, Shadcn UI, etc.",
-//       "contribution": "Contribution: Led frontend development, implemented type safety, handled migrations."
-//     },
-//     {
-//       "title": "Minecraft Skin Merger",
-//       "desc": "Application for merging Minecraft skins.",
-//       "tech": "Technologies: React, Tailwind, Canvas API, Node.js backend.",
-//       "contribution": "Contribution: Designed and built unique application demonstrating complex interactions."
-//     },
-//     {
-//       "title": "Artist Portfolio",
-//       "desc": "Implemented a self-hosted CMS solution for a client.",
-//       "tech": "Technologies: Strapi JS.",
-//       "contribution": "Contribution: Demonstrated ability to work with content management systems."
-//     },
-//     {
-//       "title": "PowerLevel10K Catppuccin Theme",
-//       "desc": "Created a popular, niche theme for a ZSH prompt.",
-//       "contribution": "Contribution: Demonstrates attention to detail and contributing to the developer tool ecosystem."
-//     }
-//   ],
-//   "education": [
-//     {
-//       "degree": "College Diploma, Internet Applications and Web Development",
-//       "desc": "Graduated with Honors, Dean's List, 4.2 GPA. Graduated: 2018",
-//       "extra": "Completed an online course focusing on Vue.js which provided the foundation for first professional role."
-//     }
-//   ],
-//   "philosophy": [
-//     {
-//       "title": "Core Philosophy: \"Clean Solutions, Not Qck Fixes.\"",
-//       "desc": "Strong belief in building sustainable, maintainable code bases."
-//     },
-//     {
-//       "title": "Problem-Solving",
-//       "desc": "Enjoys tackling challenging technical problems and finding the most effective solution."
-//     },
-//     {
-//       "title": "Learning & Curiosity",
-//       "desc": "Constantly learning new technologies and skills. Known for having a broad base of knowledge."
-//     },
-//     {
-//       "title": "UI/Aesthetic",
-//       "desc": "Drawn to clean, fun, and visually appealing designs."
-//     },
-//     {
-//       "title": "Unique Perspective",
-//       "desc": "Life experiences outside of tech foster a creative, adaptable, and user-centered approach."
-//     },
-//     {
-//       "title": "Work Style",
-//       "desc": "Described as \"good vibes\" and \"chill,\" while internally driven by a desire for technical correctness."
-//     }
-//   ],
-//   "targetCareer": "Primarily targeting Frontend Developer roles initially, leveraging extensive experience in UI, component development, Vue, and React. Also open to roles involving DevOps or a blend of frontend and infrastructure where acquired skills in Linux, Docker, and system management could provide unique value. Seeking a role where skills can be fully utilized, contribution is valued, and there's opportunity for continued learning and growth in a positive technical environment that aligns with a philosophy of building quality, sustainable software."
-// }
