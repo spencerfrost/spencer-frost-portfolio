@@ -38,7 +38,7 @@
     },
     {
       "title": "Personalized Statistics",
-      "description": "Displays total watch time with fun comparisons, top movie and TV show, favorite genre with viewing vibe, and binge day analysis—all filtered for 2025 data."
+      "description": "Displays total watch time with fun comparisons, top movie and TV show, favorite genre with viewing vibe, and binge day analysis, all filtered for 2025 data."
     },
     {
       "title": "Shareable Summary",
@@ -71,6 +71,6 @@
       "solution": "Implemented a polling mechanism to check PIN status every 1000ms, managing state for PIN creation, user authorization, and token exchange, with proper cleanup on component unmount to prevent memory leaks."
     }
   ],
-  "learnings": "This project deepened my understanding of OAuth flows, specifically Plex's PIN-based authentication system. I learned important lessons about ES module behavior and the timing of environment variable access in Node.js. Working with external APIs that have limitations (like Tautulli's lack of filtering) taught me to design flexible client-side solutions. I also gained experience preventing common React pitfalls like useEffect loops through careful dependency management. The project reinforced the importance of comprehensive testing—writing 51 backend tests helped catch edge cases early. Finally, building a story-based UI with Framer Motion improved my skills in creating smooth, delightful user experiences with complex animation sequences.",
+  "learnings": "This project deepened my understanding of OAuth flows, specifically Plex's PIN-based authentication system. I learned important lessons about ES module behavior and the timing of environment variable access in Node.js. Working with external APIs that have limitations (like Tautulli's lack of filtering) taught me to design flexible client-side solutions. I also gained experience preventing common React pitfalls like useEffect loops through careful dependency management. The project reinforced the importance of comprehensive testing: writing 51 backend tests helped catch edge cases early. Finally, building a story-based UI with Framer Motion improved my skills in creating smooth, delightful user experiences with complex animation sequences.",
   "opensource": true
 }
