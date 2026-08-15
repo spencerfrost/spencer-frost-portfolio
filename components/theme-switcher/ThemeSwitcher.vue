@@ -4,14 +4,14 @@
       <CardTitle>Theme Switcher</CardTitle>
       <CardDescription>Select your preferred theme.</CardDescription>
     </CardHeader>
-    <CardContent class="flex flex-col justify-center gap-4">
-      <ThemeSelector />
+    <CardContent class="flex flex-col items-center justify-center gap-4">
+      <ThemeSwitcherThemeSelector />
       <p class="text-center text-xs text-muted-foreground">
         Click on a theme to select it.
       </p>
     </CardContent>
     <CardFooter class="flex flex-col justify-center">
-      <Button @click="$emit('close')" variant="outline" class="w-full">
+      <Button variant="outline" class="w-full" @click="$emit('close')">
         Close
       </Button>
     </CardFooter>

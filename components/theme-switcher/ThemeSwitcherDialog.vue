@@ -1,5 +1,5 @@
 <template>
-  <Dialog>
+  <Dialog v-model:open="isOpen">
     <DialogTrigger as-child>
       <template #default>
         <Button v-if="icon" variant="ghost" size="icon">
@@ -9,7 +9,7 @@
       </template>
     </DialogTrigger>
     <DialogContent class="w-max-screen sm:w-128 h-64 border-none p-0">
-      <ThemeSwitcher class="flex flex-col gap-4 p-4" />
+      <ThemeSwitcher class="flex flex-col gap-4 p-4" @close="isOpen = false" />
     </DialogContent>
   </Dialog>
 </template>
@@ -18,4 +18,6 @@
 defineProps<{
   icon?: boolean
 }>()
+
+const isOpen = ref(false)
 </script>

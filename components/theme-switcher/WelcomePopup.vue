@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model:open="isOpen" id="welcome-popup">
+  <Dialog id="welcome-popup" v-model:open="isOpen">
     <DialogContent class="h-full w-full sm:h-auto md:max-w-2xl">
       <DialogHeader class="flex flex-col gap-4">
         <img
@@ -24,10 +24,10 @@
         </DialogDescription>
       </DialogHeader>
 
-      <ThemeSelector />
+      <ThemeSwitcherThemeSelector />
 
       <div>
-        <Button @click="close" variant="outline" class="w-full"> Close </Button>
+        <Button variant="outline" class="w-full" @click="close"> Close </Button>
         <div class="text-center text-xs text-muted-foreground">
           Click on a theme to select it.
         </div>
