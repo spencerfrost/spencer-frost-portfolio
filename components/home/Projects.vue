@@ -6,16 +6,16 @@
       </h1>
       <div class="mx-auto w-full max-w-2xl">
         <Carousel
-          class="mx-auto w-full max-w-2xl overflow-hidden md:overflow-visible"
           v-if="projects?.length"
           :key="projects?.length"
+          class="mx-auto w-full max-w-2xl overflow-hidden md:overflow-visible"
         >
           <CarouselContent>
             <CarouselItem v-for="project in projects" :key="project.slug">
               <Card>
                 <NuxtLink
                   as="a"
-                  :to="{ path: '/projects', query: { project: project.slug } }"
+                  :to="`/projects/${project.slug}`"
                   class="block"
                 >
                   <img
@@ -46,17 +46,25 @@
                 <CardFooter
                   class="flex flex-col justify-between gap-2 sm:flex-row"
                 >
-                  <NuxtLink :to="{ path: '/projects', query: { project: project.slug } }">
+                  <NuxtLink :to="`/projects/${project.slug}`">
                     <Button variant="link" class="w-full text-red">
                       Project Page
                     </Button>
                   </NuxtLink>
-                  <NuxtLink v-if="hasExternalUrl(project.repoUrl)" :href="project.repoUrl" target="_blank">
+                  <NuxtLink
+                    v-if="hasExternalUrl(project.repoUrl)"
+                    :href="project.repoUrl"
+                    target="_blank"
+                  >
                     <Button variant="link" class="w-full text-sapphire">
                       View Repo
                     </Button>
                   </NuxtLink>
-                  <NuxtLink v-if="hasExternalUrl(project.liveUrl)" :href="project.liveUrl" target="_blank">
+                  <NuxtLink
+                    v-if="hasExternalUrl(project.liveUrl)"
+                    :href="project.liveUrl"
+                    target="_blank"
+                  >
                     <Button variant="link" class="w-full text-green">
                       Live Demo
                     </Button>

@@ -1,5 +1,5 @@
 <template>
-  <header class="fixed top-0 z-50 w-full bg-background/20 px-4">
+  <header class="fixed top-0 z-50 w-full bg-base/85 px-4 backdrop-blur-md">
     <div class="mdcontainer mx-auto">
       <nav class="flex h-16 items-center justify-between">
         <div class="flex flex-1 items-center gap-2">
