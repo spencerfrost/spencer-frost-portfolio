@@ -7,8 +7,8 @@
     <BackgroundBubbles />
     <ScrollPrompt
       :sections="[homeHero, homeAbout, homeProjects, homeContact]"
-      promptText="Discover More"
-      iconName="uil:angle-double-down"
+      prompt-text="Discover More"
+      icon-name="uil:angle-double-down"
     />
   </div>
 </template>

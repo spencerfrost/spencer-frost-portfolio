@@ -1,5 +1,5 @@
 <template>
-  <div class="container mx-auto px-4 py-8" v-if="data">
+  <div v-if="data" class="container mx-auto px-4 py-8">
     <!-- Introduction Section (existing) -->
     <AboutIntroduction :data="data" />
 
