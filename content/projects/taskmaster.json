@@ -19,8 +19,12 @@
     "Vitest",
     "Jest"
   ],
-  "coverImage": "/images/projects/taskmaster.png",
-  "screenshots": ["/images/projects/taskmaster.png"],
+  "coverImage": "/images/projects/taskmaster/landing.png",
+  "screenshots": [
+    "/images/projects/taskmaster/main.png",
+    "/images/projects/taskmaster/landing.png",
+    "/images/projects/taskmaster/task.png"
+  ],
   "goals": "Most todo apps are good at capturing work and bad at helping you pick the next thing: a flat list of forty items tells you nothing when you have twenty minutes and no energy left. TaskMaster attaches an estimated time and an energy level to every task and uses them as first-class filters, so the interface can answer \"what fits right now\" rather than \"what exists.\" The second goal was to build the whole thing as a real production system rather than a demo: a multi-user data model with enforced ownership, an auth scheme that survives an XSS review, versioned schema migrations, tests on both sides of the API, and a repeatable deploy with rollback and a health gate.",
   "role": ["Sole Developer (Full-Stack)"],
   "techStack": [

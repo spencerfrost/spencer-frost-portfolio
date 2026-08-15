@@ -19,8 +19,8 @@
   "coverImage": "/images/projects/skin-anvil.png",
   "screenshots": [
     "/images/projects/skin-anvil/landing.png",
-    "/images/projects/skin-anvil/merging.png",
-    "/images/projects/skin-anvil/result.png"
+    "/images/projects/skin-anvil/merged.png",
+    "/images/projects/skin-anvil/paint.png"
   ],
   "longDescription": "Skin Anvil lets you combine body parts from up to 4 Minecraft skins into one composite, then fine-tune it in a built-in paint editor before downloading. The interesting engineering is entirely client-side: a canvas compositor that recombines texture regions live, and a paint editor that raycasts against the actual skinview3d/Three.js 3D model so you can draw straight onto the rotating character.",
   "goals": "Combining Minecraft skins normally means opening an external image editor and manually copy-pasting regions between skin files. Skin Anvil turns that into point-and-click: pick a body part, pick which of up to 4 loaded skins it comes from, and see the merged result immediately in 2D and 3D. Doing the compositing, painting, and downloading entirely in the browser (rather than sending images to a server) also meant there was no image-processing backend to build, secure, or scale.",
