@@ -1,5 +1,5 @@
 <template>
-  <div :style="accentStyle(project?.accent)" class="pb-4">
+  <div :style="accentStyle(project?.accent)">
     <ProjectsProjectRail :projects="projects" :active-slug="slug" />
 
     <Transition name="case" mode="out-in">
