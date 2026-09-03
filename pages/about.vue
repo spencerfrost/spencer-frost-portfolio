@@ -35,14 +35,9 @@ const { data, error } = await useAsyncData(route.path, () => {
   return queryCollection('about').first()
 })
 
-useHead({
+usePageSeo({
   title: 'About Spencer Frost',
-  meta: [
-    {
-      name: 'description',
-      content:
-        "Learn about Spencer Frost's web development career, skills, experience, and philosophy.",
-    },
-  ],
+  description:
+    "Learn about Spencer Frost's web development career, skills, experience, and philosophy.",
 })
 </script>

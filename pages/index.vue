@@ -23,14 +23,9 @@ const homeAbout = ref<ComponentRef>(null)
 const homeProjects = ref<ComponentRef>(null)
 const homeContact = ref<ComponentRef>(null)
 
-useHead({
+usePageSeo({
   title: 'Spencer Frost - Mindful Modern Development',
-  meta: [
-    {
-      name: 'description',
-      content:
-        'Spencer Frost is a front-end developer focused on clean, purposeful code and engaging user interfaces.',
-    },
-  ],
+  description:
+    'Spencer Frost is a front-end developer focused on clean, purposeful code and engaging user interfaces.',
 })
 </script>

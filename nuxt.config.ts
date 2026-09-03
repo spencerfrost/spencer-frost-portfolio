@@ -2,6 +2,19 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   ssr: true,
+  // Canonical origin for every absolute URL the site emits: og:url, og:image,
+  // <link rel="canonical">, and the sitemap. Social scrapers reject relative
+  // image paths outright, so nothing may hardcode a path without this prefix.
+  runtimeConfig: {
+    public: {
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://spencerfrost.ca',
+    },
+  },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+    },
+  },
   devtools: {
     enabled: true,
     vscode: {

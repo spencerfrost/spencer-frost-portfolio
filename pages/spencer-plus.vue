@@ -51,14 +51,10 @@ const { data, error } = await useAsyncData(route.path, () => {
 })
 const services = data.value?.services || []
 
-useHead({
+usePageSeo({
   title: 'Spencer+ - Home Server Portal',
-  meta: [
-    {
-      name: 'description',
-      content:
-        "Spencer Frost's self-hosted server services and home infrastructure showcase.",
-    },
-  ],
+  description:
+    "Spencer Frost's self-hosted server services and home infrastructure showcase.",
+  image: '/images/og/projects/spencer-plus.jpg',
 })
 </script>

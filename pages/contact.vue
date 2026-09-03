@@ -7,14 +7,9 @@
 </template>
 
 <script lang="ts" setup>
-useHead({
+usePageSeo({
   title: 'Contact - Spencer Frost',
-  meta: [
-    {
-      name: 'description',
-      content:
-        'Get in touch with Spencer Frost. Send a message about projects, collaborations, or just to say hello.',
-    },
-  ],
+  description:
+    'Get in touch with Spencer Frost. Send a message about projects, collaborations, or just to say hello.',
 })
 </script>

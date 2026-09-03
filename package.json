@@ -12,6 +12,7 @@
     "lint:check": "prettier --check . && eslint .",
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
+    "og:generate": "node scripts/generate-og-cards.mjs",
     "images:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
