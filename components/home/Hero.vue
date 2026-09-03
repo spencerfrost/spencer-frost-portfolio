@@ -16,6 +16,7 @@
             :color="fingerGuns ? 'maroon' : 'green'"
             size="lg"
             alt="Spencer Frost"
+            preload
           />
         </div>
       </div>

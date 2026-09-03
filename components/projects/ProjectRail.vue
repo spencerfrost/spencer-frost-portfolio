@@ -8,7 +8,7 @@
   >
     <div
       :class="[
-        'scrollbar-none mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 transition-all duration-300',
+        'scrollbar-none flex justify-center gap-1 overflow-x-auto px-4 transition-all duration-300',
         isCompact ? 'py-1.5' : 'py-3',
       ]"
     >
@@ -19,7 +19,7 @@
         :style="accentStyle(project.accent)"
         :aria-current="project.slug === activeSlug ? 'page' : undefined"
         :class="[
-          'group relative flex-shrink-0 rounded-lg px-3 text-left transition-all duration-300',
+          'group relative flex-shrink-0 rounded-lg px-3 text-center transition-all duration-300',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-project',
           isCompact ? 'py-1.5' : 'py-2',
           project.slug === activeSlug

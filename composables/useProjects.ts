@@ -68,6 +68,7 @@ export interface ProjectData {
   techStack?: string | string[]
   goals?: string | string[]
   coverImage?: string
+  logo?: string
   screenshots?: string[]
   visuals?: ProjectVisual[]
   features?: Array<{ title: string; description: string }>

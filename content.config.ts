@@ -90,6 +90,9 @@ export default defineContentConfig({
         tech: z.array(z.string()),
         coverImage: z.string(),
         screenshots: z.array(z.string()),
+        // Project wordmark or icon, shown as a small mark above the hero
+        // eyebrow. Most projects don't have one; the hero collapses without it.
+        logo: z.string().optional(),
         // What kind of thing this is, shown as the rail eyebrow.
         kind: z.string().optional(),
         // Catppuccin accent this project tints the page with. Resolved as a

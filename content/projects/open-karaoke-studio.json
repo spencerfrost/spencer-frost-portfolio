@@ -2,7 +2,7 @@
   "title": "Open Karaoke Studio",
   "slug": "open-karaoke-studio",
   "description": "A self-hosted karaoke platform that turns any YouTube song into a karaoke track with AI vocal separation, then runs the whole party in real time across everyone's phones.",
-  "longDescription": "Open Karaoke Studio solves a specific annoyance: most songs never got an official karaoke version. Songs are downloaded from YouTube, split by a GPU-accelerated ML pipeline into independent lead vocal, backing vocal, and instrumental stems, and analyzed for BPM, guitar chords, vocal range, and loudness, all as background jobs with progress streamed to the browser. At showtime one screen hosts the session while performers join by QR code from their phones to queue songs and control the mix, with player state, queue, and performance controls synchronized across every device over WebSockets and every piece of state isolated per session.",
+  "longDescription": "Open Karaoke Studio solves a specific annoyance: lesser known songs often don't have a karaoke version available. Songs are downloaded from YouTube Music, split by a GPU-accelerated ML pipeline into independent lead vocal, backing vocal, and instrumental stems, all as background jobs with progress streamed to the browser. At showtime one screen hosts the session while performers join by QR code from their phones to queue songs and control the mix, with player state, queue, and performance controls synchronized across every device over WebSockets and every piece of state isolated per session.",
   "liveUrl": "",
   "repoUrl": "https://github.com/spencerfrost/open-karaoke-studio",
   "tech": [
@@ -74,7 +74,7 @@
   "challenges": [
     {
       "challenge": "Roformer's karaoke model left instrumental bleed-through when separating lead from backing vocals, and the obvious fix (subtracting stems) sounded worse.",
-      "solution": "Restructured the pipeline instead of the model. Demucs runs first to produce a combined vocal track and a clean instrumental; Roformer then runs on the vocals-only audio, where there is no instrumental content left to bleed through, and a final Roformer de-noise pass cleans the extracted backing vocals. The insight was that the model was fine; it was being handed the wrong input. Because engines sit behind a shared interface, this was a new engine implementation rather than a pipeline rewrite, and the losing approaches stayed in the repo as comparison points."
+      "solution": "Restructured the pipeline instead of the model. Demucs runs first to produce a combined (lead + backup) vocal track and a clean instrumental; Roformer then runs on the vocals-only audio, where there is no instrumental content left to bleed through, and a final Roformer de-noise pass cleans the extracted backing vocals. The insight was that the model was fine; it was being handed the wrong input. Because engines sit behind a shared interface, this was a new engine implementation rather than a pipeline rewrite, and the losing approaches stayed in the repo as comparison points."
     },
     {
       "challenge": "The WebSocket layer treated a device ID as proof of host authority, but device IDs are handed out by unauthenticated endpoints.",
