@@ -43,6 +43,27 @@ export default defineNuxtConfig({
       },
     ],
   },
+  // Every raster image is served through IPX, sized to the breakpoint that
+  // asked for it. The source PNGs stay in git at full resolution; only the
+  // transformed output reaches a browser.
+  //
+  // `format` here only reaches <NuxtPicture>. <NuxtImg> keeps the source format
+  // unless told otherwise, so the components that carry photos and screenshots
+  // set `format="webp"` on the tag itself — the brand icons deliberately do
+  // not, because one of them is an SVG that should stay vector.
+  image: {
+    quality: 72,
+    format: ['webp'],
+    // Mirrors the Tailwind breakpoints, including the custom md: 811px.
+    screens: {
+      xs: 320,
+      sm: 640,
+      md: 811,
+      lg: 1024,
+      xl: 1280,
+      xxl: 1536,
+    },
+  },
   modules: [
     'shadcn-nuxt',
     '@nuxt/devtools',

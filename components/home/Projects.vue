@@ -18,10 +18,15 @@
                   :to="`/projects/${project.slug}`"
                   class="block"
                 >
-                  <img
+                  <NuxtImg
                     :src="project.coverImage"
                     :alt="project.title"
-                    class="aspect-video w-full rounded-t-xl"
+                    :width="672"
+                    :height="378"
+                    sizes="100vw sm:640px md:672px"
+                    format="webp"
+                    loading="lazy"
+                    class="aspect-video w-full rounded-t-xl object-cover"
                   />
                 </NuxtLink>
                 <CardHeader>

@@ -19,7 +19,15 @@
           <p class="text-center text-sm text-muted-foreground">
             {{ service.description }}
           </p>
-          <img :src="service.image" alt="" class="mb-2 mt-auto h-16 w-16" />
+          <NuxtImg
+            :src="service.image"
+            alt=""
+            :width="64"
+            :height="64"
+            sizes="64px"
+            loading="lazy"
+            class="mb-2 mt-auto h-16 w-16 object-contain"
+          />
         </CardContent>
         <CardFooter v-if="service.url">
           <a
