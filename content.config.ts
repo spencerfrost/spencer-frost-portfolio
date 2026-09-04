@@ -20,10 +20,17 @@ export default defineContentConfig({
         // that ends on a CTA, not the full case for either.
         homeIntro: z.object({
           identity: z.string(),
-          approach: z.string(),
           personal: z.string(),
           currentFocus: z.string(),
           cta: z.string(),
+        }),
+        // The /contact page. Kept out of the components so the pitch can be
+        // reworded without touching Vue, same reasoning as `homeIntro`.
+        contact: z.object({
+          heading: z.string(),
+          intro: z.string(),
+          availability: z.string(),
+          responseNote: z.string(),
         }),
         keyHighlights: z.array(
           z.object({
@@ -73,12 +80,6 @@ export default defineContentConfig({
             period: z.string().optional(),
             honors: z.array(z.string()).optional(),
             extra: z.string().optional(),
-          })
-        ),
-        philosophy: z.array(
-          z.object({
-            title: z.string(),
-            desc: z.string(),
           })
         ),
         targetCareer: z.string().optional(),

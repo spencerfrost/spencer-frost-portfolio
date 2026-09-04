@@ -1,32 +1,38 @@
-import { readBody, sendError, createError } from 'h3'
+import { readBody, createError } from 'h3'
+import { contactSchema } from '~~/shared/contact-schema'
 
+/**
+ * Proxies the contact form to the self-hosted mail API so no credential for it
+ * ever reaches the browser.
+ */
 export default defineEventHandler(async event => {
-  try {
-    const body = await readBody(event)
-    const { name, email, message } = body
+  const body = await readBody(event)
+  const parsed = contactSchema.safeParse(body)
 
-    if (!name || !email || !message) {
-      return sendError(
-        event,
-        createError({ statusCode: 400, statusMessage: 'Missing fields' })
-      )
-    }
-
-    // POST to your email server's HTTP API
-    const response = await $fetch(
-      'https://email.spencerfrost.ca/api/portfolio/contact',
-      {
-        method: 'POST',
-        body: { name, email, message },
-      }
-    )
-
-    return { success: true, response }
-  } catch (error: any) {
-    console.error('Proxy email send error:', error)
-    return sendError(
-      event,
-      createError({ statusCode: 500, statusMessage: 'Failed to send email' })
-    )
+  if (!parsed.success) {
+    // Field-level errors so a non-browser client gets the same detail the form
+    // shows, rather than a bare "missing fields".
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Invalid contact submission',
+      data: { errors: parsed.error.flatten().fieldErrors },
+    })
   }
+
+  try {
+    await $fetch('https://email.spencerfrost.ca/api/portfolio/contact', {
+      method: 'POST',
+      body: parsed.data,
+    })
+  } catch (error) {
+    // The upstream response can carry the sender's address and internal detail,
+    // so it's logged rather than returned.
+    console.error('Contact proxy send failed:', error)
+    throw createError({
+      statusCode: 502,
+      statusMessage: 'Mail service unavailable',
+    })
+  }
+
+  return { success: true }
 })

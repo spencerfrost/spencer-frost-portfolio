@@ -20,10 +20,15 @@
   },
   "homeIntro": {
     "identity": "I'm Spencer, a developer based in London, Ontario. I started out building interfaces in Vue and React at two companies here, and working solo since 2023 pushed me into the backend and infrastructure side too. I don't really have one fixed stack anymore, just whatever suits the project.",
-    "approach": "These days I spend less time worrying about syntax and more time thinking about how a system fits together: where something belongs, and what it's going to cost to change six months from now.",
     "personal": "Outside of code you'll usually find me buried in an ever-growing houseplant collection, hosting karaoke nights, or out at the rock climbing gym. My cat Marigold supervises most of it from a windowsill.",
     "currentFocus": "Right now I'm looking for a team to build with again. People to review pull requests with, argue about architecture with, and get feedback from that isn't just my own judgment.",
     "cta": "Let's talk if that sounds like something you're building."
+  },
+  "contact": {
+    "heading": "Drop me a line",
+    "intro": "Spencer's Digital Post Office is now accepting messages. Whether you're hiring, have a project that needs a second opinion, or just want to say hello, the guy in the hat will get your message to my inbox. Rain, sleet, or dark mode!",
+    "availability": "Based in London, Ontario. Open to remote, hybrid, or on-site.",
+    "responseNote": "I usually reply within a day or two. My cat handles the ones I miss."
   },
   "overview": "I've been building apps and websites for over seven years. I started out as a frontend developer at two companies here in London, and since 2023 I've worked as a solo developer, building things that I actually want to build! Working by myself has forced me to become comfortable with both backend and DevOps so that I can set up APIs, databases, job queues, and the Linux server all of it runs on. I don't have a fixed tech stack but I primarily work with Vue, React, Python, and Node.js, picking whichever flavour suits the project. These days, AI-assisted development means I spend less time thinking about syntax and more time thinking about architecture: how the pieces of a system fit together, and why.",
   "keyHighlights": [
@@ -174,32 +179,6 @@
       "institution": "Udemy · Maximilian Schwarzmüller",
       "period": "October 2018",
       "extra": "Completed immediately after graduating, leading directly into my first professional role."
-    }
-  ],
-  "philosophy": [
-    {
-      "title": "Clean Solutions, Not Quick Fixes",
-      "desc": "The durable fix is rarely remembering to be careful. It's changing the structure so the careless path stops existing."
-    },
-    {
-      "title": "Find the One Seam",
-      "desc": "A change should have exactly one place it belongs. When it does, security fixes get cheap and features stop rippling; when it doesn't, everything is a rewrite."
-    },
-    {
-      "title": "Complexity Spent Deliberately",
-      "desc": "I'd rather defend an architecture against a stated scale than build for an imaginary one. Knowing what complexity you declined matters as much as what you built."
-    },
-    {
-      "title": "Shipping Is Part of the Application",
-      "desc": "Tests that gate the build, a release that can roll back, a health check that has to pass. Deployment isn't a step after the work; it's part of it."
-    },
-    {
-      "title": "Curiosity, Downward",
-      "desc": "Most of what I know came from following a problem past the layer I was comfortable in — into the audio graph, the GPU, the reverse proxy, the migration."
-    },
-    {
-      "title": "Good Company to Work With",
-      "desc": "Relaxed on the surface, quietly uncompromising about getting it right. Code review should make contributing feel safe, not expensive."
     }
   ],
   "targetCareer": "I'm looking for a frontend or full-stack role. Frontend is where I'm strongest, but three years of running my own infrastructure means I'm genuinely comfortable across the stack when a project calls for it. What matters more to me than the exact title is depth: I want work I can actually sink into, not a queue of disconnected tickets. I want to be on a team where naming a problem out loud is normal, not something you learn to stop doing. Based in London, Ontario, and open to remote, hybrid, or on-site."
