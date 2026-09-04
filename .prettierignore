@@ -7,7 +7,6 @@ node_modules
 dist
 
 # Project specific
-tailwind.config.js
 components.json
 .github/
 public/

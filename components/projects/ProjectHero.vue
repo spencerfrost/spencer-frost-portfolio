@@ -3,19 +3,19 @@
        large visual here would compete with it — and the old full-bleed
        screenshot backdrop put the project's own display headline within ~100px
        of ours, which read as two competing titles rather than as our work. -->
-  <section class="pb-10 pt-12 md:pb-14 md:pt-16">
+  <section class="pt-12 pb-10 md:pt-16 md:pb-14">
     <!-- Only projects that have a mark get one; nothing is reserved otherwise. -->
     <NuxtImg
       v-if="project.logo"
       :src="project.logo"
       :alt="`${project.title} logo`"
-      class="mb-5 h-10 w-auto max-w-[12rem] object-contain object-left"
+      class="mb-5 h-10 w-auto max-w-48 object-contain object-left"
       height="40"
       loading="eager"
     />
 
     <p
-      class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] text-subtext0"
+      class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.16em] text-subtext0 uppercase"
     >
       <span class="text-project">{{ project.kind || 'Project' }}</span>
       <span v-if="project.year" aria-hidden="true">·</span>
@@ -42,7 +42,7 @@
         :href="project.liveUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg bg-project px-4 py-2 font-rounded text-sm font-bold text-crust transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-project focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+        class="inline-flex items-center gap-2 rounded-lg bg-project px-4 py-2 font-rounded text-sm font-bold text-crust transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-project focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none"
       >
         <ExternalLink class="h-4 w-4" />
         Visit the site
@@ -53,7 +53,7 @@
         :href="project.repoUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg border border-surface1 px-4 py-2 font-rounded text-sm font-bold text-text transition-colors hover:border-project hover:text-project focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-project"
+        class="inline-flex items-center gap-2 rounded-lg border border-surface1 px-4 py-2 font-rounded text-sm font-bold text-text transition-colors hover:border-project hover:text-project focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none"
       >
         <Code class="h-4 w-4" />
         Read the source

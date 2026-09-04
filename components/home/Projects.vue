@@ -31,7 +31,7 @@
                 </NuxtLink>
                 <CardHeader>
                   <span
-                    class="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-project"
+                    class="mb-1 block font-mono text-[10px] tracking-[0.14em] text-project uppercase"
                   >
                     {{ project.kind || 'Project' }}
                   </span>

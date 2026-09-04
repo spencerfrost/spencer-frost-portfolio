@@ -1,11 +1,13 @@
 <template>
-  <ul :class="cn('flex items-center gap-4', vertical && 'flex-col items-start')">
+  <ul
+    :class="cn('flex items-center gap-4', vertical && 'flex-col items-start')"
+  >
     <li v-for="link in LINKS" :key="link.href">
       <a
         :href="link.href"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-md text-text transition-colors hover:text-mauve focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve"
+        class="inline-flex items-center gap-2 rounded-md text-text transition-colors hover:text-mauve focus-visible:ring-2 focus-visible:ring-mauve focus-visible:outline-none"
       >
         <Icon :name="link.icon" :class="iconSize" />
         <span :class="labelled ? 'text-sm font-medium' : 'sr-only'">

@@ -1,74 +1,194 @@
-@import 'typography.css';
+@import 'tailwindcss' source(none);
+@import '@catppuccin/tailwindcss/mocha.css';
+@import 'tw-animate-css';
+@import './typography.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Mirrors the old `content` array. source(none) stops v4 auto-detection from
+   pulling in content/, public/, resume/ and scripts/ by surprise. */
+@source '../../app.vue';
+@source '../../components';
+@source '../../composables';
+@source '../../layouts';
+@source '../../pages';
+@source '../../plugins';
+
+/* Was darkMode: ["class"]. plugins/theme/index.ts puts `dark` on <html>
+   alongside the flavour class for every dark flavour. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --radius: 0.625rem;
+
+  /* The accent the active project tints the page with. Overridden per project
+     on the page wrapper by accentStyle() in composables/useProjects.ts. */
+  --project-accent: var(--catppuccin-color-mauve);
+}
+
+/* Static tokens: emitted as real variables so hand-written CSS can use them.
+   --breakpoint-* MUST be static — it is compiled into a @media query. */
+@theme {
+  --breakpoint-md: 811px; /* keep in sync with nuxt.config.ts image.screens.md */
+
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Newsreader, ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-rounded: Nunito, ui-sans-serif, system-ui, sans-serif;
+
+  --text-md: 1rem;
+}
+
+/* Everything below is `inline` on purpose: it substitutes the value into each
+   utility rather than freezing it at :root, which is the only way a flavour
+   class on <html> — or a --project-accent override on a page wrapper — can
+   re-resolve the token inside its subtree. */
+@theme inline {
+  /* --radius-sm is deliberately NOT overridden: v4's stock 0.25rem is exactly
+     what the old bare `rounded` resolved to, and the codemod rewrites
+     `rounded` -> `rounded-sm` and `rounded-sm` -> `rounded-xs`. */
+  --radius-xs: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  /* Unprefixed palette. The v3 plugin registered these bare; the v4 package
+     only registers them as ctp-*. Keeps bg-surface0 / text-text / bg-base etc. */
+  --color-rosewater: var(--catppuccin-color-rosewater);
+  --color-flamingo: var(--catppuccin-color-flamingo);
+  --color-pink: var(--catppuccin-color-pink);
+  --color-mauve: var(--catppuccin-color-mauve);
+  --color-red: var(--catppuccin-color-red);
+  --color-maroon: var(--catppuccin-color-maroon);
+  --color-peach: var(--catppuccin-color-peach);
+  --color-yellow: var(--catppuccin-color-yellow);
+  --color-green: var(--catppuccin-color-green);
+  --color-teal: var(--catppuccin-color-teal);
+  --color-sky: var(--catppuccin-color-sky);
+  --color-sapphire: var(--catppuccin-color-sapphire);
+  --color-blue: var(--catppuccin-color-blue);
+  --color-lavender: var(--catppuccin-color-lavender);
+  --color-text: var(--catppuccin-color-text);
+  --color-subtext1: var(--catppuccin-color-subtext1);
+  --color-subtext0: var(--catppuccin-color-subtext0);
+  --color-overlay2: var(--catppuccin-color-overlay2);
+  --color-overlay1: var(--catppuccin-color-overlay1);
+  --color-overlay0: var(--catppuccin-color-overlay0);
+  --color-surface2: var(--catppuccin-color-surface2);
+  --color-surface1: var(--catppuccin-color-surface1);
+  --color-surface0: var(--catppuccin-color-surface0);
+  --color-base: var(--catppuccin-color-base);
+  --color-mantle: var(--catppuccin-color-mantle);
+  --color-crust: var(--catppuccin-color-crust);
+
+  /* Hyphenated spellings the old config also exposed; both forms are in use
+     (e.g. border-surface-1 in pages/review.vue). */
+  --color-surface-0: var(--catppuccin-color-surface0);
+  --color-surface-1: var(--catppuccin-color-surface1);
+  --color-surface-2: var(--catppuccin-color-surface2);
+
+  /* Semantic tokens */
+  --color-background: var(--catppuccin-color-base);
+  --color-foreground: var(--catppuccin-color-text);
+  --color-semantic-foreground: var(--catppuccin-color-base);
+
+  --color-primary: var(--catppuccin-color-mauve);
+  --color-primary-foreground: var(--catppuccin-color-base);
+  --color-secondary: var(--catppuccin-color-green);
+  --color-secondary-foreground: var(--catppuccin-color-base);
+  --color-muted: var(--catppuccin-color-surface0);
+  --color-muted-foreground: var(--catppuccin-color-subtext0);
+  --color-accent: var(--catppuccin-color-peach);
+  --color-accent-foreground: var(--catppuccin-color-base);
+  --color-success: var(--catppuccin-color-green);
+  --color-success-foreground: var(--catppuccin-color-base);
+  --color-warning: var(--catppuccin-color-yellow);
+  --color-warning-foreground: var(--catppuccin-color-base);
+  --color-destructive: var(--catppuccin-color-red);
+  --color-destructive-foreground: var(--catppuccin-color-base);
+
+  --color-card: var(--catppuccin-color-crust);
+  --color-card-foreground: var(--catppuccin-color-text);
+  --color-card-nested: var(--catppuccin-color-mantle);
+  --color-card-nested-foreground: var(--catppuccin-color-text);
+  --color-popover: var(--catppuccin-color-surface0);
+  --color-popover-foreground: var(--catppuccin-color-text);
+
+  --color-border: var(--catppuccin-color-surface2);
+  --color-input: var(--catppuccin-color-surface2);
+  --color-ring: var(--catppuccin-color-lavender);
+
+  /* Re-resolves per subtree from the inline --project-accent set by
+     accentStyle(). This token is why the whole block is `inline`. */
+  --color-project: var(--project-accent);
+
+  --color-chart-1: var(--catppuccin-color-red);
+  --color-chart-2: var(--catppuccin-color-blue);
+  --color-chart-3: var(--catppuccin-color-green);
+  --color-chart-4: var(--catppuccin-color-yellow);
+  --color-chart-5: var(--catppuccin-color-pink);
+
+  /* Sidebar. The v3 config wrapped these in hsl() around comma-RGB triples and
+     pointed at an undeclared --sidebar-background, so every sidebar-* utility
+     was dead. Mapped straight to the palette now. */
+  --color-sidebar: var(--catppuccin-color-crust);
+  --color-sidebar-foreground: var(--catppuccin-color-text);
+  --color-sidebar-primary: var(--catppuccin-color-lavender);
+  --color-sidebar-primary-foreground: var(--catppuccin-color-text);
+  --color-sidebar-accent: var(--catppuccin-color-sky);
+  --color-sidebar-accent-foreground: var(--catppuccin-color-text);
+  --color-sidebar-border: var(--catppuccin-color-surface2);
+  --color-sidebar-ring: var(--catppuccin-color-lavender);
+
+  /* tw-animate-css compiles animate-in to the `animation` shorthand, which
+     resets animation-fill-mode to none. Delayed .animate-in elements would sit
+     at their final style until the delay elapsed, then jump to the "from"
+     keyframe and animate back in. Folding `backwards` into the shorthand
+     reproduces the old global override without an unlayered rule that would
+     also defeat the fill-mode-* utilities. */
+  --animate-in: enter var(--tw-duration, 0.15s) var(--tw-ease, ease) backwards;
 }
 
 @layer base {
-  :root {
-    --background: var(--ctp-base);
-    --foreground: var(--ctp-text);
-    --semantic-foreground: var(--ctp-base);
+  /* v4 dropped v3's preflight rule defaulting border-color to gray-200, so a
+     bare `border` now paints currentColor. Used in pages/contact.vue,
+     components/home/Contact.vue, components/AppFooter.vue and others. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
 
-    --primary: var(--ctp-mauve);
-    --secondary: var(--ctp-green);
-    --muted: var(--ctp-surface0);
-    --muted-foreground: var(--ctp-subtext0);
-    --accent: var(--ctp-peach);
-    --success: var(--ctp-green);
-    --warning: var(--ctp-yellow);
-    --destructive: var(--ctp-red);
-    --card: var(--ctp-crust);
-    --card-nested: var(--ctp-mantle);
-    --card-foreground: var(--ctp-text);
-    --popover: var(--ctp-surface0);
-    --popover-foreground: var(--ctp-text);
+  /* Formerly assets/styles/global.css. These MUST stay inside @layer base:
+     unlayered author CSS outranks every layered declaration in v4, so an
+     unlayered `p { color: … }` would defeat every text-* utility on a <p>. */
+  html {
+    @apply text-foreground transition-colors;
+  }
 
-    /* The accent the active project tints the page with. Overridden per
-       project on the page wrapper; transitions when switching projects. */
-    --project-accent: var(--ctp-mauve);
+  section {
+    @apply transition-colors;
+  }
 
-    --rosewater: var(--ctp-rosewater);
-    --flamingo: var(--ctp-flamingo);
-    --pink: var(--ctp-pink);
-    --mauve: var(--ctp-mauve);
-    --red: var(--ctp-red);
-    --maroon: var(--ctp-maroon);
-    --peach: var(--ctp-peach);
-    --yellow: var(--ctp-yellow);
-    --green: var(--ctp-green);
-    --teal: var(--ctp-teal);
-    --sky: var(--ctp-sky);
-    --sapphire: var(--ctp-sapphire);
-    --blue: var(--ctp-blue);
-    --lavender: var(--ctp-lavender);
+  p {
+    @apply text-muted-foreground;
+  }
 
-    --crust: var(--ctp-crust);
-    --mantle: var(--ctp-mantle);
-    --surface-0: var(--ctp-surface0);
-    --surface-1: var(--ctp-surface1);
-    --surface-2: var(--ctp-surface2);
-    --border: var(--ctp-surface2);
-    --input: var(--ctp-surface2);
-    --ring: var(--ctp-lavender);
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+  }
 
-    --chart-1: var(--ctp-red);
-    --chart-2: var(--ctp-blue);
-    --chart-3: var(--ctp-green);
-    --chart-4: var(--ctp-yellow);
-    --chart-5: var(--ctp-pink);
+  .nuxt-link-active,
+  .nuxt-link-exact-active,
+  a[href] {
+    @apply no-underline;
+  }
 
-    --sidebar: var(--ctp-crust);
-    --sidebar-foreground: var(--ctp-text);
-    --sidebar-primary: var(--ctp-lavender);
-    --sidebar-primary-foreground: var(--ctp-text);
-    --sidebar-accent: var(--ctp-sky);
-    --sidebar-accent-foreground: var(--ctp-text);
-    --sidebar-border: var(--ctp-surface2);
-    --sidebar-ring: var(--ctp-lavender);
+  @media (prefers-reduced-motion: reduce) {
+    .animate-in {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+    }
   }
 }

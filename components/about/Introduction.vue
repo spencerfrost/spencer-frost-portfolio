@@ -18,7 +18,7 @@
         <h1 class="font-rounded font-black text-rosewater">
           Spencer<span class="text-mauve">Frost</span>
         </h1>
-        <h5 class="italic text-peach">{{ data.tagline }}</h5>
+        <h5 class="text-peach italic">{{ data.tagline }}</h5>
         <p class="max-w-prose text-lg md:text-xl">{{ data.overview }}</p>
       </div>
     </div>

@@ -10,7 +10,7 @@
         class="flex flex-col items-center gap-8 md:flex-row md:items-stretch md:gap-12"
       >
         <!-- Image -->
-        <div class="flex flex-shrink-0 items-center md:w-1/3">
+        <div class="flex shrink-0 items-center md:w-1/3">
           <NuxtImg
             src="/images/spencer/graduate.png"
             alt="Spencer Frost with his cat, Marigold"
@@ -31,7 +31,7 @@
               class="rounded-lg p-6 transition-shadow"
               :class="
                 edu.honors?.length
-                  ? 'bg-gradient-to-br from-peach/10 to-flamingo/10 shadow-sm hover:shadow-md'
+                  ? 'bg-linear-to-br from-peach/10 to-flamingo/10 shadow-sm hover:shadow-md'
                   : 'bg-surface0/50'
               "
             >
@@ -70,7 +70,7 @@
               >
                 <Icon
                   name="lucide:arrow-right"
-                  class="mt-0.5 h-4 w-4 flex-shrink-0 text-peach"
+                  class="mt-0.5 h-4 w-4 shrink-0 text-peach"
                 />
                 {{ edu.extra }}
               </p>

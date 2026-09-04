@@ -38,7 +38,7 @@
              is the correct cost. 16/9 matches the taller captures exactly and
              leaves the 2:1 ones only a thin band. -->
         <div
-          class="relative aspect-[16/9] max-h-[calc(100vh-19rem)] w-full bg-crust"
+          class="relative aspect-video max-h-[calc(100vh-19rem)] w-full bg-crust"
         >
           <!-- loop/autoplay are set as properties after mount rather than
                bound here, so the reduced-motion decision can't mismatch the
@@ -69,7 +69,7 @@
           <button
             v-if="active.type === 'video'"
             type="button"
-            class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-crust/85 px-2.5 py-1.5 font-mono text-[11px] text-text backdrop-blur transition-colors hover:text-project focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-project"
+            class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-crust/85 px-2.5 py-1.5 font-mono text-[11px] text-text backdrop-blur transition-colors hover:text-project focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none"
             :aria-label="isPlaying ? 'Pause demo' : 'Play demo'"
             @click="togglePlay"
           >
@@ -108,7 +108,7 @@
         :aria-label="visual.alt || visual.caption || `View ${index + 1}`"
         :class="[
           'relative h-14 w-20 overflow-hidden rounded-md border transition-all',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-project',
+          'focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none',
           index === activeIndex
             ? 'border-project opacity-100'
             : 'border-surface1 opacity-60 hover:opacity-100',

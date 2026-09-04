@@ -15,7 +15,7 @@
       >
         <!-- Timeline Line -->
         <div
-          class="absolute left-4 top-0 h-full w-0.5 bg-gradient-to-b from-red via-sapphire via-60% to-green to-80% md:left-8"
+          class="absolute top-0 left-4 h-full w-0.5 bg-linear-to-b from-red via-sapphire via-60% to-green to-80% md:left-8"
         />
 
         <!-- Job Entries -->
@@ -30,7 +30,7 @@
           >
             <!-- Timeline Dot -->
             <div
-              class="absolute -left-10 top-6 h-5 w-5 rounded-full border-4 md:-left-14"
+              class="absolute top-6 -left-10 h-5 w-5 rounded-full border-4 md:-left-14"
               :class="
                 index === 0
                   ? 'border-red bg-red/50'
@@ -61,7 +61,7 @@
                 class="flex items-start gap-2 text-sm text-text"
               >
                 <span
-                  class="mt-1 flex-shrink-0 text-xs"
+                  class="mt-1 shrink-0 text-xs"
                   :class="index === 0 ? 'text-red' : 'text-sapphire'"
                 >
                   •
@@ -83,7 +83,7 @@
           <div class="relative rounded-lg bg-surface0 p-6 md:p-8">
             <!-- Timeline Dot -->
             <div
-              class="absolute -left-10 top-6 h-5 w-5 rounded-full border-4 border-green bg-green/50 md:-left-14"
+              class="absolute top-6 -left-10 h-5 w-5 rounded-full border-4 border-green bg-green/50 md:-left-14"
             />
             <h3 class="text-xl font-semibold text-green">
               {{ data.independentWork.role }}
@@ -96,7 +96,7 @@
             </p>
             <p
               v-if="data.independentWork.desc"
-              class="mb-6 text-base leading-relaxed text-text"
+              class="mb-6 leading-relaxed text-base text-text"
             >
               {{ data.independentWork.desc }}
             </p>

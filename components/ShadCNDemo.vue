@@ -293,7 +293,7 @@ const carouselItems = ref([
 
             <p
               v-if="formSubmitted"
-              class="text-green-600 dark:text-green-400 text-sm"
+              class="text-sm text-green-600 dark:text-green-400"
             >
               Form submitted successfully!
             </p>

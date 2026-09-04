@@ -11,7 +11,7 @@
 
       <p
         v-if="item.alternatives?.length"
-        class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-subtext0"
+        class="mb-3 font-mono text-[11px] tracking-[0.14em] text-subtext0 uppercase"
       >
         Considered:
         <span v-for="(alt, i) in item.alternatives" :key="alt">
@@ -32,7 +32,7 @@
 
       <div class="rounded-lg bg-project/[0.07] px-4 py-3">
         <p
-          class="mb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-project"
+          class="mb-1 font-mono text-[10px] tracking-[0.16em] text-project uppercase"
         >
           What it cost
         </p>

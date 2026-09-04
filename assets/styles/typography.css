@@ -24,6 +24,6 @@
   }
   
   code, pre {
-    @apply font-code text-sm;
+    @apply font-mono text-sm;
   }
 }

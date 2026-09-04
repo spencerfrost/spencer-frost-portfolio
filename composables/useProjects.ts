@@ -110,7 +110,7 @@ export async function useProjectList() {
 
 /** Resolves a project's accent to the flavour-adaptive Catppuccin var. */
 export function accentVar(accent?: ProjectAccent) {
-  return `var(--ctp-${accent ?? DEFAULT_ACCENT})`
+  return `var(--catppuccin-color-${accent ?? DEFAULT_ACCENT})`
 }
 
 /** Style binding that re-tints everything using the `project` colour token. */

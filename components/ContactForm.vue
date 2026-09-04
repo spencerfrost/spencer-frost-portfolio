@@ -15,7 +15,7 @@
     </p>
     <button
       type="button"
-      class="rounded-md text-sm font-medium text-mauve underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve"
+      class="rounded-md text-sm font-medium text-mauve underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-mauve focus-visible:outline-none"
       @click="sent = false"
     >
       Send another

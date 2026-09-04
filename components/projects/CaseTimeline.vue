@@ -9,16 +9,16 @@
            trail off into nothing. -->
       <span
         v-if="index < entries.length - 1"
-        class="absolute bottom-0 left-[5px] top-3 w-px bg-surface1"
+        class="absolute top-3 bottom-0 left-[5px] w-px bg-surface1"
         aria-hidden="true"
       />
       <span
-        class="absolute left-0 top-[7px] h-[11px] w-[11px] rounded-full border-2 border-project bg-base"
+        class="absolute top-[7px] left-0 h-[11px] w-[11px] rounded-full border-2 border-project bg-base"
         aria-hidden="true"
       />
 
       <p
-        class="mb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-project"
+        class="mb-1 font-mono text-[11px] tracking-[0.16em] text-project uppercase"
       >
         {{ entry.date }}
       </p>

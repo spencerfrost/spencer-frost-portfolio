@@ -6,7 +6,7 @@
       </h2>
 
       <div
-        class="rounded-lg bg-gradient-to-br from-blue/10 to-sapphire/10 p-6 md:p-8"
+        class="rounded-lg bg-linear-to-br from-blue/10 to-sapphire/10 p-6 md:p-8"
       >
         <p class="text-lg leading-relaxed text-text">
           {{ data.targetCareer }}

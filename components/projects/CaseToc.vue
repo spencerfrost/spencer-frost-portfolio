@@ -11,7 +11,7 @@
           :aria-current="section.id === activeId ? 'true' : undefined"
           :class="[
             '-ml-px block border-l-2 py-1.5 pl-4 text-[13px] leading-snug transition-colors',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-project',
+            'focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none',
             section.id === activeId
               ? 'border-project font-semibold text-project'
               : 'border-transparent text-subtext0 hover:text-text',

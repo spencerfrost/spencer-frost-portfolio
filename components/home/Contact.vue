@@ -4,7 +4,7 @@
       class="mx-auto flex max-w-4xl flex-col gap-x-4 rounded-none border-0 md:flex-row md:rounded-xl md:border"
     >
       <div
-        class="flex flex-col items-center gap-6 p-6 md:w-64 md:shrink-0 md:py-10 md:pl-8 md:pr-6"
+        class="flex flex-col items-center gap-6 p-6 md:w-64 md:shrink-0 md:py-10 md:pr-6 md:pl-8"
       >
         <CircleImage
           src="/images/spencer/mailman.webp"
@@ -15,7 +15,7 @@
         <div class="w-full space-y-8">
           <div>
             <h2
-              class="mb-3 font-rounded text-sm font-bold uppercase tracking-wide text-subtext0"
+              class="mb-3 font-rounded text-sm font-bold tracking-wide text-subtext0 uppercase"
             >
               Elsewhere
             </h2>
@@ -32,7 +32,7 @@
         <CardHeader>
           <CardTitle class="text-2xl">{{ contact?.heading }}</CardTitle>
           <CardDescription>
-            {{ contact?.intro}}
+            {{ contact?.intro }}
           </CardDescription>
         </CardHeader>
         <CardContent>

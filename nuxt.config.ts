@@ -24,11 +24,10 @@ export default defineNuxtConfig({
       enabled: true,
     },
   },
-  css: ['~/assets/styles/tailwind.css', '~/assets/styles/global.css'],
+  css: ['~/assets/styles/tailwind.css'],
   postcss: {
     plugins: {
-      tailwindcss: {},
-      autoprefixer: {},
+      '@tailwindcss/postcss': {},
     },
   },
   fonts: {
@@ -67,7 +66,8 @@ export default defineNuxtConfig({
   image: {
     quality: 72,
     format: ['webp'],
-    // Mirrors the Tailwind breakpoints, including the custom md: 811px.
+    // Mirrors the Tailwind breakpoints, including the custom md: 811px
+    // (--breakpoint-md in assets/styles/tailwind.css).
     screens: {
       xs: 320,
       sm: 640,

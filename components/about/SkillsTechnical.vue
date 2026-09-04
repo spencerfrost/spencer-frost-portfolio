@@ -50,7 +50,7 @@
                 class="flex items-start gap-2 text-sm text-text"
               >
                 <span
-                  class="mt-1 flex-shrink-0 text-xs"
+                  class="mt-1 shrink-0 text-xs"
                   :class="getCategoryColor(skillCategory.title)"
                 >
                   •

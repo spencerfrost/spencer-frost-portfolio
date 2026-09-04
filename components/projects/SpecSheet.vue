@@ -6,7 +6,7 @@
       class="flex flex-col gap-1 border-b border-surface0 py-3 sm:flex-row sm:gap-6"
     >
       <dt
-        class="flex-shrink-0 text-[11px] uppercase tracking-[0.16em] text-subtext0 sm:w-24 sm:pt-0.5"
+        class="shrink-0 text-[11px] tracking-[0.16em] text-subtext0 uppercase sm:w-24 sm:pt-0.5"
       >
         {{ row.label }}
       </dt>

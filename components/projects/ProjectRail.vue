@@ -8,7 +8,7 @@
   >
     <div
       :class="[
-        'scrollbar-none flex justify-center gap-1 overflow-x-auto px-4 transition-all duration-300',
+        'flex scrollbar-none justify-center gap-1 overflow-x-auto px-4 transition-all duration-300',
         isCompact ? 'py-1.5' : 'py-3',
       ]"
     >
@@ -19,8 +19,8 @@
         :style="accentStyle(project.accent)"
         :aria-current="project.slug === activeSlug ? 'page' : undefined"
         :class="[
-          'group relative flex-shrink-0 rounded-lg px-3 text-center transition-all duration-300',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-project',
+          'group relative shrink-0 rounded-lg px-3 text-center transition-all duration-300',
+          'focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none',
           isCompact ? 'py-1.5' : 'py-2',
           project.slug === activeSlug
             ? 'bg-project/10'
@@ -39,7 +39,7 @@
         >
           <span class="overflow-hidden">
             <span
-              class="block whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-subtext0"
+              class="block font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-subtext0 uppercase"
             >
               {{ project.kind || 'Project' }}
             </span>
@@ -48,7 +48,7 @@
 
         <span
           :class="[
-            'block whitespace-nowrap font-rounded font-bold transition-all duration-300',
+            'block font-rounded font-bold whitespace-nowrap transition-all duration-300',
             isCompact ? 'text-sm' : 'text-base',
             project.slug === activeSlug
               ? 'text-project'

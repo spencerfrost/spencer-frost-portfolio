@@ -1,5 +1,5 @@
 <template>
-  <div class="flex min-h-screen flex-col font-body">
+  <div class="flex min-h-screen flex-col font-sans">
     <AppHeader />
     <main class="flex-1 pt-16">
       <slot />
@@ -19,10 +19,19 @@ import { Toaster } from '~/components/ui/toast'
 
 useHead({
   link: [
-    { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      href: '/favicon-96x96.png',
+      sizes: '96x96',
+    },
     { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     { rel: 'shortcut icon', href: '/favicon.ico' },
-    { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+    {
+      rel: 'apple-touch-icon',
+      sizes: '180x180',
+      href: '/apple-touch-icon.png',
+    },
     { rel: 'manifest', href: '/site.webmanifest' },
   ],
   meta: [

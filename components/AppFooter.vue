@@ -1,5 +1,5 @@
 <template>
-  <footer class="border-border border-t bg-card py-6">
+  <footer class="border-t border-border bg-card py-6">
     <div class="container mx-auto px-4">
       <div class="flex flex-col items-center justify-between md:flex-row">
         <div class="mb-4 md:mb-0">

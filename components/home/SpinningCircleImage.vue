@@ -1,14 +1,14 @@
 <template>
   <!-- Perspective belongs on the parent of the rotating element, not on it. -->
   <div
-    class="[perspective:1200px]"
+    class="perspective-distant"
     @mouseenter="onEnter"
     @mousemove="onMove"
     @mouseleave="onLeave"
   >
     <div
       ref="cardRef"
-      class="relative h-48 w-48 will-change-transform [transform-style:preserve-3d] sm:h-64 sm:w-64 md:h-72 md:w-72 lg:h-80 lg:w-80 xl:h-96 xl:w-96"
+      class="relative h-48 w-48 will-change-transform transform-3d md:h-72 md:w-72 sm:h-64 sm:w-64 lg:h-80 lg:w-80 xl:h-96 xl:w-96"
     >
       <NuxtImg
         :src="front"
@@ -20,7 +20,7 @@
         loading="eager"
         fetchpriority="high"
         preload
-        class="absolute inset-0 h-full w-full rounded-full border-8 border-green object-cover [backface-visibility:hidden]"
+        class="absolute inset-0 h-full w-full rounded-full border-8 border-green object-cover backface-hidden"
       />
       <!-- Same person, so the back face is decorative: announcing it would
            read Spencer's name to a screen reader twice. Eager, because it has
@@ -34,7 +34,7 @@
         :sizes="SIZES"
         format="webp"
         loading="eager"
-        class="absolute inset-0 h-full w-full rounded-full border-8 border-maroon object-cover [backface-visibility:hidden] [transform:rotateY(180deg)]"
+        class="absolute inset-0 h-full w-full transform-[rotateY(180deg)] rounded-full border-8 border-maroon object-cover backface-hidden"
       />
     </div>
   </div>

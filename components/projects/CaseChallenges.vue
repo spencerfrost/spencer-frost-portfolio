@@ -9,7 +9,7 @@
 
       <div class="border-l-2 border-project pl-5">
         <p
-          class="mb-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-subtext0"
+          class="mb-1.5 font-mono text-[11px] tracking-[0.16em] text-subtext0 uppercase"
         >
           How I solved it
         </p>

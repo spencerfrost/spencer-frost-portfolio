@@ -12,7 +12,7 @@
           <Icon name="lucide-lab:coffee" class="h-5 w-5" />
           <span
             v-if="showHint"
-            class="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5"
+            class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5"
           >
             <span
               class="absolute inline-flex h-full w-full animate-ping rounded-full bg-peach opacity-75"
@@ -26,7 +26,7 @@
       </template>
     </DialogTrigger>
     <DialogContent
-      class="w-max-screen sm:w-128 max-h-[85vh] overflow-y-auto border-none p-0"
+      class="w-max-screen max-h-[85vh] overflow-y-auto border-none p-0 sm:w-lg"
     >
       <ThemeSwitcher class="flex flex-col gap-4 p-4" @close="isOpen = false" />
     </DialogContent>

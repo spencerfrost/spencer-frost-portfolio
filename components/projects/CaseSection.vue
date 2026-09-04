@@ -9,13 +9,13 @@
     <div v-if="label" class="mb-6">
       <span class="mb-3 block h-0.5 w-8 bg-project" aria-hidden="true" />
       <h2
-        class="font-rounded text-2xl font-black leading-[1.15] tracking-tight text-text md:text-[1.75rem]"
+        class="font-rounded text-2xl leading-[1.15] font-black tracking-tight text-text md:text-[1.75rem]"
       >
         {{ label }}
       </h2>
     </div>
 
-    <div :class="[width === 'wide' ? 'max-w-3xl' : 'max-w-[38rem]']">
+    <div :class="[width === 'wide' ? 'max-w-3xl' : 'max-w-152']">
       <slot />
     </div>
   </section>

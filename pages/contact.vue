@@ -30,7 +30,7 @@
         <aside class="space-y-8">
           <div>
             <h2
-              class="mb-3 font-rounded text-sm font-bold uppercase tracking-wide text-subtext0"
+              class="mb-3 font-rounded text-sm font-bold tracking-wide text-subtext0 uppercase"
             >
               Elsewhere
             </h2>
@@ -39,7 +39,7 @@
 
           <div>
             <h2
-              class="mb-3 font-rounded text-sm font-bold uppercase tracking-wide text-subtext0"
+              class="mb-3 font-rounded text-sm font-bold tracking-wide text-subtext0 uppercase"
             >
               Resume
             </h2>
@@ -47,7 +47,7 @@
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-md text-sm font-medium text-text transition-colors hover:text-mauve focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve"
+              class="inline-flex items-center gap-2 rounded-md text-sm font-medium text-text transition-colors hover:text-mauve focus-visible:ring-2 focus-visible:ring-mauve focus-visible:outline-none"
             >
               <FileText class="h-5 w-5" />
               Download PDF

@@ -3,7 +3,7 @@
     <WipBanner />
     <h1 class="mb-6 text-3xl font-bold">Home Server Portal</h1>
     <div
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+      class="grid grid-cols-1 gap-6 md:grid-cols-3 sm:grid-cols-2 lg:grid-cols-4"
     >
       <Card
         v-for="service in services"
@@ -26,7 +26,7 @@
             :height="64"
             sizes="64px"
             loading="lazy"
-            class="mb-2 mt-auto h-16 w-16 object-contain"
+            class="mt-auto mb-2 h-16 w-16 object-contain"
           />
         </CardContent>
         <CardFooter v-if="service.url">
