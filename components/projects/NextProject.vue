@@ -7,7 +7,7 @@
     <div class="mx-auto flex max-w-4xl items-center gap-6 px-4 py-14 md:py-20">
       <div class="min-w-0 flex-1">
         <p
-          class="mb-2 font-mono text-[11px] tracking-[0.16em] text-subtext0 uppercase"
+          class="mb-2 font-mono text-xs tracking-widest text-subtext0 uppercase"
         >
           Next project
         </p>

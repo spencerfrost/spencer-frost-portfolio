@@ -17,9 +17,7 @@
         aria-hidden="true"
       />
 
-      <p
-        class="mb-1 font-mono text-[11px] tracking-[0.16em] text-project uppercase"
-      >
+      <p class="mb-1 font-mono text-xs tracking-widest text-project uppercase">
         {{ entry.date }}
       </p>
       <h3 class="mb-1.5 font-rounded text-lg font-bold text-text">
@@ -27,7 +25,7 @@
       </h3>
       <p
         v-if="entry.description"
-        class="text-[15px] leading-relaxed text-subtext1"
+        class="leading-relaxed text-base text-subtext1"
       >
         {{ entry.description }}
       </p>
@@ -36,7 +34,7 @@
         <span
           v-for="item in entry.stack"
           :key="item"
-          class="font-mono text-[11px] text-subtext0"
+          class="font-mono text-xs text-subtext0"
         >
           {{ item }}
         </span>

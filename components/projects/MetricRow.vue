@@ -7,7 +7,7 @@
         {{ metric.value }}
       </dd>
       <dt
-        class="mt-1.5 font-mono text-[11px] tracking-[0.14em] text-subtext0 uppercase"
+        class="mt-1.5 font-mono text-xs tracking-widest text-subtext0 uppercase"
       >
         {{ metric.label }}
       </dt>

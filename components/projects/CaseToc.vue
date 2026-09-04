@@ -10,7 +10,7 @@
           :href="`#${section.id}`"
           :aria-current="section.id === activeId ? 'true' : undefined"
           :class="[
-            '-ml-px block border-l-2 py-1.5 pl-4 text-[13px] leading-snug transition-colors',
+            '-ml-px block border-l-2 py-1.5 pl-4 text-sm leading-snug transition-colors',
             'focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none',
             section.id === activeId
               ? 'border-project font-semibold text-project'

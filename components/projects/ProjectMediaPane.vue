@@ -24,7 +24,7 @@
             <span class="h-2.5 w-2.5 rounded-full bg-surface2" />
           </span>
           <span
-            class="truncate font-mono text-[11px] text-subtext0"
+            class="truncate font-mono text-xs text-subtext0"
             :title="frameLabel"
           >
             {{ frameLabel }}
@@ -69,7 +69,7 @@
           <button
             v-if="active.type === 'video'"
             type="button"
-            class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-crust/85 px-2.5 py-1.5 font-mono text-[11px] text-text backdrop-blur transition-colors hover:text-project focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none"
+            class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-crust/85 px-2.5 py-1.5 font-mono text-xs text-text backdrop-blur transition-colors hover:text-project focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none"
             :aria-label="isPlaying ? 'Pause demo' : 'Play demo'"
             @click="togglePlay"
           >

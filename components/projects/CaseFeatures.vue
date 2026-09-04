@@ -10,7 +10,7 @@
       >
         {{ feature.title }}
       </h3>
-      <p class="text-[15px] leading-relaxed text-subtext1">
+      <p class="leading-relaxed text-base text-subtext1">
         {{ feature.description }}
       </p>
     </li>

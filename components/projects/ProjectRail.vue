@@ -39,7 +39,7 @@
         >
           <span class="overflow-hidden">
             <span
-              class="block font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-subtext0 uppercase"
+              class="block font-mono text-xs tracking-widest whitespace-nowrap text-subtext0 uppercase"
             >
               {{ project.kind || 'Project' }}
             </span>

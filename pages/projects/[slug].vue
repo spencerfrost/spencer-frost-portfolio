@@ -44,9 +44,7 @@
               id="overview"
               label="Overview"
             >
-              <p
-                class="mb-10 font-serif text-lg leading-[1.75] text-text md:text-xl"
-              >
+              <p class="mb-10 text-lg leading-relaxed text-text md:text-xl">
                 {{ project.longDescription }}
               </p>
               <ProjectsSpecSheet :project="project" />
@@ -63,7 +61,7 @@
               id="why"
               label="Why it exists"
             >
-              <ProjectsProseBlock :content="project.goals" variant="serif" />
+              <ProjectsProseBlock :content="project.goals" variant="lead" />
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
@@ -122,10 +120,7 @@
               id="takeaways"
               label="What I took away"
             >
-              <ProjectsProseBlock
-                :content="project.learnings"
-                variant="serif"
-              />
+              <ProjectsProseBlock :content="project.learnings" variant="lead" />
             </ProjectsCaseSection>
           </div>
         </div>

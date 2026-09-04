@@ -15,7 +15,7 @@
     />
 
     <p
-      class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.16em] text-subtext0 uppercase"
+      class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-widest text-subtext0 uppercase"
     >
       <span class="text-project">{{ project.kind || 'Project' }}</span>
       <span v-if="project.year" aria-hidden="true">·</span>
@@ -30,34 +30,24 @@
       {{ project.title }}
     </h1>
 
-    <p
-      class="mb-6 max-w-2xl font-serif text-lg leading-relaxed text-subtext1 md:text-xl"
-    >
+    <p class="mb-6 max-w-2xl text-lg leading-relaxed text-subtext1 md:text-xl">
       {{ project.description }}
     </p>
 
     <div class="flex flex-wrap gap-3">
-      <a
-        v-if="hasUrl(project.liveUrl)"
-        :href="project.liveUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg bg-project px-4 py-2 font-rounded text-sm font-bold text-crust transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-project focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none"
-      >
-        <ExternalLink class="h-4 w-4" />
-        Visit the site
-      </a>
+      <Button v-if="hasUrl(project.liveUrl)" :variant="accent" as-child>
+        <a :href="project.liveUrl" target="_blank" rel="noopener noreferrer">
+          <ExternalLink />
+          Visit the site
+        </a>
+      </Button>
 
-      <a
-        v-if="hasUrl(project.repoUrl)"
-        :href="project.repoUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg border border-surface1 px-4 py-2 font-rounded text-sm font-bold text-text transition-colors hover:border-project hover:text-project focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none"
-      >
-        <Code class="h-4 w-4" />
-        Read the source
-      </a>
+      <Button v-if="hasUrl(project.repoUrl)" variant="outline" as-child>
+        <a :href="project.repoUrl" target="_blank" rel="noopener noreferrer">
+          <Code />
+          Read the source
+        </a>
+      </Button>
     </div>
   </section>
 </template>
@@ -65,13 +55,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Code, ExternalLink } from 'lucide-vue-next'
-import type { ProjectData } from '@/composables/useProjects'
+import { DEFAULT_ACCENT, type ProjectData } from '@/composables/useProjects'
 
 const props = defineProps<{
   project: ProjectData
 }>()
 
 const primaryRole = computed(() => props.project.role?.[0])
+const accent = computed(() => props.project.accent ?? DEFAULT_ACCENT)
 
 const hasUrl = (url?: string) => Boolean(url?.trim())
 </script>

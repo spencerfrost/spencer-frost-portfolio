@@ -82,7 +82,7 @@ export interface ProjectData {
   opensource?: boolean
 }
 
-const DEFAULT_ACCENT: ProjectAccent = 'mauve'
+export const DEFAULT_ACCENT: ProjectAccent = 'mauve'
 
 /**
  * Deliberate showcase order: `order` ascending, anything without one falls to

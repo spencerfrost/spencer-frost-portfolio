@@ -13,9 +13,9 @@ const props = withDefaults(
   defineProps<{
     /** A single paragraph, or several. Blank lines in a string also split. */
     content?: string | string[]
-    variant?: 'serif' | 'body'
+    variant?: 'lead' | 'body'
   }>(),
-  { content: () => [], variant: 'serif' }
+  { content: () => [], variant: 'lead' }
 )
 
 const paragraphs = computed<string[]>(() => {
@@ -27,12 +27,12 @@ const paragraphs = computed<string[]>(() => {
 })
 
 const tone = computed(() =>
-  props.variant === 'serif'
-    ? 'font-serif text-lg leading-[1.75] text-subtext1'
-    : 'text-[15px] leading-[1.8] text-subtext1'
+  props.variant === 'lead'
+    ? 'text-lg leading-relaxed text-subtext1'
+    : 'text-base leading-relaxed text-subtext1'
 )
 
 const spacing = computed(() =>
-  props.variant === 'serif' ? 'space-y-5' : 'space-y-4'
+  props.variant === 'lead' ? 'space-y-5' : 'space-y-4'
 )
 </script>

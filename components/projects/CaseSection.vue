@@ -9,7 +9,7 @@
     <div v-if="label" class="mb-6">
       <span class="mb-3 block h-0.5 w-8 bg-project" aria-hidden="true" />
       <h2
-        class="font-rounded text-2xl leading-[1.15] font-black tracking-tight text-text md:text-[1.75rem]"
+        class="font-rounded text-2xl leading-tight font-black tracking-tight text-text md:text-3xl"
       >
         {{ label }}
       </h2>
