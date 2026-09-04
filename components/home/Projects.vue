@@ -11,13 +11,13 @@
           class="mx-auto w-full max-w-2xl overflow-hidden md:overflow-visible"
         >
           <CarouselContent>
-            <CarouselItem v-for="project in projects" :key="project.slug">
+            <CarouselItem
+              v-for="project in projects"
+              :key="project.slug"
+              :style="accentStyle(project.accent)"
+            >
               <Card>
-                <NuxtLink
-                  as="a"
-                  :to="`/projects/${project.slug}`"
-                  class="block"
-                >
+                <NuxtLink :to="`/projects/${project.slug}`" class="block">
                   <NuxtImg
                     :src="project.coverImage"
                     :alt="project.title"
@@ -30,6 +30,11 @@
                   />
                 </NuxtLink>
                 <CardHeader>
+                  <span
+                    class="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-project"
+                  >
+                    {{ project.kind || 'Project' }}
+                  </span>
                   <CardTitle>
                     {{ project.title }}
                   </CardTitle>
@@ -42,7 +47,7 @@
                     <Badge
                       v-for="tag in project.tech"
                       :key="tag"
-                      variant="primary"
+                      :variant="project.accent"
                     >
                       {{ tag }}
                     </Badge>
@@ -52,7 +57,7 @@
                   class="flex flex-col justify-between gap-2 sm:flex-row"
                 >
                   <NuxtLink :to="`/projects/${project.slug}`">
-                    <Button variant="link" class="w-full text-red">
+                    <Button variant="link" class="w-full text-project">
                       Project Page
                     </Button>
                   </NuxtLink>
@@ -61,7 +66,7 @@
                     :href="project.repoUrl"
                     target="_blank"
                   >
-                    <Button variant="link" class="w-full text-sapphire">
+                    <Button variant="link" class="w-full text-project">
                       View Repo
                     </Button>
                   </NuxtLink>
@@ -70,7 +75,7 @@
                     :href="project.liveUrl"
                     target="_blank"
                   >
-                    <Button variant="link" class="w-full text-green">
+                    <Button variant="link" class="w-full text-project">
                       Live Demo
                     </Button>
                   </NuxtLink>
@@ -115,11 +120,11 @@
 </template>
 
 <script setup lang="ts">
+import { accentStyle, useProjectList } from '@/composables/useProjects'
+
 function hasExternalUrl(url?: string): boolean {
   return Boolean(url?.trim())
 }
 
-const { data: projects } = await useAsyncData('projects-list', () =>
-  queryCollection('projects').order('title', 'ASC').all()
-)
+const { projects } = await useProjectList()
 </script>
