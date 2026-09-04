@@ -26,23 +26,7 @@
       <div
         class="mt-6 flex justify-center gap-4 delay-500 duration-500 animate-in fade-in"
       >
-        <a
-          href="https://github.com/spencerfrost"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center"
-        >
-          <Icon name="uil:github" class="h-8 w-8" />
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/spencer-frost-40405463/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center"
-        >
-          <Icon name="uil:linkedin" class="h-8 w-8" />
-        </a>
+        <SocialLinks size="lg" />
       </div>
 
       <div
