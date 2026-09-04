@@ -27,7 +27,6 @@ interface Props {
   visible?: boolean
   promptText?: string
   iconName?: string
-  sections: Array<{ $el?: HTMLElement } | HTMLElement | null>
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -95,56 +94,22 @@ watch(
 
 const visible = ref(true)
 
-// Function to check if the last section is visible
+// Hide once the page has been scrolled most of the way to the bottom
 const updateVisibility = () => {
   if (typeof window !== 'undefined') {
-    const lastSection = props.sections[props.sections.length - 1]
-    if (lastSection) {
-      const element = (lastSection as { $el: HTMLElement }).$el || lastSection
-      const rect = element.getBoundingClientRect()
-      visible.value = !(rect.top < window.innerHeight && rect.bottom > 0)
-    }
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight
+    const remaining = scrollable - window.scrollY
+    visible.value = remaining > window.innerHeight * 0.5
   }
 }
 
-// Scroll to the next section
+// Nudge the user one viewport further down, not to a specific section
 const scrollToNext = () => {
-  let currentSectionIndex = -1
-  let maxVisibleHeight = 0
-
-  // Find the most prominently visible section
-  for (let i = 0; i < props.sections.length; i++) {
-    const section = props.sections[i]
-    if (section) {
-      const element = (section as { $el: HTMLElement }).$el || section
-      const rect = element.getBoundingClientRect()
-
-      // Calculate visible height
-      const visibleHeight =
-        Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)
-      if (visibleHeight > maxVisibleHeight && visibleHeight > 0) {
-        maxVisibleHeight = visibleHeight
-        currentSectionIndex = i
-      }
-    }
-  }
-
-  // Scroll to the next section if it exists
-  if (currentSectionIndex !== -1) {
-    const nextSection = props.sections[currentSectionIndex + 1]
-    if (nextSection) {
-      const nextElement =
-        (nextSection as { $el: HTMLElement }).$el || nextSection
-      console.log(
-        'Scrolling to next section:',
-        nextElement.getBoundingClientRect().top
-      )
-      const offset = 64
-      const top =
-        nextElement.getBoundingClientRect().top + window.scrollY - offset
-      window.scrollTo({ top, behavior: 'smooth' })
-    }
-  }
+  window.scrollTo({
+    top: window.scrollY + window.innerHeight * 0.9,
+    behavior: 'smooth',
+  })
 }
 
 // Add and remove scroll event listeners
