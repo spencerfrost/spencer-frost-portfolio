@@ -18,3 +18,18 @@ h1, h2, h3 {
 .nuxt-link-active, .nuxt-link-exact-active, a[href] {
   @apply no-underline;
 }
+
+/* tailwindcss-animate doesn't set animation-fill-mode, so a delayed
+   .animate-in element sits at its normal (final) style until the delay
+   elapses, then jumps to the "from" keyframe and animates back in.
+   backwards holds the "from" state for the whole delay instead. */
+.animate-in {
+  animation-fill-mode: backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}
