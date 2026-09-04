@@ -1,7 +1,31 @@
 {
   "title": "About Me",
-  "tagline": "Full-stack developer · Clean solutions, not quick fixes",
-  "overview": "I'm a full-stack developer in London, Ontario. I started out building interfaces in Vue and React, and over the last few years I've followed the stack down: Python and FastAPI services, PostgreSQL and background job queues, real-time WebSocket layers, and the Linux server that all of it deploys onto. The thread running through my work is finding the one seam where a change belongs, so that swapping a theme, moving an API key server-side, or replacing a machine-learning pipeline is a contained edit rather than a rewrite. I'd rather spend an afternoon making the careless path impossible than spend a year remembering to be careful.",
+  "tagline": "Web Developer · Clean solutions, not quick fixes",
+  "personal": {
+    "bio": "When I'm not at a keyboard writing code, I'm usually watering plants, hosting karaoke nights, or grinding for resources in a video game. Most of my house is taken over by an ever-growing houseplant collection (somewhere around 300 plants... it's an addiction), and I also share my house with a cat named Marigold, who showed up on my porch as a stray and never really left. You'll also find me outdoors (yes, I touch grass) caring for my hot pepper garden, rock climbing, or cycling down the Thames Valley Parkway. I run a homelab server that does more work than some small companies. It started out as a way to cut the cord on my many subscriptions but became a fulfilling hobby/obsession and an experiment to see just how much I could do with one machine. Turns out, it's a lot!",
+    "titles": [
+      "Developer",
+      "Karaoke King",
+      "Linux Tinkerer",
+      "Coffeeholic",
+      "Avid Gardener",
+      "Homelab Admin",
+      "Houseplant Addict",
+      "Media Hoarder",
+      "Millenial Gamer",
+      "Washed Up Musician",
+      "Rock Climber",
+      "Cat Dad"
+    ]
+  },
+  "homeIntro": {
+    "identity": "I'm Spencer, a developer based in London, Ontario. I started out building interfaces in Vue and React at two companies here, and working solo since 2023 pushed me into the backend and infrastructure side too. I don't really have one fixed stack anymore, just whatever suits the project.",
+    "approach": "These days I spend less time worrying about syntax and more time thinking about how a system fits together: where something belongs, and what it's going to cost to change six months from now.",
+    "personal": "Outside of code you'll usually find me buried in an ever-growing houseplant collection, hosting karaoke nights, or out at the rock climbing gym. My cat Marigold supervises most of it from a windowsill.",
+    "currentFocus": "Right now I'm looking for a team to build with again. People to review pull requests with, argue about architecture with, and get feedback from that isn't just my own judgment.",
+    "cta": "Let's talk if that sounds like something you're building."
+  },
+  "overview": "I've been building apps and websites for over seven years. I started out as a frontend developer at two companies here in London, and since 2023 I've worked as a solo developer, building things that I actually want to build! Working by myself has forced me to become comfortable with both backend and DevOps so that I can set up APIs, databases, job queues, and the Linux server all of it runs on. I don't have a fixed tech stack but I primarily work with Vue, React, Python, and Node.js, picking whichever flavour suits the project. These days, AI-assisted development means I spend less time thinking about syntax and more time thinking about architecture: how the pieces of a system fit together, and why.",
   "keyHighlights": [
     {
       "title": "Full-Stack, End to End",
@@ -32,7 +56,7 @@
     "title": "Professional Experience",
     "jobs": [
       {
-        "role": "Frontend Developer",
+        "role": "Software Developer",
         "company": "EventConnect Inc.",
         "period": "July 2021 – August 2023",
         "location": "London, ON",
@@ -43,7 +67,7 @@
         ]
       },
       {
-        "role": "Vue.js Frontend Developer",
+        "role": "Frontend Developer",
         "company": "Sport-Travel / Tournkey",
         "period": "January 2019 – July 2021",
         "location": "London, ON",
@@ -56,14 +80,31 @@
   },
   "independentWork": {
     "title": "Independent Development",
-    "desc": "Since August 2023 I've worked independently: client projects, open-source contribution, and a set of applications I designed, built, deployed, and now operate myself. This is where most of my backend, infrastructure, and applied machine-learning experience comes from, and every project below is documented as a full case study with the architecture and the trade-offs written down.",
+    "role": "Solo Developer",
+    "period": "August 2023 – Present",
+    "desc": "Since August 2023 I've worked independently, taking on client projects, contributing to open source, and building a set of applications I've designed, built, and now operate myself. Most of my backend, infrastructure, and applied machine-learning experience comes from this work, and every project below is a full case study with the architecture and trade-offs written down.",
     "pointsTitle": "Selected work from this period",
     "points": [
-      "Open Karaoke Studio — a self-hosted karaoke platform with GPU-accelerated vocal separation, Celery/Redis job orchestration, and WebSocket state synchronised across every device in a session. Migrated Flask to FastAPI and Socket.IO to native WebSockets mid-project, raising backend test coverage from 47% to 80%.",
-      "Crafty Q Face Painting — a Next.js 16 marketing and booking site delivered for a working client, cutting image payload by 89% and taking bookings through a Server Action with no database or third-party form service.",
-      "Blueprint — lead frontend developer on an open-source Minecraft content platform, contributing 371 of its 756 commits and merging 112 pull requests in eleven weeks while introducing the linting, review, documentation, and issue-triage process seven volunteers worked within.",
-      "Marquee, TaskMaster and Skin Anvil — full-stack applications covering API proxying and third-party integration, httpOnly-cookie JWT auth with versioned migrations and transactional tests, and browser-side 3D raycasting and canvas pixel manipulation.",
-      "Spencer+ — a Linux server running 47 Docker containers behind NGINX and Cloudflare, secured with UFW, Fail2ban and Let's Encrypt, monitored with Prometheus, Grafana and Loki, and serving as the deployment target for the projects above."
+      {
+        "title": "Open Karaoke Studio",
+        "description": "A self-hosted karaoke platform with GPU-accelerated vocal separation, Celery/Redis job orchestration, and WebSocket state synchronised across every device in a session. Migrated Flask to FastAPI and Socket.IO to native WebSockets mid-project, raising backend test coverage from 47% to 80%."
+      },
+      {
+        "title": "Crafty Q Face Painting",
+        "description": "A Next.js 16 marketing and booking site delivered for a working client, cutting image payload by 89% and taking bookings through a Server Action with no database or third-party form service."
+      },
+      {
+        "title": "Blueprint",
+        "description": "Lead frontend developer on an open-source Minecraft content platform, contributing 371 of its 756 commits and merging 112 pull requests in eleven weeks while introducing the linting, review, documentation, and issue-triage process seven volunteers worked within."
+      },
+      {
+        "title": "Marquee, TaskMaster and Skin Anvil",
+        "description": "Full-stack applications covering API proxying and third-party integration, httpOnly-cookie JWT auth with versioned migrations and transactional tests, and browser-side 3D raycasting and canvas pixel manipulation."
+      },
+      {
+        "title": "Spencer+",
+        "description": "A Linux server running 47 Docker containers behind NGINX and Cloudflare, secured with UFW, Fail2ban and Let's Encrypt, monitored with Prometheus, Grafana and Loki, and serving as the deployment target for the projects above."
+      }
     ]
   },
   "skills": [
@@ -121,9 +162,18 @@
   ],
   "education": [
     {
-      "degree": "College Diploma, Internet Applications and Web Development",
-      "desc": "Graduated 2018 with Honours and Dean's List standing, 4.2 GPA.",
-      "extra": "Followed with self-directed study in Vue.js, which led directly into my first professional role."
+      "degree": "College Diploma",
+      "program": "Internet Applications and Web Development",
+      "institution": "Fanshawe College",
+      "period": "2018",
+      "honors": ["Honours", "Dean's List", "4.2 GPA"]
+    },
+    {
+      "degree": "Self-Directed Study",
+      "program": "Vue - The Complete Guide (incl. Router & Composition API)",
+      "institution": "Udemy · Maximilian Schwarzmüller",
+      "period": "October 2018",
+      "extra": "Completed immediately after graduating, leading directly into my first professional role."
     }
   ],
   "philosophy": [
@@ -152,5 +202,5 @@
       "desc": "Relaxed on the surface, quietly uncompromising about getting it right. Code review should make contributing feel safe, not expensive."
     }
   ],
-  "targetCareer": "I'm looking for a full-stack role where I can work across the whole surface — interface, API, data model, and the pipeline that ships it — on a team that reviews each other's thinking rather than just each other's syntax. My strongest work is architectural: finding where a system's seams belong so it stays cheap to change. Based in London, Ontario, and open to remote, hybrid, or on-site."
+  "targetCareer": "I'm looking for a frontend or full-stack role. Frontend is where I'm strongest, but three years of running my own infrastructure means I'm genuinely comfortable across the stack when a project calls for it. What matters more to me than the exact title is depth: I want work I can actually sink into, not a queue of disconnected tickets. I want to be on a team where naming a problem out loud is normal, not something you learn to stop doing. Based in London, Ontario, and open to remote, hybrid, or on-site."
 }

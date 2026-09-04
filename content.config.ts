@@ -11,6 +11,20 @@ export default defineContentConfig({
         // positioning can change without touching a component.
         tagline: z.string(),
         overview: z.string(),
+        personal: z.object({
+          bio: z.string(),
+          titles: z.array(z.string()),
+        }),
+        // The homepage About Me teaser. Shorter and structured differently
+        // from `overview`/`personal.bio` on purpose — it's a standalone pitch
+        // that ends on a CTA, not the full case for either.
+        homeIntro: z.object({
+          identity: z.string(),
+          approach: z.string(),
+          personal: z.string(),
+          currentFocus: z.string(),
+          cta: z.string(),
+        }),
         keyHighlights: z.array(
           z.object({
             title: z.string(),
@@ -33,10 +47,17 @@ export default defineContentConfig({
         // but framed as work done rather than time explained.
         independentWork: z.object({
           title: z.string(),
+          role: z.string().optional(),
+          period: z.string().optional(),
           desc: z.string(),
           pointsTitle: z.string().optional(),
           image: z.string().optional(),
-          points: z.array(z.string()),
+          points: z.array(
+            z.object({
+              title: z.string(),
+              description: z.string(),
+            })
+          ),
         }),
         skills: z.array(
           z.object({
@@ -47,7 +68,10 @@ export default defineContentConfig({
         education: z.array(
           z.object({
             degree: z.string(),
-            desc: z.string(),
+            program: z.string().optional(),
+            institution: z.string().optional(),
+            period: z.string().optional(),
+            honors: z.array(z.string()).optional(),
             extra: z.string().optional(),
           })
         ),
