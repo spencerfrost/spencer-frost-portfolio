@@ -1,60 +1,86 @@
 <template>
-  <div class="container mx-auto flex flex-col items-center px-4 py-8">
-    <WipBanner />
-    <h1 class="mb-6 text-3xl font-bold">Home Server Portal</h1>
-    <div
-      class="grid grid-cols-1 gap-6 md:grid-cols-3 sm:grid-cols-2 lg:grid-cols-4"
-    >
-      <Card
-        v-for="service in services"
-        :key="service.name"
-        class="m-2 flex w-48 flex-col items-center p-4"
+  <div v-if="hero" :style="accentStyle('sapphire')">
+    <section class="container mx-auto px-4 pt-12 pb-10 md:pt-16 md:pb-14">
+      <p class="mb-3 font-mono text-xs tracking-widest text-subtext0 uppercase">
+        <span class="text-project">Infrastructure</span>
+      </p>
+
+      <h1
+        class="mb-4 max-w-3xl font-rounded text-4xl font-black tracking-tight text-text md:text-5xl"
       >
-        <CardHeader>
-          <CardTitle class="text-lg font-semibold">
-            {{ service.name }}
-          </CardTitle>
-        </CardHeader>
-        <CardContent class="flex flex-1 flex-col items-center">
-          <p class="text-center text-sm text-muted-foreground">
-            {{ service.description }}
-          </p>
-          <NuxtImg
-            :src="service.image"
-            alt=""
-            :width="64"
-            :height="64"
-            sizes="64px"
-            loading="lazy"
-            class="mt-auto mb-2 h-16 w-16 object-contain"
-          />
-        </CardContent>
-        <CardFooter v-if="service.url">
+        Spencer<span class="text-project">+</span>
+      </h1>
+
+      <p
+        v-for="line in hero.blurb"
+        :key="line"
+        class="mb-4 max-w-2xl text-lg leading-relaxed text-subtext1 last:mb-6 md:text-xl"
+      >
+        {{ line }}
+      </p>
+
+      <SpencerPlusSavingsOdometer
+        v-if="savings"
+        class="mb-6"
+        :epoch="savings.epoch"
+        :monthly="savings.monthly"
+        :subscription-count="savings.subscriptionCount"
+      />
+
+      <div class="flex flex-wrap gap-3">
+        <Button variant="sapphire" as-child>
+          <a :href="hero.liveUrl" target="_blank" rel="noopener noreferrer">
+            <ExternalLink />
+            Open the live dashboard
+          </a>
+        </Button>
+        <Button v-if="hero.caseStudySlug" variant="outline" as-child>
+          <NuxtLink :to="`/projects/${hero.caseStudySlug}`">
+            Read the engineering write-up
+          </NuxtLink>
+        </Button>
+      </div>
+    </section>
+
+    <section class="container mx-auto px-4 pb-10 md:pb-14">
+      <SpencerPlusServicesShowcase :lanes="lanes" :stacks="stacks" />
+    </section>
+
+    <section class="container mx-auto px-4 pb-16 md:pb-24">
+      <div class="max-w-2xl rounded-lg border border-surface1 bg-card p-6">
+        <h2 class="mb-2 font-rounded text-lg font-black text-text">
+          This page is a snapshot
+        </h2>
+        <p class="text-sm leading-relaxed text-subtext1">
+          The live dashboard at
           <a
-            :href="service.url"
+            :href="hero.liveUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-primary hover:underline"
+            class="text-project hover:underline"
+            >mrspinn.ca</a
           >
-            Go to {{ service.name }}
-          </a>
-        </CardFooter>
-      </Card>
-    </div>
+          runs on this same server and reports on it in real time &mdash; a
+          force-directed graph of the actual Docker networks, live CPU and
+          storage stats, and the transcode/DNS numbers ticking as they happen.
+          This catalog is what's on the server; that page is how it's doing
+          right now.
+        </p>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-const { data, error } = await useAsyncData(route.path, () => {
-  return queryCollection('spencerPlus').first()
-})
-const services = data.value?.services || []
+import { ExternalLink } from 'lucide-vue-next'
+import { accentStyle } from '~/composables/useProjects'
+
+const { hero, savings, lanes, stacks } = await useSpencerPlus()
 
 usePageSeo({
   title: 'Spencer+ - Home Server Portal',
   description:
-    "Spencer Frost's self-hosted server services and home infrastructure showcase.",
+    "Spencer Frost's self-hosted server: 48 containers replacing nine subscriptions, cataloged and explained.",
   image: '/images/og/projects/spencer-plus.jpg',
 })
 </script>
