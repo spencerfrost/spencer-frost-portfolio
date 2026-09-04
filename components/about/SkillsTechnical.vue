@@ -76,23 +76,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Key Highlights (if available) -->
-      <div v-if="data.keyHighlights" class="mt-12">
-        <h3 class="mb-6 text-center text-2xl font-semibold text-mauve">
-          Key Highlights
-        </h3>
-        <div class="flex flex-wrap justify-center gap-3">
-          <Badge
-            v-for="(highlight, index) in data.keyHighlights"
-            :key="index"
-            variant="secondary"
-            class="px-4 py-2 text-sm"
-          >
-            {{ highlight.title }}
-          </Badge>
-        </div>
-      </div>
     </div>
   </section>
 </template>
