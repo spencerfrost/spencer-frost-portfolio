@@ -6,9 +6,9 @@
       <div class="flex w-full justify-center md:w-1/3 md:justify-end">
         <div class="relative">
           <CircleImage
-            src="/images/spencer/kawaii.png"
+            src="/images/spencer/developer.png"
             alt="Spencer Frost Cartoon Avatar"
-            color="blue"
+            color="green"
             size="lg"
           />
         </div>
@@ -22,7 +22,6 @@
         <p class="max-w-prose text-lg md:text-xl">{{ data.overview }}</p>
       </div>
     </div>
-    <Separator class="mt-16 bg-mantle md:mt-24" />
   </section>
 </template>
 
