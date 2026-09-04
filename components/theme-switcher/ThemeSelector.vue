@@ -5,9 +5,11 @@
       :key="theme"
       class="flex flex-col items-center justify-center"
     >
-      <img
+      <NuxtImg
         :src="`/images/catppuccin-icons/${theme}.webp`"
         :alt="`${formatThemeName(theme)} theme`"
+        width="64"
+        height="64"
         class="h-16 w-16 cursor-pointer"
         :class="{ 'opacity-30': theme !== preferred }"
         @click="setTheme(theme)"
