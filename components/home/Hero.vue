@@ -6,19 +6,11 @@
       </h1>
 
       <div class="mb-6 flex justify-center">
-        <div @mouseenter="fingerGuns = true" @mouseleave="fingerGuns = false">
-          <CircleImage
-            :src="
-              fingerGuns
-                ? '/images/spencer/finger-guns.png'
-                : '/images/spencer/kawaii.png'
-            "
-            :color="fingerGuns ? 'maroon' : 'green'"
-            size="lg"
-            alt="Spencer Frost"
-            preload
-          />
-        </div>
+        <HomeSpinningCircleImage
+          front="/images/spencer/kawaii.png"
+          back="/images/spencer/finger-guns.jpeg"
+          alt="Spencer Frost"
+        />
       </div>
 
       <h4 class="rounded-md bg-card/80 p-2 font-medium sm:p-3 md:p-4">
@@ -60,8 +52,3 @@
     </div>
   </section>
 </template>
-
-<script setup>
-import { ref } from 'vue'
-const fingerGuns = ref(false)
-</script>

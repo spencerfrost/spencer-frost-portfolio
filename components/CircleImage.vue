@@ -10,7 +10,7 @@
     :preload="preload"
     :fetchpriority="preload ? 'high' : undefined"
     :class="[
-      `aspect-square rounded-full border-${color} object-cover`,
+      `aspect-square max-w-none rounded-full border-${color} object-cover`,
       sizeClasses,
       className,
     ]"
