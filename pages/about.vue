@@ -3,20 +3,17 @@
     <!-- Introduction Section (existing) -->
     <AboutIntroduction :data="data" />
 
-    <!-- Education & Target Career Section -->
-    <AboutEducationCareer :data="data" />
-    <Separator class="my-8 bg-mantle md:my-12" />
+    <!-- Target Career Section -->
+    <AboutTargetCareer :data="data" />
 
-    <!-- Philosophy & Work Style Section -->
-    <AboutPhilosophyWorkStyle :data="data" />
-    <Separator class="my-8 bg-mantle md:my-12" />
+    <!-- Professional & Independent Experience Section -->
+    <AboutExperienceJourney :data="data" />
 
     <!-- Skills & Technical Depth Section -->
     <AboutSkillsTechnical :data="data" />
-    <Separator class="my-8 bg-mantle md:my-12" />
 
-    <!-- Professional Experience & Career Break Section -->
-    <AboutExperienceJourney :data="data" />
+    <!-- Education Section -->
+    <AboutEducation :data="data" />
   </div>
 
   <Alert v-else variant="destructive" class="mt-4">
