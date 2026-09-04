@@ -27,7 +27,6 @@
           </div>
           <div class="space-y-4">
             <p class="text-sm md:text-md">{{ data.homeIntro.identity }}</p>
-            <p class="text-sm md:text-md">{{ data.homeIntro.approach }}</p>
             <p class="text-sm md:text-md">{{ data.homeIntro.personal }}</p>
             <p class="text-sm md:text-md">{{ data.homeIntro.currentFocus }}</p>
             <p class="text-sm md:text-md">
