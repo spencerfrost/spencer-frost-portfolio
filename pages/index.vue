@@ -1,5 +1,5 @@
 <template>
-  <div class="-mt-16 pb-16 flex flex-col justify-center gap-y-16">
+  <div class="-mt-16 flex flex-col justify-center gap-y-16 pb-16">
     <HomeHero class="min-h-screen" />
     <HomeAbout />
     <HomeProjects />
