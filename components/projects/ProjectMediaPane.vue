@@ -5,7 +5,7 @@
        both, and lets them go back to a shot while reading a later section. -->
   <aside
     v-if="active"
-    class="xl:sticky xl:top-32"
+    class="lg:sticky lg:top-[var(--case-sticky-top)]"
     :aria-label="`${title} media`"
   >
     <figure class="m-0">
@@ -36,9 +36,14 @@
              `contain`, never `cover`. These are screenshots: a cropped one is
              evidence with the evidence cut off. Letterboxing against the crust
              is the correct cost. 16/9 matches the taller captures exactly and
-             leaves the 2:1 ones only a thin band. -->
+             leaves the 2:1 ones only a thin band.
+
+             The cap leaves `--case-sticky-top` of the viewport for the sticky
+             chrome above (header + rail), then another 11rem below that for
+             this frame's own bar, the caption, and the thumbnail strip, so the
+             whole aside still fits on screen. -->
         <div
-          class="relative aspect-video max-h-[calc(100vh-19rem)] w-full bg-crust"
+          class="relative aspect-video max-h-[calc(100vh-var(--case-sticky-top)-11rem)] w-full bg-crust"
         >
           <!-- loop/autoplay are set as properties after mount rather than
                bound here, so the reduced-motion decision can't mismatch the
@@ -61,7 +66,7 @@
             :src="active.src"
             :alt="active.alt || active.caption || `${title} screenshot`"
             class="h-full w-full object-contain"
-            sizes="100vw xl:960px xxl:1024px"
+            sizes="100vw lg:520px xl:960px xxl:1024px"
             format="webp"
             loading="lazy"
           />

@@ -1,18 +1,26 @@
 <template>
-  <div :style="accentStyle(project?.accent)">
+  <div
+    :style="[
+      accentStyle(project?.accent),
+      { '--case-sticky-top': `${stickyTop}px` },
+    ]"
+  >
     <ProjectsProjectRail :projects="projects" :active-slug="slug" />
 
     <Transition name="case" mode="out-in">
       <article
         v-if="project"
         :key="project.slug"
-        class="mx-auto max-w-[120rem] px-4 xl:px-8"
+        class="mx-auto max-w-[120rem] px-4 lg:px-8"
       >
-        <ProjectsProjectHero :project="project" />
-
-        <!-- TOC | prose | media. The prose and TOC are both capped, so every
-             pixel the container gains lands in the pane — which is the only
-             element here actually short on width.
+        <!-- hero+prose | media at lg, with the TOC joining as a third column
+             at xl. Both tiers split the remaining space evenly between prose
+             and pane — an even split never forces the prose past its own
+             38rem/48rem cap (CaseSection's `max-w-152`/`max-w-3xl`, not this
+             grid), and it gives the pane the width a screenshot needs instead
+             of only getting whatever the prose doesn't want. The TOC waits
+             for xl because at lg its 13rem column plus a gap would come
+             straight out of the pane.
 
              No `items-start` on purpose: these two side columns must stretch to
              the row height set by the prose, because a sticky element can only
@@ -20,25 +28,39 @@
              have nowhere to go and just scroll away. Stretching also means the
              pane releases naturally at the end of the article — no JS.
 
-             Below xl everything stacks and the pane rides above the prose. -->
+             No explicit column/order placement either: the hero and prose are
+             two separate 1x1 grid items in DOM order, the TOC and pane are
+             both 2-row spans with no column of their own. Auto-placement fills
+             row 1 left-to-right (TOC, hero, [pane column]) then drops the
+             prose into whatever row-1 spot is left in row 2 — which is always
+             directly under the hero, because the TOC and pane already claim
+             both rows of their own columns. That happens to be exactly hero
+             above prose, pane beside both, TOC beside both, at both lg (2
+             columns) and xl (3 columns) without saying so twice.
+
+             Below lg everything stacks in DOM order: hero, pane, prose. -->
         <div
-          class="xl:grid xl:grid-cols-[13rem_minmax(0,38rem)_minmax(0,1fr)] xl:gap-12"
+          class="lg:grid lg:grid-cols-2 lg:gap-12 xl:grid-cols-[13rem_minmax(0,1fr)_minmax(0,1fr)]"
         >
-          <div class="hidden xl:block">
+          <div class="hidden xl:row-span-2 xl:block xl:pt-16">
             <ProjectsCaseToc :sections="sections" />
           </div>
 
-          <div class="xl:order-2">
+          <div class="min-w-0">
+            <ProjectsProjectHero :project="project" />
+          </div>
+
+          <div class="lg:row-span-2 lg:pt-16">
             <ProjectsProjectMediaPane
               v-if="paneVisuals.length"
               :visuals="paneVisuals"
               :title="project.title"
               :live-url="project.liveUrl"
-              class="mb-10 xl:mb-0"
+              class="mb-10 lg:mb-0"
             />
           </div>
 
-          <div class="min-w-0 xl:order-1">
+          <div class="min-w-0">
             <ProjectsCaseSection
               v-if="project.longDescription"
               id="overview"
@@ -133,12 +155,15 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useCaseStickyTop } from '@/composables/useCaseChrome'
 import {
   accentStyle,
   useProjectList,
   useProjectVisuals,
   type ProjectData,
 } from '@/composables/useProjects'
+
+const stickyTop = useCaseStickyTop()
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug ?? ''))

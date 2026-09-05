@@ -3,7 +3,7 @@
        render its own sticky label, which was this list revealed one entry at a
        time. Showing all of them at once costs no space and gives the reader
        somewhere to go. -->
-  <nav class="xl:sticky xl:top-32" aria-label="Sections">
+  <nav class="xl:sticky xl:top-[var(--case-sticky-top)]" aria-label="Sections">
     <ul class="space-y-1 border-l border-surface0">
       <li v-for="section in sections" :key="section.id">
         <a
@@ -27,10 +27,13 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useCaseStickyTop } from '@/composables/useCaseChrome'
 
 const props = defineProps<{
   sections: Array<{ id: string; label: string }>
 }>()
+
+const stickyTop = useCaseStickyTop()
 
 const activeId = ref('')
 let observer: IntersectionObserver | null = null
@@ -71,7 +74,7 @@ function onJump(id: string, event: MouseEvent) {
   const el = document.getElementById(id)
   if (!el) return
   event.preventDefault()
-  const top = el.getBoundingClientRect().top + window.scrollY - 140
+  const top = el.getBoundingClientRect().top + window.scrollY - stickyTop.value
   window.scrollTo({
     top,
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
