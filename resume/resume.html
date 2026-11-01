@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spencer Frost — Full-Stack Developer</title>
+    <style>
+      /* Deliberately plain: single column, real text, standard headings, no
+         layout tables or graphics, so applicant tracking systems parse it. */
+      :root {
+        --ink: #16161a;
+        --muted: #55555f;
+        --rule: #c8c8d0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 7.5in;
+        padding: 0.5in 0.55in;
+        background: #fff;
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+          Arial, sans-serif;
+        font-size: 10.4pt;
+        line-height: 1.42;
+      }
+      h1 {
+        margin: 0;
+        font-size: 21pt;
+        letter-spacing: -0.01em;
+      }
+      .title {
+        margin: 2px 0 0;
+        font-size: 11.5pt;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .contact {
+        margin: 7px 0 0;
+        font-size: 9.6pt;
+        color: var(--muted);
+      }
+      .contact a {
+        color: inherit;
+      }
+      h2 {
+        margin: 17px 0 7px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 10.4pt;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .summary {
+        margin: 0;
+      }
+      .role {
+        margin: 11px 0 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 1em;
+        align-items: baseline;
+      }
+      .role:first-of-type {
+        margin-top: 0;
+      }
+      .role h3 {
+        margin: 0;
+        font-size: 10.8pt;
+      }
+      .role .when {
+        flex: none;
+        font-size: 9.6pt;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .org {
+        margin: 1px 0 4px;
+        font-size: 9.9pt;
+        color: var(--muted);
+      }
+      ul {
+        margin: 0;
+        padding-left: 1.05em;
+      }
+      li {
+        margin-bottom: 2.5px;
+      }
+      .skills p {
+        margin: 0 0 3.5px;
+      }
+      .skills strong {
+        display: inline-block;
+        min-width: 6.6em;
+      }
+      .proj {
+        margin-bottom: 7px;
+      }
+      .proj p {
+        margin: 0;
+      }
+      .proj .stack {
+        font-size: 9.4pt;
+        color: var(--muted);
+      }
+      /* Screen-only marker for the parts still needing your input. */
+      .todo {
+        background: #fff2c2;
+        border-left: 3px solid #d9a300;
+        padding: 5px 8px;
+        margin-top: 4px;
+      }
+      @media print {
+        body {
+          padding: 0;
+          font-size: 10pt;
+        }
+        .todo {
+          background: transparent;
+          border-left: 0;
+          padding: 0;
+          margin-top: 0;
+        }
+        h2 {
+          break-after: avoid;
+        }
+        .role,
+        .proj,
+        li {
+          break-inside: avoid;
+        }
+      }
+      @page {
+        margin: 0.5in;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Spencer Frost</h1>
+      <p class="title">Full-Stack Developer</p>
+      <p class="contact">
+        London, Ontario ·
+        <a href="mailto:s.s.frost@gmail.com">s.s.frost@gmail.com</a> · [phone] ·
+        <a href="https://spencerfrost.ca">spencerfrost.ca</a> ·
+        <a href="https://github.com/spencerfrost">github.com/spencerfrost</a> ·
+        [linkedin]
+      </p>
+    </header>
+
+    <h2>Summary</h2>
+    <p class="summary">
+      Full-stack developer with seven years building for the web — four and a
+      half in product teams, three running projects end to end. I work across
+      the whole surface: React and Vue interfaces, Python/FastAPI and Node
+      services, PostgreSQL and background job queues, and the Linux
+      infrastructure it all deploys onto. My strongest work is architectural —
+      finding the single seam where a change belongs, so that moving an API key
+      server-side, supporting four themes, or swapping an ML pipeline stays a
+      contained edit instead of a rewrite. Comfortable owning a feature from
+      interface through database to the deploy that ships it.
+    </p>
+
+    <h2>Skills</h2>
+    <div class="skills">
+      <p>
+        <strong>Languages</strong> TypeScript, JavaScript, Python, SQL, HTML,
+        CSS
+      </p>
+      <p>
+        <strong>Frontend</strong> React 19, Vue 3, Nuxt 3, Next.js (App Router,
+        Server Components, Server Actions), Tailwind CSS, Shadcn/UI, Radix,
+        TanStack Query, Zustand, Pinia, Zod, Vite
+      </p>
+      <p>
+        <strong>Backend</strong> FastAPI, Flask, Express, Node.js, PostgreSQL,
+        SQLAlchemy, Alembic, Knex, Celery, Redis, WebSockets, REST API design,
+        JWT authentication
+      </p>
+      <p>
+        <strong>Infrastructure</strong> Linux administration, Docker, NGINX,
+        Cloudflare, PM2, CircleCI, GitHub Actions, Prometheus, Grafana, Loki,
+        UFW, Fail2ban
+      </p>
+      <p>
+        <strong>Testing</strong> Vitest, Jest, Supertest, Testing Library,
+        ESLint, Prettier, Husky
+      </p>
+      <p>
+        <strong>Applied ML</strong> PyTorch, Demucs, WhisperX, librosa, Web
+        Audio API
+      </p>
+    </div>
+
+    <h2>Experience</h2>
+
+    <div class="role">
+      <h3>Independent Software Development</h3>
+      <span class="when">Aug 2023 – Present</span>
+    </div>
+    <p class="org">
+      Client work, open source, and self-directed products · London, ON
+    </p>
+    <ul>
+      <li>
+        Delivered a production Next.js 16 marketing and booking site for a
+        working client, reducing image payload 89% (37.3 MB to 4.2 MB) and
+        handling bookings through a Server Action with no database or
+        third-party form service.
+      </li>
+      <li>
+        Lead frontend developer on Blueprint, an open-source content platform:
+        contributed 371 of its 756 commits and reviewed and merged 112 pull
+        requests across eight contributors in eleven weeks.
+      </li>
+      <li>
+        Introduced the engineering process that team worked within — ESLint,
+        Prettier and Husky pre-commit hooks, seven typed issue templates, a pull
+        request template, contributor and API documentation, and a git flow with
+        type-checking and linting as build gates.
+      </li>
+      <li>
+        Designed and built Open Karaoke Studio, a real-time platform on React
+        19, FastAPI, Celery/Redis and PostgreSQL with a GPU-accelerated ML audio
+        pipeline; migrated Flask to FastAPI and Socket.IO to native WebSockets
+        on a live application while raising backend test coverage from 47% to
+        80%.
+      </li>
+      <li>
+        Administer the Linux server all of the above deploys to: 47 Docker
+        containers behind NGINX and Cloudflare, TLS via Let's Encrypt, hardened
+        with UFW and Fail2ban, monitored with Prometheus, Grafana and Loki.
+      </li>
+      <li>
+        Identified and remediated security flaws across my own systems — an
+        unauthenticated identifier being trusted as a credential, an API key
+        shipped in a client bundle, and mass-assignable update endpoints —
+        fixing the structural cause in each case rather than the symptom.
+      </li>
+    </ul>
+
+    <div class="role">
+      <h3>Frontend Developer</h3>
+      <span class="when">Jul 2021 – Aug 2023</span>
+    </div>
+    <p class="org">EventConnect Inc. · London, ON</p>
+    <ul>
+      <li>
+        Built and maintained a shared component library used across the product.
+      </li>
+      <li>
+        Collaborated on a sports bracketing system, one of the platform's most
+        complex features.
+      </li>
+      <li>
+        Expanded from dedicated frontend work into full-stack development over
+        the course of the role.
+      </li>
+    </ul>
+    <div class="todo">
+      <strong>Needs your input.</strong> These three bullets are inherited from
+      the old About page and are the weakest lines on the resume. Replace with
+      specifics: what the product was, team size, what consumed the component
+      library and how many components, the scale of the bracketing feature, and
+      which backend work you picked up. Numbers wherever they exist.
+    </div>
+
+    <div class="role">
+      <h3>Vue.js Frontend Developer</h3>
+      <span class="when">Jan 2019 – Jul 2021</span>
+    </div>
+    <p class="org">Sport-Travel / Tournkey · London, ON</p>
+    <ul>
+      <li>Core frontend development on the company's Vue.js application.</li>
+      <li>
+        Stepped into an interim lead developer role during a period of team
+        transition.
+      </li>
+    </ul>
+    <div class="todo">
+      <strong>Needs your input.</strong> The interim lead stint is the valuable
+      part and is currently one line — how long did it last, how many
+      developers, and what did you own while leading? Also worth naming what the
+      application actually did.
+    </div>
+
+    <h2>Selected Projects</h2>
+
+    <div class="proj">
+      <p>
+        <strong>Open Karaoke Studio</strong> — Self-hosted karaoke platform with
+        AI vocal separation and real-time multi-device sync. Seven
+        interchangeable separation engines behind one interface; Celery jobs
+        with progress streamed over WebSockets; per-session state isolation;
+        browser-side stem mixing with server-measured loudness normalization. 37
+        Alembic migrations, 17 routers.
+      </p>
+      <p class="stack">
+        React 19 · TypeScript · FastAPI · PostgreSQL · Celery · Redis ·
+        WebSockets · PyTorch · Demucs · WhisperX · Docker
+      </p>
+    </div>
+
+    <div class="proj">
+      <p>
+        <strong>Blueprint</strong> — Community content platform for Minecraft's
+        Create mod, as lead frontend developer across eight contributors. Built
+        version and mod-loader compatibility resolution over third-party APIs, a
+        multi-step upload flow with client-side image compression, faceted
+        search, and full localization — alongside the team's tooling, docs and
+        review process.
+      </p>
+      <p class="stack">
+        React 19 · TypeScript · TanStack Query · Zustand · Zod · i18next ·
+        Appwrite · Meilisearch
+      </p>
+    </div>
+
+    <div class="proj">
+      <p>
+        <strong>Crafty Q Face Painting</strong> — Client marketing and booking
+        site. Server/Client component boundary drawn so three content sections
+        ship zero JavaScript; LCP protected by preloading only the first hero
+        slide and deferring the rest; schema.org structured data for local
+        search.
+      </p>
+      <p class="stack">
+        Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Server Actions ·
+        Resend · Vercel
+      </p>
+    </div>
+
+    <div class="proj">
+      <p>
+        <strong>TaskMaster</strong> — Task manager that filters work against the
+        time and energy actually available. httpOnly-cookie JWT sessions,
+        allowlist-guarded write endpoints closing a mass-assignment vector,
+        versioned migrations, and a deploy script with rollback and a
+        database-backed health gate.
+      </p>
+      <p class="stack">
+        React · TypeScript · Express · PostgreSQL · Knex · Vitest · Jest ·
+        Supertest
+      </p>
+    </div>
+
+    <div class="proj">
+      <p>
+        <strong>Spencer+</strong> — The Linux server hosting the projects above:
+        47 Docker containers, reverse proxying and TLS, DNS-level filtering, and
+        a live public dashboard rendering real-time container topology and host
+        metrics straight from the machine serving it.
+      </p>
+      <p class="stack">
+        Linux · Docker · NGINX · Cloudflare · Prometheus · Grafana · Loki · PM2
+      </p>
+    </div>
+
+    <h2>Education</h2>
+    <div class="role">
+      <h3>College Diploma, Internet Applications and Web Development</h3>
+      <span class="when">2018</span>
+    </div>
+    <p class="org">Graduated with Honours · Dean's List · 4.2 GPA</p>
+  </body>
+</html>
