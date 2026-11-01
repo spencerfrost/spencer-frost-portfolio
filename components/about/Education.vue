@@ -40,8 +40,7 @@
               </p>
               <h3
                 v-if="edu.program"
-                class="mt-1 font-semibold text-text"
-                :class="edu.honors?.length ? 'text-xl' : 'text-base'"
+                class="mt-1 font-semibold text-text text-xl"
               >
                 {{ edu.program }}
               </h3>

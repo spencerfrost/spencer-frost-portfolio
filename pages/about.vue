@@ -14,6 +14,7 @@
 
     <!-- Education Section -->
     <AboutEducation :data="data" />
+
   </div>
 
   <Alert v-else variant="destructive" class="mt-4">
