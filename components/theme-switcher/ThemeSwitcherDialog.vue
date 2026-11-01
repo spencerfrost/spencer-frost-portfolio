@@ -2,25 +2,8 @@
   <Dialog v-model:open="isOpen">
     <DialogTrigger as-child>
       <template #default>
-        <Button
-          v-if="icon"
-          variant="ghost"
-          size="icon"
-          class="relative"
-          @click="dismissHint"
-        >
+        <Button v-if="icon" variant="ghost" size="icon">
           <Icon name="lucide-lab:coffee" class="h-5 w-5" />
-          <span
-            v-if="showHint"
-            class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5"
-          >
-            <span
-              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-peach opacity-75"
-            />
-            <span
-              class="relative inline-flex h-2.5 w-2.5 rounded-full bg-peach"
-            />
-          </span>
         </Button>
         <Button v-else>Open Theme Switcher</Button>
       </template>
@@ -28,7 +11,7 @@
     <DialogContent
       class="w-max-screen max-h-[85vh] overflow-y-auto border-none p-0 sm:w-lg"
     >
-      <ThemeSwitcher class="flex flex-col gap-4 p-4" @close="isOpen = false" />
+      <ThemeSwitcher class="p-4" @close="isOpen = false" />
     </DialogContent>
   </Dialog>
 </template>
@@ -39,15 +22,11 @@ defineProps<{
 }>()
 
 const isOpen = ref(false)
-const showHint = ref(false)
 
 onMounted(() => {
-  showHint.value = !localStorage.getItem('hasSeenThemeSwitcher')
+  if (!localStorage.getItem('hasSeenThemeSwitcher')) {
+    localStorage.setItem('hasSeenThemeSwitcher', 'true')
+    isOpen.value = true
+  }
 })
-
-function dismissHint() {
-  if (!showHint.value) return
-  showHint.value = false
-  localStorage.setItem('hasSeenThemeSwitcher', 'true')
-}
 </script>

@@ -1,23 +1,32 @@
 <template>
-  <Card class="w-full">
-    <CardHeader class="items-center gap-y-2 text-center">
-      <CircleImage
-        src="/images/spencer/barista.webp"
-        alt="Spencer Frost as a barista"
-        color="peach"
-        size="md"
-      />
-      <CardTitle class="text-lg leading-tight">
+  <Card class="w-full gap-4">
+    <CardHeader class="items-center gap-y-2 text-center ">
+      <CardTitle class="text-xl font-bold font-rounded">
         Welcome to Spencer's Code Café!
       </CardTitle>
-      <CardDescription class="text-xs sm:text-sm">
-        I'm Spencer, your code barista. What's your flavor preference?
-      </CardDescription>
+      <NuxtImg
+        src="/images/spencer/barista.png"
+        alt="Spencer Frost as a barista"
+        width="1024"
+        height="434"
+        class="w-full max-w-none rounded-lg object-cover"
+      />
     </CardHeader>
-    <CardContent class="flex flex-col items-center justify-center gap-4">
+    <div class="flex items-center justify-between px-6">
+      <span
+        v-for="swatch in paletteSwatches"
+        :key="swatch"
+        :class="swatch"
+        class="h-3 w-3 rounded-full"
+      />
+    </div>
+    <CardDescription class="text-xs sm:text-sm text-center">
+      <p class="font-bold">What's your flavour preference?</p>
+    </CardDescription>
+    <CardContent class="pb-1 flex flex-col items-center justify-center gap-4">
       <ThemeSwitcherThemeSelector />
       <p class="text-center text-xs text-muted-foreground">
-        Click on a theme to select it.
+        Select a flavour to change the site theme.
       </p>
     </CardContent>
     <CardFooter class="flex flex-col justify-center">
@@ -32,4 +41,21 @@
 defineEmits<{
   close: []
 }>()
+
+const paletteSwatches = [
+  'bg-rosewater',
+  'bg-flamingo',
+  'bg-pink',
+  'bg-mauve',
+  'bg-red',
+  'bg-maroon',
+  'bg-peach',
+  'bg-yellow',
+  'bg-green',
+  'bg-teal',
+  'bg-sky',
+  'bg-sapphire',
+  'bg-blue',
+  'bg-lavender',
+] as const
 </script>
