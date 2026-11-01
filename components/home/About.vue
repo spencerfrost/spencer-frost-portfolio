@@ -3,13 +3,15 @@
     v-if="data"
     class="relative mx-auto flex flex-col px-4 md:flex-row lg:container"
   >
-    <div class="flex flex-0 items-center justify-center px-4 md:px-0">
-      <CircleImage
-        size="lg"
-        color="sapphire"
-        src="/images/spencer/developer.png"
-        class="mx-auto mb-6 aspect-square"
-        alt="Spencer as a developer"
+    <div class="flex shrink-0 items-center justify-center px-4 md:w-1/3 md:px-0">
+      <NuxtImg
+        src="/images/spencer/monstera.png"
+        alt="Spencer Frost watering a monstera"
+        :width="400"
+        :height="400"
+        sizes="xs:100vw md:33vw"
+        loading="lazy"
+        class="w-full rounded-lg object-cover"
       />
     </div>
     <div class="flex flex-1 flex-col justify-center md:pl-8 lg:pl-12">
