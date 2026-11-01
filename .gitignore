@@ -26,3 +26,11 @@ logs
 .nuxt
 .serena
 CLAUDE.md
+
+# Dev-only content review wizard, not meant to ship
+content-review/
+pages/review.vue
+server/api/review/
+server/utils/review.ts
+composables/useDictation.ts
+.playwright-mcp/
