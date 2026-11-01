@@ -1,15 +1,11 @@
 <template>
   <div v-if="hero" :style="accentStyle('sapphire')">
     <section class="container mx-auto px-4 pt-12 pb-10 md:pt-16 md:pb-14">
-      <p class="mb-3 font-mono text-xs tracking-widest text-subtext0 uppercase">
-        <span class="text-project">Infrastructure</span>
-      </p>
-
-      <h1
-        class="mb-4 max-w-3xl font-rounded text-4xl font-black tracking-tight text-text md:text-5xl"
-      >
-        Spencer<span class="text-project">+</span>
-      </h1>
+      <img
+        src="/images/spencer-plus/spencer-plus-logo.png"
+        alt="Spencer+"
+        class="mb-4 h-24 w-auto dark:invert md:h-32"
+      />
 
       <p
         v-for="line in hero.blurb"

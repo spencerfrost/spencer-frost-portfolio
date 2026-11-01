@@ -448,7 +448,7 @@
     },
     {
       "id": "email",
-      "label": "Transactional email",
+      "label": "Email Service",
       "capability": "The in-house apps can send mail",
       "groups": [
         {
