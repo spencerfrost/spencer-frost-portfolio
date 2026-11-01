@@ -1,93 +1,61 @@
 # Spencer Frost Portfolio
 
-My personal portfolio website showcasing my frontend development expertise, UI/component development skills, and DevOps capabilities. Built with modern web technologies focusing on performance, aesthetics, and maintainability.
+My personal portfolio site with case studies for my projects, an about page, and
+a showcase for Spencer+, my self-hosted homelab. Built on Nuxt 3 around a
+philosophy of "Mindful Modern Development": clean, purposeful code over quick
+fixes.
 
-## 📚 Project Overview
-
-This portfolio is organized around the concept of "Mindful Modern Development" and demonstrates my commitment to clean, purposeful development practices. The project follows a structured development approach:
-
-1. **Foundation** (Completed) - Nuxt 3 migration, TypeScript, ShadCN/Vue, Catppuccin theming
-2. **Content & Layout** (Current) - Content structure, page layouts, component development
-3. **Design & Interactivity** (Upcoming) - Animations, 3D elements, micro-interactions
-4. **Technical Refinements & Launch** (Future) - Performance optimization, CI/CD, analytics
-
-## 🚀 Features
-
-- **Server-Side Rendering (SSR)** with Nuxt 3
-- **Responsive design** with Tailwind CSS v3
-- **Modern UI components** using ShadCN/Vue
-- **Type-safe** with TypeScript and Zod
-- **Theming system** with four Catppuccin flavours (latte, frappe, macchiato, mocha)
-- **Content management** with Nuxt Content
-- **Performance optimization** with Nuxt Image and code splitting
-- **Continuous Integration** using CircleCI
+Live at [spencerfrost.ca](https://spencerfrost.ca).
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Nuxt 3](https://nuxt.com/)
+- **Framework**: [Nuxt 3](https://nuxt.com/) with SSR
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (CSS-first config) with [Catppuccin](https://github.com/catppuccin/tailwindcss) v1
 - **UI Library**: [ShadCN/Vue](https://www.shadcn-vue.com)
-- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/)
-- **Theme**: [Catppuccin](https://github.com/catppuccin/tailwindcss)
-- **Content Management**: [Nuxt Content](https://content.nuxtjs.org/)
-- **Icons**: [Lucide Icons](https://lucide.dev/)
+- **Content**: [Nuxt Content](https://content.nuxtjs.org/) with type-safe Zod collections (JSON-based)
 - **Forms**: [Vee-Validate](https://vee-validate.logaretm.com/v4/) with Zod
-- **Utilities**: [VueUse](https://vueuse.org/)
+- **Icons**: [Lucide Icons](https://lucide.dev/) via `@nuxt/icon`
+- **Animations**: [v-gsap-nuxt](https://github.com/tahul/v-gsap-nuxt) (GSAP)
 - **Package Manager**: [pnpm](https://pnpm.io/)
-- **Build Tool**: [Vite](https://vitejs.dev/) (via Nuxt)
-- **Deployment**: CircleCI → NGINX
+- **Deployment**: CircleCI → rsync → PM2
 
-## 🧩 Key Sections
+## 🎨 Theming
 
-### 🏠 Home Page (W.I.P.)
+Four Catppuccin flavours, managed through a custom plugin system
+(`plugins/theme/`):
 
-- Scrolling hero section with animated intro
-- Featured projects carousel/grid
-- Skills visualization
-- First-time visitor theme selection dialog
+- **Latte** - light theme
+- **Frappé**, **Macchiato**, **Mocha** - dark themes (Mocha is the default)
 
-### 💼 Projects Section (W.I.P.)
+Theme choice persists via a cookie and is applied to `<html>` on the server,
+so there's no flash of the wrong theme on load.
 
-- Filterable projects gallery
-- Comprehensive case studies
-- Technical challenges and solutions
-- Key features with visuals
+## 🧩 Pages
 
-### 🔧 Spencer Plus (W.I.P.)
+- **Home** (`pages/index.vue`) - hero, featured projects, intro
+- **Projects** (`pages/projects/[slug].vue`) - full-bleed case studies with
+  tech, features, and challenges; no list view — a sticky `ProjectRail` acts
+  as the index, and each project has a colour accent drawn from its Catppuccin
+  accent name
+- **About** (`pages/about.vue`) - experience, skills, education, philosophy
+- **Spencer+** (`pages/spencer-plus.vue`) - an interactive front door to my
+  self-hosted homelab dashboard
+- **Contact** (`pages/contact.vue`) - contact form, proxied server-side to a
+  separate mail service
+- **Theme** (`pages/theme.vue`) - theme picker
 
-- Server infrastructure visualization
-- Services showcase grouped by purpose
-- Technical specifications and architecture
+## 📦 Content
 
-### 👤 About Page (W.I.P.)
+Content lives as type-safe JSON collections defined in `content.config.ts`:
 
-- Professional profile emphasizing "Mindful Modern Development"
-- Skills breakdown by category
-- Technical philosophy: "Clean Solutions, Not Quick Fixes"
-
-## 🎨 Theming System
-
-This portfolio features the Catppuccin theming system with four flavours:
-
-- **Latte** - Light theme
-- **Frappe** - Medium-dark theme
-- **Macchiato** - Dark theme
-- **Mocha** - High-contrast dark theme
-
-The theme selection is persistent and can be changed via the theme switcher component.
-
-## 🌟 Key Strengths and Differentiators
-
-1. **Comprehensive Skill Showcase**: Balancing frontend development expertise with DevOps knowledge
-2. **Modern Technical Stack**: Nuxt 3, TypeScript, ShadCN/Vue, Tailwind CSS
-3. **Unique Visual Identity**: Catppuccin theming with customized "kawaii" elements
-4. **Quality-Focused Approach**: Emphasis on clean code and proper implementation
-5. **Open Source Leadership**: Highlighting project management and technical leadership
-6. **Beyond Just Projects**: Spencer Plus section demonstrates broader technical capabilities
+- `content/projects/**.json` - project entries
+- `content/about.json` - professional experience, skills, education
+- `content/spencer-plus.json` - homelab services
 
 ## 👤 Author
 
 Spencer Frost
 
-- Website: [mrspinn.ca](https://www.mrspinn.ca)
+- Website: [spencerfrost.ca](https://spencerfrost.ca)
 - GitHub: [@spencerfrost](https://github.com/spencerfrost)
 - LinkedIn: [Spencer Frost](https://www.linkedin.com/in/spencer-frost-40405463/)
