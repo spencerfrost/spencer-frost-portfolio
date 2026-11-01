@@ -1,117 +1,77 @@
 <template>
-  <section class="my-8 flex h-full flex-col items-center justify-center px-4">
+  <section class="my-8 px-4">
     <div class="container mx-auto">
-      <h1 class="mb-4 text-center font-rounded font-black text-rosewater">
+      <h1 class="mb-6 text-center font-rounded font-black text-rosewater">
         My Work
       </h1>
-      <div class="mx-auto w-full max-w-2xl">
-        <Carousel
-          v-if="projects?.length"
-          :key="projects?.length"
-          class="mx-auto w-full max-w-2xl overflow-hidden md:overflow-visible"
+      <div
+        v-if="projects?.length"
+        class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <Card
+          v-for="project in projects"
+          :key="project.slug"
+          :style="accentStyle(project.accent)"
+          class="flex flex-col overflow-hidden"
         >
-          <CarouselContent>
-            <CarouselItem
-              v-for="project in projects"
-              :key="project.slug"
-              :style="accentStyle(project.accent)"
+          <NuxtLink :to="`/projects/${project.slug}`" class="block">
+            <NuxtImg
+              :src="project.coverImage"
+              :alt="project.title"
+              :width="448"
+              :height="252"
+              sizes="100vw sm:50vw lg:400px"
+              format="webp"
+              loading="lazy"
+              class="aspect-video w-full object-cover"
+            />
+          </NuxtLink>
+          <CardHeader>
+            <span
+              class="mb-1 block font-mono text-[10px] tracking-[0.14em] text-project uppercase"
             >
-              <Card>
-                <NuxtLink :to="`/projects/${project.slug}`" class="block">
-                  <NuxtImg
-                    :src="project.coverImage"
-                    :alt="project.title"
-                    :width="672"
-                    :height="378"
-                    sizes="100vw sm:640px md:672px"
-                    format="webp"
-                    loading="lazy"
-                    class="aspect-video w-full rounded-t-xl object-cover"
-                  />
-                </NuxtLink>
-                <CardHeader>
-                  <span
-                    class="mb-1 block font-mono text-[10px] tracking-[0.14em] text-project uppercase"
-                  >
-                    {{ project.kind || 'Project' }}
-                  </span>
-                  <CardTitle>
-                    {{ project.title }}
-                  </CardTitle>
-                  <CardDescription>
-                    {{ project.description }}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div class="flex flex-wrap gap-2">
-                    <Badge
-                      v-for="tag in project.tech"
-                      :key="tag"
-                      :variant="project.accent"
-                    >
-                      {{ tag }}
-                    </Badge>
-                  </div>
-                </CardContent>
-                <CardFooter
-                  class="flex flex-col justify-between gap-2 sm:flex-row"
-                >
-                  <NuxtLink :to="`/projects/${project.slug}`">
-                    <Button variant="link" class="w-full text-project">
-                      Project Page
-                    </Button>
-                  </NuxtLink>
-                  <NuxtLink
-                    v-if="hasExternalUrl(project.repoUrl)"
-                    :href="project.repoUrl"
-                    target="_blank"
-                  >
-                    <Button variant="link" class="w-full text-project">
-                      View Repo
-                    </Button>
-                  </NuxtLink>
-                  <NuxtLink
-                    v-if="hasExternalUrl(project.liveUrl)"
-                    :href="project.liveUrl"
-                    target="_blank"
-                  >
-                    <Button variant="link" class="w-full text-project">
-                      Live Demo
-                    </Button>
-                  </NuxtLink>
-                </CardFooter>
-              </Card>
-            </CarouselItem>
-          </CarouselContent>
-          <ClientOnly>
-            <CarouselPrevious class="z-30" />
-            <CarouselNext class="z-30" />
-          </ClientOnly>
-        </Carousel>
-        <div v-else>
-          <div class="mx-auto flex w-full max-w-2xl flex-col space-y-4">
-            <Skeleton class="aspect-video rounded-xl" />
-            <!-- CardHeader: Title & Description -->
-            <div class="py-4">
-              <Skeleton class="mb-2 h-8 w-2/3" />
-              <!-- Title -->
-              <Skeleton class="mb-4 h-4 w-1/2" />
-              <!-- Description -->
-              <!-- Tags -->
-              <div class="mb-4 flex flex-wrap gap-2">
-                <Skeleton class="h-6 w-24 rounded-full" />
-                <Skeleton class="h-6 w-16 rounded-full" />
-                <Skeleton class="h-6 w-20 rounded-full" />
-                <Skeleton class="h-6 w-28 rounded-full" />
-              </div>
+              {{ project.kind || 'Project' }}
+            </span>
+            <CardTitle>
+              <NuxtLink :to="`/projects/${project.slug}`">
+                {{ project.title }}
+              </NuxtLink>
+            </CardTitle>
+            <CardDescription class="line-clamp-2">
+              {{ project.description }}
+            </CardDescription>
+          </CardHeader>
+          <CardContent class="mt-auto">
+            <div class="flex flex-wrap gap-2">
+              <Badge
+                v-for="tag in project.tech?.slice(0, 3)"
+                :key="tag"
+                :variant="project.accent"
+              >
+                {{ tag }}
+              </Badge>
             </div>
-
-            <!-- CardFooter: Buttons -->
-            <div class="mt-auto flex justify-between gap-2 p-4">
-              <Skeleton class="h-8 w-32 rounded" />
-              <Skeleton class="h-8 w-32 rounded" />
-              <Skeleton class="h-8 w-32 rounded" />
-            </div>
+          </CardContent>
+          <CardFooter>
+            <NuxtLink :to="`/projects/${project.slug}`">
+              <Button variant="link" class="px-0 text-project">
+                View Project
+              </Button>
+            </NuxtLink>
+          </CardFooter>
+        </Card>
+      </div>
+      <div v-else class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div v-for="n in 3" :key="n" class="flex flex-col space-y-4">
+          <Skeleton class="aspect-video rounded-xl" />
+          <div>
+            <Skeleton class="mb-2 h-6 w-2/3" />
+            <Skeleton class="h-4 w-1/2" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <Skeleton class="h-6 w-16 rounded-full" />
+            <Skeleton class="h-6 w-20 rounded-full" />
+            <Skeleton class="h-6 w-14 rounded-full" />
           </div>
         </div>
       </div>
@@ -121,10 +81,6 @@
 
 <script setup lang="ts">
 import { accentStyle, useProjectList } from '@/composables/useProjects'
-
-function hasExternalUrl(url?: string): boolean {
-  return Boolean(url?.trim())
-}
 
 const { projects } = await useProjectList()
 </script>
