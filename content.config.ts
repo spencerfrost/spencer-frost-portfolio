@@ -182,6 +182,9 @@ export default defineContentConfig({
         year: z.string().optional(),
         // Lower sorts first. Projects without one fall to the end, alphabetically.
         order: z.number().optional(),
+        // Long-form copy has been reviewed and is approved to publish. Until
+        // then the page renders lean: hero, media, and the details sheet.
+        reviewed: z.boolean().optional(),
         // Captioned visuals, interleaved between the case study sections.
         // Falls back to `screenshots` when absent.
         visuals: z

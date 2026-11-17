@@ -36,3 +36,7 @@ export function useCaseStickyTop() {
   const railHeight = useRailHeight()
   return computed(() => HEADER_HEIGHT + railHeight.value + CHROME_GAP)
 }
+
+/** Dev-only override: show an unreviewed project's full long-form copy, to
+ *  review it in place. Shared so the rail's toggle and the page agree. */
+export const usePreviewFull = () => useState('case-preview-full', () => false)

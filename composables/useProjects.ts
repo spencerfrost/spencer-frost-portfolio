@@ -63,6 +63,7 @@ export interface ProjectData {
   accent?: ProjectAccent
   year?: string
   order?: number
+  reviewed?: boolean
   tech?: string[]
   role?: string[]
   techStack?: string | string[]

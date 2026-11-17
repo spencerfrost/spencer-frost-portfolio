@@ -77,22 +77,39 @@
             ]"
           />
         </NuxtLink>
+
+        <!-- Dev-only: previews an unreviewed project's full long-form copy.
+             Reviewed projects are always full, so there's nothing to flip. -->
+        <button
+          v-if="isDev && !activeReviewed"
+          type="button"
+          :aria-pressed="previewFull"
+          class="ml-3 shrink-0 self-center rounded-md border border-dashed border-overlay0 px-2 py-1 font-mono text-xs tracking-widest text-subtext0 uppercase hover:text-text"
+          @click="previewFull = !previewFull"
+        >
+          {{ previewFull ? 'Full (preview)' : 'Lean' }}
+        </button>
       </div>
     </div>
   </nav>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { accentStyle, type ProjectData } from '@/composables/useProjects'
-import { useRailHeight } from '@/composables/useCaseChrome'
+import { usePreviewFull, useRailHeight } from '@/composables/useCaseChrome'
 
-defineProps<{
+const props = defineProps<{
   projects: ProjectData[]
   activeSlug: string
 }>()
 
 const isCompact = ref(false)
+const isDev = import.meta.dev
+const previewFull = usePreviewFull()
+const activeReviewed = computed(
+  () => props.projects.find(p => p.slug === props.activeSlug)?.reviewed
+)
 const navEl = ref<HTMLElement | null>(null)
 
 /** Siblings (the media pane, the TOC) need to clear this bar, and its height

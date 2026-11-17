@@ -40,9 +40,10 @@
 
              Below lg everything stacks in DOM order: hero, pane, prose. -->
         <div
-          class="lg:grid lg:grid-cols-2 lg:gap-12 xl:grid-cols-[13rem_minmax(0,1fr)_minmax(0,1fr)]"
+          class="lg:grid lg:grid-cols-2 lg:gap-12"
+          :class="{ 'xl:grid-cols-[13rem_minmax(0,1fr)_minmax(0,1fr)]': !lean }"
         >
-          <div class="hidden xl:row-span-2 xl:block xl:pt-16">
+          <div v-if="!lean" class="hidden xl:row-span-2 xl:block xl:pt-16">
             <ProjectsCaseToc :sections="sections" />
           </div>
 
@@ -62,24 +63,28 @@
 
           <div class="min-w-0">
             <ProjectsCaseSection
-              v-if="project.longDescription"
+              v-if="shown.has('overview')"
               id="overview"
-              label="Overview"
+              :label="lean ? 'Details' : 'Overview'"
+              :dense="lean"
             >
-              <p class="mb-10 text-lg leading-relaxed text-text md:text-xl">
+              <p
+                v-if="!lean"
+                class="mb-10 text-lg leading-relaxed text-text md:text-xl"
+              >
                 {{ project.longDescription }}
               </p>
               <ProjectsSpecSheet :project="project" />
 
               <ProjectsMetricRow
-                v-if="project.metrics?.length"
+                v-if="!lean && project.metrics?.length"
                 :metrics="project.metrics"
                 class="mt-10"
               />
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
-              v-if="project.goals"
+              v-if="shown.has('why')"
               id="why"
               label="Why it exists"
             >
@@ -87,15 +92,15 @@
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
-              v-if="project.features?.length"
+              v-if="shown.has('what')"
               id="what"
               label="What it does"
             >
-              <ProjectsCaseFeatures :features="project.features" />
+              <ProjectsCaseFeatures :features="project.features ?? []" />
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
-              v-if="project.techStack"
+              v-if="shown.has('how')"
               id="how"
               label="How it's built"
             >
@@ -112,33 +117,33 @@
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
-              v-if="project.challenges?.length"
+              v-if="shown.has('problems')"
               id="problems"
               label="Problems worth talking about"
               width="wide"
             >
-              <ProjectsCaseChallenges :challenges="project.challenges" />
+              <ProjectsCaseChallenges :challenges="project.challenges ?? []" />
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
-              v-if="project.decisions?.length"
+              v-if="shown.has('calls')"
               id="calls"
               label="Calls I'd defend"
               width="wide"
             >
-              <ProjectsCaseDecisions :decisions="project.decisions" />
+              <ProjectsCaseDecisions :decisions="project.decisions ?? []" />
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
-              v-if="project.timeline?.length"
+              v-if="shown.has('timeline')"
               id="timeline"
               label="How it got here"
             >
-              <ProjectsCaseTimeline :entries="project.timeline" />
+              <ProjectsCaseTimeline :entries="project.timeline ?? []" />
             </ProjectsCaseSection>
 
             <ProjectsCaseSection
-              v-if="project.learnings"
+              v-if="shown.has('takeaways')"
               id="takeaways"
               label="What I took away"
             >
@@ -155,7 +160,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useCaseStickyTop } from '@/composables/useCaseChrome'
+import { useCaseStickyTop, usePreviewFull } from '@/composables/useCaseChrome'
 import {
   accentStyle,
   useProjectList,
@@ -213,11 +218,29 @@ const SECTIONS: Array<{
   { id: 'takeaways', label: 'What I took away', has: p => p.learnings },
 ]
 
+/**
+ * Lean mode: until a project's long-form copy has been reviewed (`reviewed:
+ * true` in its JSON), the page shows only the hero, media, and the details
+ * sheet. Nothing is deleted; every field stays in content/projects/*.json.
+ * In dev, the rail's toggle previews the full copy of an unreviewed project.
+ */
+const previewFull = usePreviewFull()
+const lean = computed(
+  () => !project.value?.reviewed && !(import.meta.dev && previewFull.value)
+)
+const LEAN_SECTIONS = new Set(['overview'])
+
 const sections = computed(() => {
   const p = project.value
   if (!p) return []
-  return SECTIONS.filter(s => s.has(p)).map(({ id, label }) => ({ id, label }))
+  return SECTIONS.filter(s => s.has(p))
+    .filter(s => !lean.value || LEAN_SECTIONS.has(s.id))
+    .map(({ id, label }) =>
+      id === 'overview' && lean.value ? { id, label: 'Details' } : { id, label }
+    )
 })
+
+const shown = computed(() => new Set(sections.value.map(s => s.id)))
 
 const nextProject = computed<ProjectData | undefined>(() => {
   const list = projects.value
