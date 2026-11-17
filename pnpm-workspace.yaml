@@ -11,9 +11,5 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - vue-demi
-overrides:
-  # @nuxt/image 1.x (the last line that supports Nuxt 3) ships ipx with
-  # sharp 0.32, which bundles a libvips/librsvg with known CVEs
-  ipx>sharp: ^0.35.5
 packages:
   - '.'

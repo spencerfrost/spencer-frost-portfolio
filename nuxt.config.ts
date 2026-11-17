@@ -1,6 +1,8 @@
+import tailwindcss from '@tailwindcss/vite'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: '2026-11-01',
   ssr: true,
   // Canonical origin for every absolute URL the site emits: og:url, og:image,
   // <link rel="canonical">, and the sitemap. Social scrapers reject relative
@@ -25,10 +27,10 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/styles/tailwind.css'],
-  postcss: {
-    plugins: {
-      '@tailwindcss/postcss': {},
-    },
+  // The Vite plugin, not @tailwindcss/postcss: Vite 8's own postcss-import
+  // runs first and can't resolve `@import 'tailwindcss'` as a bare package.
+  vite: {
+    plugins: [tailwindcss()],
   },
   fonts: {
     families: [

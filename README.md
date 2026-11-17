@@ -1,7 +1,7 @@
 # Spencer Frost Portfolio
 
 My personal portfolio site with case studies for my projects, an about page, and
-a showcase for Spencer+, my self-hosted homelab. Built on Nuxt 3 around a
+a showcase for Spencer+, my self-hosted homelab. Built on Nuxt 4 around a
 philosophy of "Mindful Modern Development": clean, purposeful code over quick
 fixes.
 
@@ -9,7 +9,7 @@ Live at [spencerfrost.ca](https://spencerfrost.ca).
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Nuxt 3](https://nuxt.com/) with SSR
+- **Framework**: [Nuxt 4](https://nuxt.com/) with SSR
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (CSS-first config) with [Catppuccin](https://github.com/catppuccin/tailwindcss) v1
 - **UI Library**: [ShadCN/Vue](https://www.shadcn-vue.com)
 - **Content**: [Nuxt Content](https://content.nuxtjs.org/) with type-safe Zod collections (JSON-based)

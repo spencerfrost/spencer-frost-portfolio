@@ -1,7 +1,7 @@
 # Spencer Frost Portfolio - Copilot Instructions
 
 ## Project Context
-- This is a Nuxt 3 SSR portfolio site.
+- This is a Nuxt 4 SSR portfolio site.
 - Use pnpm for all package and script commands.
 - UI is built with Tailwind CSS + ShadCN/Vue components.
 - Content comes from Nuxt Content JSON collections defined in content.config.ts.
