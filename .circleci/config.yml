@@ -3,7 +3,8 @@ version: 2.1
 executors:
   node_executor:
     docker:
-      - image: cimg/node:lts
+      # Pinned to production's Node line rather than `lts`, which moves on its own.
+      - image: cimg/node:24.22
     resource_class: medium
 
 jobs:
