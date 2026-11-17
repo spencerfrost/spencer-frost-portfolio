@@ -6,7 +6,10 @@ const props = defineProps<{
   stack: SpencerPlusStack
 }>()
 
-const single = computed(() => props.stack.groups.length === 1)
+/** The lone group of a single-role stack; undefined when there are several. */
+const single = computed(() =>
+  props.stack.groups.length === 1 ? props.stack.groups[0] : undefined
+)
 
 /*
  * Stations don't deserve equal columns: Fetch holds two nodes, Polish three.
@@ -65,7 +68,7 @@ const tier = computed(() => {
   <div v-if="single" class="flex flex-col items-center py-10 text-center">
     <div class="flex gap-3">
       <SpencerPlusServiceNode
-        v-for="service in stack.groups[0].services"
+        v-for="service in single.services"
         :key="service.key"
         :service="service"
       />
@@ -73,13 +76,13 @@ const tier = computed(() => {
     <span
       data-flip-enter
       class="mt-4 font-rounded text-[13px] font-semibold tracking-[0.14em] text-foreground uppercase"
-      >{{ stack.groups[0].label }}</span
+      >{{ single.label }}</span
     >
     <p
       data-flip-enter
       class="mt-1 max-w-xs text-[12.5px] leading-snug text-muted-foreground"
     >
-      {{ stack.groups[0].caption }}
+      {{ single.caption }}
     </p>
   </div>
 

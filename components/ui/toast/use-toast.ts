@@ -1,4 +1,4 @@
-import type { Component, VNode } from 'vue'
+import type { Component, Ref, VNode } from 'vue'
 import type { ToastProps } from '.'
 import { computed, ref } from 'vue'
 
@@ -72,9 +72,11 @@ function addToRemoveQueue(toastId: string) {
   toastTimeouts.set(toastId, timeout)
 }
 
-const state = ref<State>({
+// Cast rather than ref<State>: unwrapping VNode/Component in State blows the
+// TS instantiation depth limit under Nuxt 4's stricter tsconfig.
+const state = ref({
   toasts: [],
-})
+}) as Ref<State>
 
 function dispatch(action: Action) {
   switch (action.type) {

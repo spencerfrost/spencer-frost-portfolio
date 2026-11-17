@@ -20,6 +20,9 @@ const tiles = computed(() => Object.values(props.stacks))
 const hoveredStack = ref<string | null>(null)
 const hoveredService = ref<SpencerPlusCatalogService | null>(null)
 const selectedStack = ref<string | null>(null)
+const activeStack = computed(() =>
+  selectedStack.value ? props.stacks[selectedStack.value] : undefined
+)
 /** stack id whose non-members are fading out ahead of the morph */
 const departing = ref<string | null>(null)
 const morphing = ref(false)
@@ -126,8 +129,8 @@ function tileState(id: string): { lit: boolean; dimmed: boolean } {
 
     <!-- Assembled stack view ⇄ categorized icon grid (FLIP-morphed) -->
     <SpencerPlusStackView
-      v-if="selectedStack"
-      :stack="stacks[selectedStack]"
+      v-if="activeStack"
+      :stack="activeStack"
       @close="selectStack(null)"
     />
 
