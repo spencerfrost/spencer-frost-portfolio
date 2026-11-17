@@ -77,9 +77,7 @@
 import { computed } from 'vue'
 import { FileText } from 'lucide-vue-next'
 
-const { data } = await useAsyncData('contact-page', () =>
-  queryCollection('about').first()
-)
+const { data } = await useAbout()
 
 const contact = computed(() => data.value?.contact)
 

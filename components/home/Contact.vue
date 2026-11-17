@@ -54,9 +54,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 
-const { data } = await useAsyncData('contact-page', () =>
-  queryCollection('about').first()
-)
+const { data } = await useAbout()
 
 const contact = computed(() => data.value?.contact)
 </script>

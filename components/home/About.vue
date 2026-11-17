@@ -3,7 +3,9 @@
     v-if="data"
     class="relative mx-auto flex flex-col px-4 md:flex-row lg:container"
   >
-    <div class="flex shrink-0 items-center justify-center px-4 md:w-1/3 md:px-0">
+    <div
+      class="flex shrink-0 items-center justify-center px-4 md:w-1/3 md:px-0"
+    >
       <NuxtImg
         src="/images/spencer/monstera.png"
         alt="Spencer Frost watering a monstera"
@@ -47,9 +49,7 @@ import { TextPlugin } from 'gsap/TextPlugin'
 
 gsap.registerPlugin(TextPlugin)
 
-const { data } = await useAsyncData('home-about', () =>
-  queryCollection('about').first()
-)
+const { data } = await useAbout()
 
 const roleText = ref<HTMLElement | null>(null)
 

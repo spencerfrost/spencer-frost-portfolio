@@ -14,7 +14,6 @@
 
     <!-- Education Section -->
     <AboutEducation :data="data" />
-
   </div>
 
   <Alert v-else variant="destructive" class="mt-4">
@@ -28,10 +27,7 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-const { data, error } = await useAsyncData(route.path, () => {
-  return queryCollection('about').first()
-})
+const { data } = await useAbout()
 
 usePageSeo({
   title: 'About Spencer Frost',
