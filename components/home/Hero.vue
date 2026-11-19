@@ -1,14 +1,17 @@
 <template>
-  <section class="flex flex-col items-center justify-center px-4 py-8">
+  <!-- The page pulls the hero up under the fixed header (h-16), so the top
+       padding has to clear it. The bottom padding leaves room for the fixed
+       ScrollPrompt, which would otherwise sit on top of the buttons. -->
+  <section class="flex flex-col items-center justify-center px-4 pt-20 pb-24">
     <div class="text-center">
       <h1
-        class="mb-4 animate-in font-rounded font-black text-rosewater duration-500 fade-in slide-in-from-top-4"
+        class="mb-4 animate-in font-rounded text-4xl font-black text-rosewater duration-500 fade-in slide-in-from-top-4 md:text-6xl sm:text-5xl lg:text-7xl"
       >
         Spencer<span class="text-mauve">Frost</span>
       </h1>
 
       <div
-        class="mb-6 flex animate-in justify-center delay-150 duration-500 fade-in zoom-in-95"
+        class="mb-6 flex animate-in justify-center delay-150 duration-500 zoom-in-95 fade-in"
       >
         <HomeSpinningCircleImage
           front="/images/spencer/kawaii.png"

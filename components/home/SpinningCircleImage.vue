@@ -8,7 +8,7 @@
   >
     <div
       ref="cardRef"
-      class="relative h-48 w-48 will-change-transform transform-3d md:h-72 md:w-72 sm:h-64 sm:w-64 lg:h-80 lg:w-80 xl:h-96 xl:w-96"
+      class="relative h-48 max-h-(--hero-max) w-48 max-w-(--hero-max) will-change-transform [--hero-max:max(9rem,calc(100dvh-30rem))] transform-3d md:h-72 md:w-72 sm:h-64 sm:w-64 lg:h-80 lg:w-80 xl:h-96 xl:w-96"
     >
       <NuxtImg
         :src="front"
@@ -45,6 +45,11 @@ import { ref, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import { usePreferredReducedMotion, useRafFn } from '@vueuse/core'
 
+// The width breakpoints alone assume a tall screen: at xl the disc is 384px,
+// which overflows a wide-but-short laptop viewport. `--hero-max` caps it at
+// whatever height the rest of the hero (~30rem of text, buttons and padding)
+// leaves over, with a 9rem floor so it never shrinks to a thumbnail.
+//
 // A flywheel, not a hover swap: cursor speed sets how fast the portrait
 // spins, friction coasts it down after the cursor has gone, and it always
 // settles flat on a face. Sized and coloured for the hero specifically, which
