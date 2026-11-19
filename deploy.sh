@@ -30,7 +30,7 @@ pnpm rebuild better-sqlite3
 # locally synced, we move the files to the target directory.
 echo "🚚 Deploying files to $TARGET_DIR..."
 sudo rsync -av --delete \
-  --exclude='node_modules' \
+  --exclude='/node_modules' \
   --exclude='.pnpm-store' \
   --exclude='.git' \
   "$PROJECT_ROOT/" "$TARGET_DIR/"
