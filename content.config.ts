@@ -85,59 +85,6 @@ export default defineContentConfig({
         targetCareer: z.string().optional(),
       }),
     }),
-    spencerPlus: defineCollection({
-      type: 'data',
-      source: 'spencer-plus.json',
-      schema: z.object({
-        hero: z.object({
-          // A few lines on what Spencer+ actually is. Purely presentational
-          // before this, the page never said.
-          blurb: z.array(z.string()),
-          containers: z.number(),
-          liveUrl: z.string().url(),
-          caseStudySlug: z.string().optional(),
-        }),
-        savings: z.object({
-          epoch: z.string(),
-          monthly: z.number(),
-          subscriptionCount: z.number(),
-        }),
-        catalog: z.array(
-          z.object({
-            key: z.string(),
-            name: z.string(),
-            description: z.string(),
-            // Live service link, external.
-            url: z.string().optional(),
-            // In-house work with a case study: wins over `url` when present.
-            projectSlug: z.string().optional(),
-            // Absent -> ServiceNode falls back to a monogram.
-            icon: z.string().optional(),
-            custom: z.boolean().optional(),
-          })
-        ),
-        lanes: z.array(
-          z.object({
-            label: z.string(),
-            services: z.array(z.string()),
-          })
-        ),
-        stacks: z.array(
-          z.object({
-            id: z.string(),
-            label: z.string(),
-            capability: z.string(),
-            groups: z.array(
-              z.object({
-                label: z.string(),
-                caption: z.string(),
-                services: z.array(z.string()),
-              })
-            ),
-          })
-        ),
-      }),
-    }),
     projects: defineCollection({
       type: 'data',
       source: {

@@ -38,8 +38,6 @@ so there's no flash of the wrong theme on load.
   as the index, and each project has a colour accent drawn from its Catppuccin
   accent name
 - **About** (`pages/about.vue`) - experience, skills, education, philosophy
-- **Spencer+** (`pages/spencer-plus.vue`) - an interactive front door to my
-  self-hosted homelab dashboard
 - **Contact** (`pages/contact.vue`) - contact form, proxied server-side to a
   separate mail service
 - **Theme** (`pages/theme.vue`) - theme picker
@@ -50,7 +48,6 @@ Content lives as type-safe JSON collections defined in `content.config.ts`:
 
 - `content/projects/**.json` - project entries
 - `content/about.json` - professional experience, skills, education
-- `content/spencer-plus.json` - homelab services
 
 ## 👤 Author
 

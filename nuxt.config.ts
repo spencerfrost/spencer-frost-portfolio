@@ -12,6 +12,13 @@ export default defineNuxtConfig({
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://spencerfrost.ca',
     },
   },
+  // Spencer+ used to have a page here that recreated parts of the dashboard.
+  // The dashboard is live and public now, so old links go straight to it.
+  routeRules: {
+    '/spencer-plus': {
+      redirect: { to: 'https://mrspinn.ca', statusCode: 301 },
+    },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },

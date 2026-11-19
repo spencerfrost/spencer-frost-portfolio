@@ -49,12 +49,16 @@
             >
               Contact
             </NuxtLink>
-            <NuxtLink
-              href="/spencer-plus"
-              class="rounded-full px-4 py-1 text-lg font-medium text-flamingo transition-colors hover:bg-surface1/60 hover:text-yellow lg:text-xl"
+            <a
+              href="https://mrspinn.ca"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 rounded-full px-4 py-1 text-lg font-medium text-flamingo transition-colors hover:bg-surface1/60 hover:text-yellow lg:text-xl"
             >
               Spencer+
-            </NuxtLink>
+              <ExternalLink class="size-3.5 opacity-70" aria-hidden="true" />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
           </div>
         </div>
         <!-- Theme Switcher and Mobile Menu -->
@@ -101,13 +105,19 @@
                 >
                   Contact
                 </NuxtLink>
-                <NuxtLink
-                  href="/spencer-plus"
-                  variant="ghost"
-                  class="justify-start text-md font-medium text-flamingo transition-colors hover:text-yellow md:text-xl"
+                <a
+                  href="https://mrspinn.ca"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-md font-medium text-flamingo transition-colors hover:text-yellow md:text-xl"
                 >
                   Spencer+
-                </NuxtLink>
+                  <ExternalLink
+                    class="size-3.5 opacity-70"
+                    aria-hidden="true"
+                  />
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
               </div>
             </SheetContent>
           </Sheet>
@@ -118,7 +128,7 @@
 </template>
 
 <script setup lang="ts">
-import { MenuIcon } from 'lucide-vue-next'
+import { ExternalLink, MenuIcon } from 'lucide-vue-next'
 import { computed, ref } from 'vue'
 
 const isSheetOpen = ref(false)

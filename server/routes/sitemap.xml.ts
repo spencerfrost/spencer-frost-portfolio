@@ -3,10 +3,11 @@
  * content-driven: adding a JSON file under content/projects/ should be enough
  * to get the case study indexed, with no second place to remember to update.
  *
- * Deliberately omitted: /theme (a colour-token demo, not content) and /review
- * (dev-only, 404s in production anyway).
+ * Deliberately omitted: /theme (a colour-token demo, not content), /review
+ * (dev-only, 404s in production anyway), and /spencer-plus (now a redirect to
+ * the live dashboard).
  */
-const STATIC_ROUTES = ['/', '/about', '/contact', '/spencer-plus']
+const STATIC_ROUTES = ['/', '/about', '/contact']
 
 function xmlEscape(value: string) {
   return value

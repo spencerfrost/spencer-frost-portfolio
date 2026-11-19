@@ -67,11 +67,16 @@
               <p class="mb-2 text-sm text-subtext1">
                 Want to see my DevOps skills in action?
               </p>
-              <NuxtLink href="/spencer-plus">
-                <Button variant="link" class="h-auto p-0 text-blue">
+              <Button variant="link" class="h-auto p-0 text-blue" as-child>
+                <a
+                  href="https://mrspinn.ca"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Check out Spencer+ →
-                </Button>
-              </NuxtLink>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </Button>
             </div>
           </div>
         </div>
