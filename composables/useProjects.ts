@@ -22,6 +22,7 @@ export interface ProjectVisual {
   alt?: string
   type?: 'screenshot' | 'diagram' | 'video'
   poster?: string
+  audio?: boolean
 }
 
 export interface ProjectTimelineEntry {

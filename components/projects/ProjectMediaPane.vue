@@ -71,17 +71,33 @@
             loading="lazy"
           />
 
-          <button
+          <div
             v-if="active.type === 'video'"
-            type="button"
-            class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-crust/85 px-2.5 py-1.5 font-mono text-xs text-text backdrop-blur transition-colors hover:text-project focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none"
-            :aria-label="isPlaying ? 'Pause demo' : 'Play demo'"
-            @click="togglePlay"
+            class="absolute right-3 bottom-3 flex gap-2"
           >
-            <Pause v-if="isPlaying" class="h-3.5 w-3.5" />
-            <Play v-else class="h-3.5 w-3.5" />
-            {{ isPlaying ? 'Pause' : 'Play' }}
-          </button>
+            <button
+              v-if="active.audio"
+              type="button"
+              :class="videoControlClass"
+              :aria-label="isMuted ? 'Turn sound on' : 'Mute'"
+              :aria-pressed="!isMuted"
+              @click="toggleMute"
+            >
+              <VolumeX v-if="isMuted" class="h-3.5 w-3.5" />
+              <Volume2 v-else class="h-3.5 w-3.5" />
+              {{ isMuted ? 'Sound on' : 'Mute' }}
+            </button>
+            <button
+              type="button"
+              :class="videoControlClass"
+              :aria-label="isPlaying ? 'Pause demo' : 'Play demo'"
+              @click="togglePlay"
+            >
+              <Pause v-if="isPlaying" class="h-3.5 w-3.5" />
+              <Play v-else class="h-3.5 w-3.5" />
+              {{ isPlaying ? 'Pause' : 'Play' }}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -143,7 +159,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { Pause, Play } from 'lucide-vue-next'
+import { Pause, Play, Volume2, VolumeX } from 'lucide-vue-next'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import type { ProjectVisual } from '@/composables/useProjects'
 
@@ -157,6 +173,10 @@ const activeIndex = ref(0)
 const videoEl = ref<HTMLVideoElement | null>(null)
 const thumbEls = ref<HTMLButtonElement[]>([])
 const isPlaying = ref(false)
+const isMuted = ref(true)
+
+const videoControlClass =
+  'inline-flex items-center gap-1.5 rounded-lg bg-crust/85 px-2.5 py-1.5 font-mono text-xs text-text backdrop-blur transition-colors hover:text-project focus-visible:ring-2 focus-visible:ring-project focus-visible:outline-none'
 
 const reducedMotion = usePreferredReducedMotion()
 
@@ -215,6 +235,16 @@ function togglePlay() {
   else el.pause()
 }
 
+/** Unmuting is a click, so it also counts as the gesture that lets a paused
+ *  (reduced-motion or autoplay-blocked) clip start: sound on means play. */
+function toggleMute() {
+  const el = videoEl.value
+  if (!el) return
+  el.muted = !el.muted
+  isMuted.value = el.muted
+  if (!el.muted && el.paused) el.play().catch(() => undefined)
+}
+
 /** Autoplay only when motion is welcome; otherwise the poster stands and the
  *  play control is the way in — the same rule these case studies take credit
  *  for. A blocked play() needs no fallback here: unlike a bare <video>, the
@@ -225,8 +255,12 @@ watch(
   ([el, motion]) => {
     if (!el) {
       isPlaying.value = false
+      isMuted.value = true
       return
     }
+
+    // Each clip remounts (keyed on src) muted; keep the toggle in step.
+    isMuted.value = el.muted
 
     el.onplay = () => (isPlaying.value = true)
     el.onpause = () => (isPlaying.value = false)

@@ -146,6 +146,10 @@ export default defineContentConfig({
               // Videos only: first-frame still, shown until the clip paints
               // and left in place for anyone who prefers reduced motion.
               poster: z.string().optional(),
+              // Videos only: the clip has a soundtrack worth hearing. Playback
+              // still starts muted (browsers block audible autoplay); this
+              // adds a sound toggle beside play/pause.
+              audio: z.boolean().optional(),
             })
           )
           .optional(),
