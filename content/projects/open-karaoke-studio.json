@@ -3,7 +3,7 @@
   "slug": "open-karaoke-studio",
   "description": "A self-hosted karaoke platform that turns any YouTube song into a karaoke track with AI vocal separation, then runs the whole party in real time across everyone's phones.",
   "longDescription": "Open Karaoke Studio solves a specific annoyance: lesser known songs often don't have a karaoke version available. Songs are downloaded from YouTube Music, split by a GPU-accelerated ML pipeline into independent lead vocal, backing vocal, and instrumental stems, all as background jobs with progress streamed to the browser. At showtime one screen hosts the session while performers join by QR code from their phones to queue songs and control the mix, with player state, queue, and performance controls synchronized across every device over WebSockets and every piece of state isolated per session.",
-  "liveUrl": "",
+  "liveUrl": "https://karaoke.mrspinn.ca",
   "repoUrl": "https://github.com/spencerfrost/open-karaoke-studio",
   "tech": [
     "React 19",
@@ -32,11 +32,61 @@
     "yt-dlp",
     "Docker"
   ],
-  "coverImage": "/images/projects/open-karaoke-studio/player.png",
+  "coverImage": "/images/projects/open-karaoke-studio/stage.png",
   "screenshots": [
-    "/images/projects/open-karaoke-studio/player.png",
-    "/images/projects/open-karaoke-studio/search.png",
-    "/images/projects/open-karaoke-studio/library.png"
+    "/images/projects/open-karaoke-studio/stage.png",
+    "/images/projects/open-karaoke-studio/lyrics.png",
+    "/images/projects/open-karaoke-studio/songbook.png",
+    "/images/projects/open-karaoke-studio/add-song.png",
+    "/images/projects/open-karaoke-studio/singing-map.png",
+    "/images/projects/open-karaoke-studio/admin.png"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/open-karaoke-studio/showcase.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/open-karaoke-studio/showcase-poster.jpg",
+      "alt": "Showcase video: finding a song, splitting it into stems, and running the party from a TV with phones as remotes",
+      "caption": ""
+    },
+    {
+      "src": "/images/projects/open-karaoke-studio/stage.png",
+      "alt": "Karaoke stage screen playing \"Dancing Queen\" by ABBA. The current lyric line glows pink, the left panel has vocal and backing volume faders, and the right panel shows the singer, the next three songs, and a QR join code.",
+      "caption": "The host's stage during a song: live vocal/backing mix, word-synced lyrics, the singer rotation, and a join code with a QR code for phones."
+    },
+    {
+      "src": "/images/projects/open-karaoke-studio/lyrics-loop.mp4",
+      "type": "video",
+      "poster": "/images/projects/open-karaoke-studio/lyrics-loop-poster.jpg",
+      "alt": "Looping clip of \"Hey Ya!\" by OutKast on the karaoke stage. Each word of \"Shake it, sh-shake it… like a Polaroid picture\" lights up as it's sung, above a pulsing visualizer.",
+      "caption": "Word-by-word lyric timing playing live in the real app."
+    },
+    {
+      "src": "/images/projects/open-karaoke-studio/lyrics.png",
+      "alt": "Full-screen karaoke lyrics for \"Dancing Queen\" with \"Having the time\" lit pink partway through the line, over a colourful audio visualizer.",
+      "caption": "Performance view: the lyrics light up word by word, timed to the separated lead vocal."
+    },
+    {
+      "src": "/images/projects/open-karaoke-studio/songbook.png",
+      "alt": "Grid of song cards with album covers, \"Synced\" badges, durations and vocal ranges, shown as search results for \"love\".",
+      "caption": "The songbook: every song already downloaded, split, and lyric-synced, with its key range."
+    },
+    {
+      "src": "/images/projects/open-karaoke-studio/add-song.png",
+      "alt": "Add a song page searching \"Fleetwood Mac Dreams\", with the best match \"Dreams (2004 Remaster)\" and an Add to songbook button above more results.",
+      "caption": "Add any song from YouTube Music. The pipeline downloads it, separates the stems, and fetches and times the lyrics in the background."
+    },
+    {
+      "src": "/images/projects/open-karaoke-studio/singing-map.png",
+      "alt": "Admin page with a song list on the left and, for \"Legalize It\" by Peter Tosh, timeline bars for lead singing, backing singing, breaks, and lyric lines.",
+      "caption": "Admin review tool: where the lead and backing vocals are singing, worked out from the separated stems and checked against the lyric timing."
+    },
+    {
+      "src": "/images/projects/open-karaoke-studio/admin.png",
+      "alt": "Admin dashboard with four count cards (lyrics reports, AcoustID matches, failed songs, lyrics needing repair), a worker status panel, and a chart of songs added.",
+      "caption": "Admin overview: lyrics to review, AcoustID matches, failed songs, worker health, and recent additions."
+    }
   ],
   "goals": "Make karaoke work for songs that never got an official karaoke version, and make hosting a karaoke night effortless: one self-hosted server, a big screen, and everyone's phone as a remote. The scope was deliberately fixed at 5–10 concurrent users in a living room, which made the interesting engineering question not 'how does this scale' but 'what is the right architecture when it explicitly doesn't need to': where to spend complexity (session isolation, the separation pipeline, real-time sync) and where to refuse it.",
   "role": ["Sole Developer (Full-Stack)"],
