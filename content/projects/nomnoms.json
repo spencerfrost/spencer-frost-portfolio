@@ -15,11 +15,54 @@
     "Tailwind CSS",
     "shadcn/ui"
   ],
-  "coverImage": "/images/projects/nomnoms/cover.png",
+  "coverImage": "/images/projects/nomnoms/library.png",
   "screenshots": [
-    "/images/projects/nomnoms/screenshot1.png",
-    "/images/projects/nomnoms/screenshot2.png",
-    "/images/projects/nomnoms/screenshot3.png"
+    "/images/projects/nomnoms/library.png",
+    "/images/projects/nomnoms/recipe.png",
+    "/images/projects/nomnoms/scaling.png",
+    "/images/projects/nomnoms/cook-mode.png",
+    "/images/projects/nomnoms/discover-search.png",
+    "/images/projects/nomnoms/discover-preview.png"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/nomnoms/showcase.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/nomnoms/showcase-poster.jpg",
+      "alt": "Showcase video: browsing the recipe library, scaling ingredients, and cooking from a phone",
+      "caption": ""
+    },
+    {
+      "src": "/images/projects/nomnoms/library.png",
+      "alt": "NomNoms home screen in a dark purple theme with the search box set to \"pie\" and a grid of bright colour-blocked recipe cards: Strawberry-Rhubarb Cobbler, Slow Cooker Broccoli Cheddar Soup, Rhubarb Pork Chop Casserole and Rhubarb Custard Tart, each with a photo, cook time and servings.",
+      "caption": "The recipe library, searchable by title, ingredient or tag."
+    },
+    {
+      "src": "/images/projects/nomnoms/recipe.png",
+      "alt": "French Onion Soup recipe page showing the title, a short description, yield, prep and cook time chips, tags, a photo of the soup and a Start cooking button above the ingredients and numbered instructions.",
+      "caption": "A recipe page with yield, times, tags and a one-tap cooking mode."
+    },
+    {
+      "src": "/images/projects/nomnoms/scaling.png",
+      "alt": "Ingredients panel set to 2× with preset buttons from 0.5× to 3×; amounts are doubled (12 large onions, 8 tbsp olive oil, 4 tbsp butter) and sugar and salt are checked off, beside the numbered instructions.",
+      "caption": "Scale any recipe and tick ingredients off as you go."
+    },
+    {
+      "src": "/images/projects/nomnoms/cook-mode.png",
+      "alt": "Cooking view for Thai Green Chicken Curry showing step 2 of 6 in large text on a mint card, a progress bar, an \"Up next\" preview of step 3, and Back and Next step buttons.",
+      "caption": "Step-by-step cooking view with big text and what's coming next."
+    },
+    {
+      "src": "/images/projects/nomnoms/discover-search.png",
+      "alt": "Discover screen with a search for \"chicken tikka masala\" and a list of web results, each with a thumbnail, site name, title and snippet.",
+      "caption": "Discover: search the web for recipes without leaving the app."
+    },
+    {
+      "src": "/images/projects/nomnoms/discover-preview.png",
+      "alt": "Parsed preview of a Cafe Delites chicken tikka masala recipe showing the source site, title, description, prep and cook time, servings, Save, Edit first and Open original buttons, and the extracted ingredient list and steps side by side.",
+      "caption": "Any recipe link is parsed into a clean preview, ready to save or edit."
+    }
   ],
   "goals": "The primary goal was to create a practical cooking companion that solves real problems home cooks face: managing recipe collections, scaling recipes for different servings, and accessing recipes on mobile devices while cooking. The project aimed to move beyond simple recipe storage by implementing intelligent ingredient scaling with automatic unit conversion (fractions to decimals), secure user authentication, and a clean, distraction-free interface optimized for kitchen use.",
   "role": ["Full-Stack Developer"],
@@ -85,5 +128,8 @@
     }
   ],
   "learnings": "This project deepened my understanding of Next.js 15's App Router and React Server Components, particularly the architectural decisions around when to use server vs client components. I gained experience with Prisma ORM for type-safe database operations and learned the importance of proper indexing for pagination performance. Implementing NextAuth.js taught me about JWT session management and middleware-based authorization patterns. The ingredient scaling feature required thinking through algorithmic challenges around fraction parsing and decimal conversion, strengthening my problem-solving skills. I also learned to balance feature complexity with maintainability, keeping the codebase focused on current needs while designing for future extensibility (meal planning, collections) without over-engineering. The migration from JSON to PostgreSQL reinforced the importance of planning data models carefully and using proper abstraction layers to separate concerns.",
-  "opensource": true
+  "opensource": true,
+  "kind": "Web app",
+  "accent": "yellow",
+  "order": 9
 }
