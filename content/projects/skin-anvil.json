@@ -18,9 +18,40 @@
   ],
   "coverImage": "/images/projects/skin-anvil.png",
   "screenshots": [
-    "/images/projects/skin-anvil/landing.png",
-    "/images/projects/skin-anvil/merged.png",
-    "/images/projects/skin-anvil/paint.png"
+    "/images/projects/skin-anvil/overview.png",
+    "/images/projects/skin-anvil/paint-editor.png",
+    "/images/projects/skin-anvil/overlay-layer.png",
+    "/images/projects/skin-anvil/merged-texture.png"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/skin-anvil/showcase.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/skin-anvil/showcase-poster.jpg",
+      "alt": "Showcase video: loading Minecraft skins, merging body parts, and painting the result",
+      "caption": ""
+    },
+    {
+      "src": "/images/projects/skin-anvil/overview.png",
+      "alt": "Skin Anvil main screen with four skin cards (knight, robot, wizard, ember golem), selected body parts outlined in gold, and a 3D preview of the merged character in the centre.",
+      "caption": "Four source skins loaded, with parts picked from each and the live 3D composite in the middle."
+    },
+    {
+      "src": "/images/projects/skin-anvil/paint-editor.png",
+      "alt": "Skin editor modal with a rotated 3D character wearing a hand-painted pink sash and gold belt on the left, and the matching 64×64 pixel-grid texture on the right.",
+      "caption": "Painting straight onto the 3D model: strokes land on the texture and show up in the pixel grid at the same moment."
+    },
+    {
+      "src": "/images/projects/skin-anvil/overlay-layer.png",
+      "alt": "Skin editor with Overlay Layer selected; the pixel grid dims base-layer regions and highlights the purple wizard hat, which now appears on the 3D model.",
+      "caption": "Layer-aware editing: on the overlay layer the base pixels dim, and the hat shows on the model."
+    },
+    {
+      "src": "/images/projects/skin-anvil/merged-texture.png",
+      "alt": "2D skin texture card showing the merged skin's unwrapped layout, with a Download button in the header.",
+      "caption": "The composited 64×64 skin texture, built entirely in the browser and ready to download."
+    }
   ],
   "longDescription": "Skin Anvil lets you combine body parts from up to 4 Minecraft skins into one composite, then fine-tune it in a built-in paint editor before downloading. The interesting engineering is entirely client-side: a canvas compositor that recombines texture regions live, and a paint editor that raycasts against the actual skinview3d/Three.js 3D model so you can draw straight onto the rotating character.",
   "goals": "Combining Minecraft skins normally means opening an external image editor and manually copy-pasting regions between skin files. Skin Anvil turns that into point-and-click: pick a body part, pick which of up to 4 loaded skins it comes from, and see the merged result immediately in 2D and 3D. Doing the compositing, painting, and downloading entirely in the browser (rather than sending images to a server) also meant there was no image-processing backend to build, secure, or scale.",
