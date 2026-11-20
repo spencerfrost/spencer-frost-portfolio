@@ -19,8 +19,42 @@
   "screenshots": [
     "/images/projects/crafty-q/hero.png",
     "/images/projects/crafty-q/portfolio.png",
+    "/images/projects/crafty-q/lightbox.png",
     "/images/projects/crafty-q/services.png",
+    "/images/projects/crafty-q/about.png",
     "/images/projects/crafty-q/contact.png"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/crafty-q/hero.png",
+      "alt": "Crafty Q Face Painting homepage: headline \"Bringing Magic & Color to Your Event\", a Book Your Event button, and a photo of a girl with a pink heart mask painted across her eyes.",
+      "caption": "Landing hero with the booking call-to-action and the slideshow's first photo."
+    },
+    {
+      "src": "/images/projects/crafty-q/portfolio.png",
+      "alt": "Dark \"Our Portfolio\" section with category filter pills (All, Animals, Fantasy & Magic, Characters, Nature & Florals, Abstract & FX) above a four-column grid of face-painting photos.",
+      "caption": "Category-filterable portfolio gallery."
+    },
+    {
+      "src": "/images/projects/crafty-q/lightbox.png",
+      "alt": "A full-size photo of a girl with a blue and pink floral cheek design, shown in a lightbox over the dimmed portfolio grid.",
+      "caption": "Clicking a gallery tile opens it full size in a lightbox."
+    },
+    {
+      "src": "/images/projects/crafty-q/services.png",
+      "alt": "Services & Packages section: Basic ($75/hr) and Deluxe ($120/hr, marked Most Popular) birthday packages beside a dark card for festivals and corporate events with a Get a Quote button.",
+      "caption": "Birthday package pricing next to custom-quote event services."
+    },
+    {
+      "src": "/images/projects/crafty-q/about.png",
+      "alt": "\"Meet Roz\" section on a plum background: a circular portrait of the artist wearing a monarch butterfly face design, her bio, and six credential badges such as FDA-compliant paints and sanitization protocols.",
+      "caption": "Artist bio with safety and training credentials."
+    },
+    {
+      "src": "/images/projects/crafty-q/contact.png",
+      "alt": "\"Let's Plan Your Event\" booking form filled in with sample details: name, email, date, start time, Springbank Park location, Birthday event type, 18 guests, and a note about a 7th birthday.",
+      "caption": "Booking inquiry form, sent by email through a Server Action."
+    }
   ],
   "goals": "A working artist needed a web presence that does one job well: turn someone planning a kid's birthday party into a booking inquiry. That ruled out a heavy CMS or a booking platform with a monthly fee, and it put the weight on three things: loading fast on a phone with twenty full-bleed photos on the page, being findable for local event-planning searches, and making the inquiry form short enough that nobody abandons it. The secondary goal was ownership: the site had to be cheap to run and simple enough that content changes are a small edit and a redeploy, not a support request.",
   "role": ["Sole Developer (Design & Full-Stack)"],
