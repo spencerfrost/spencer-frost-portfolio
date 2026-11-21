@@ -20,11 +20,46 @@
   ],
   "coverImage": "/images/projects/marquee.png",
   "screenshots": [
-    "/images/projects/marquee/screenshot1.png",
-    "/images/projects/marquee/screenshot2.png",
-    "/images/projects/marquee/screenshot3.png",
-    "/images/projects/marquee/screenshot4.png",
-    "/images/projects/marquee/screenshot5.png"
+    "/images/projects/marquee/home.png",
+    "/images/projects/marquee/discover-filters.png",
+    "/images/projects/marquee/tv-detail.png",
+    "/images/projects/marquee/episode-heatmap.png",
+    "/images/projects/marquee/search.png"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/marquee/showcase.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/marquee/showcase-poster.jpg",
+      "alt": "Showcase video: browsing trending titles, stacking discover filters, and exploring a show's episode ratings",
+      "caption": ""
+    },
+    {
+      "src": "/images/projects/marquee/home.png",
+      "alt": "Marquee home page with a \"Trending this week\" rail of movie posters (The Odyssey, Avengers: Doomsday, Godzilla Minus Zero and more) above a \"Now playing\" rail, each card showing a coloured score ring, title and year.",
+      "caption": "The home page: trending titles and what's in theatres, each poster with its rating ring."
+    },
+    {
+      "src": "/images/projects/marquee/discover-filters.png",
+      "alt": "Discover page with TV Shows selected and the Filters panel open (4 active): Min Rating slider at 8.0, Drama and Sci-Fi & Fantasy genre chips with \"All\" match mode, Crave under Where to Watch, plus release date, runtime, language, studio and keyword filters.",
+      "caption": "Discover's filter stack: TV shows that are Drama and Sci-Fi & Fantasy, rated 8+, streaming on Crave."
+    },
+    {
+      "src": "/images/projects/marquee/tv-detail.png",
+      "alt": "Game of Thrones detail page with the poster, Ended and TV-MA badges, tagline, genre chips, an 8.5 score ring, 8 seasons and 73 episodes, the synopsis, and the start of the Episode ratings section with peak and low-point episodes and season averages.",
+      "caption": "A TV detail page: status, rating, season and episode counts, clickable genre tags, and the ratings strip underneath."
+    },
+    {
+      "src": "/images/projects/marquee/episode-heatmap.png",
+      "alt": "Full episode heatmap for Game of Thrones: a seasons-by-episodes grid of coloured rating tiles, mostly green through season 7, turning orange and red in season 8, with the peak (9.3, The Rains of Castamere) and low point (4.5, The Iron Throne) called out above.",
+      "caption": "The episode ratings heatmap: every episode coloured by score, so a show's best and worst stretches stand out at a glance."
+    },
+    {
+      "src": "/images/projects/marquee/search.png",
+      "alt": "Search results for \"hardy\" with All, Movies, TV and People tabs and a People row of portrait cards for Tom Hardy, Thomas Hardy, Ben Hardy, Lauryn Hardy, Robert Hardy and Oliver Hardy.",
+      "caption": "One search covers movies, TV and people, with tabs to narrow it down."
+    }
   ],
   "goals": "Marquee exists to answer \"what should I watch?\" rather than \"where is this specific title?\" The discover grid is built around browsing by genre, studio, network, year, rating, and vote count instead of starting from a search box. It doubles as the front door to a self-hosted media setup: every card and detail page links straight to a Seerr instance, so a title found while browsing can be requested without leaving the flow. A secondary goal, and the reason the architecture changed mid-project, was fixing a real security flaw: the original build embedded the TMDB API key in the client bundle, which meant anyone could lift it from the network tab.",
   "role": ["Sole Developer (Full-Stack)"],
