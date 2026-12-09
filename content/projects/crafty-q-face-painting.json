@@ -1,20 +1,11 @@
 {
   "title": "Crafty Q Face Painting",
   "slug": "crafty-q-face-painting",
-  "description": "A single-page marketing and booking site for a London, Ontario face painting artist, built on the Next.js App Router with a filterable portfolio and a serverless booking form.",
+  "description": "A single-page site for a London, Ontario face painter, with a gallery of her work and a form for booking her.",
   "longDescription": "Crafty Q Face Painting is a marketing site built for Roz, a face painting artist with over 20 years of experience working birthday parties, festivals, and corporate events around London, Ontario. The site presents her work through a category-filterable gallery with a lightbox, lays out birthday package pricing against custom-quote booth service, and converts visitors through a booking form that emails inquiries straight to her inbox: no database, no CMS, no admin login. Every piece of copy, pricing tier, and gallery entry lives in typed data modules, so the whole site is a handful of React Server Components rendering content that can be updated without touching component code.",
   "liveUrl": "https://craftyqfacepainting.ca",
   "repoUrl": "https://github.com/spencerfrost/crafty-q",
-  "tech": [
-    "Next.js 16",
-    "React 19",
-    "TypeScript",
-    "Tailwind CSS 4",
-    "React Server Components",
-    "Server Actions",
-    "Resend",
-    "Vercel"
-  ],
+  "tech": ["Next.js", "TypeScript", "Tailwind CSS", "Resend", "Vercel"],
   "coverImage": "/images/projects/crafty-q/hero.png",
   "screenshots": [
     "/images/projects/crafty-q/hero.png",

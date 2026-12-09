@@ -1,24 +1,18 @@
 {
   "title": "good2meet",
   "slug": "good2meet",
-  "description": "A no-account group scheduling app: share a link, everyone paints their availability on a grid, a heatmap shows the overlap, and the organizer confirms a time that everyone can add to their calendar.",
+  "description": "A group scheduling app where nobody has to sign up. Share one link, everyone marks when they're free, and the overlap shows you when to meet.",
   "longDescription": "good2meet is a Nuxt 4 app for finding a time that works for a group. An organizer picks a date range and a daily time window, then shares a link; participants join with just a name and mark when they're free on a drag-to-paint grid shown in their own timezone. The group's answers combine into a heatmap and a ranked list of best times that weighs each slot by how sociable it is in each person's local hour, not just by headcount. The organizer then confirms a time, and the same link switches to a confirmed view with an .ics download. There are no accounts and no email: identity runs on capability tokens. It's a single Nuxt deploy with Nitro server routes and Postgres, self-hosted with a live demo that resets every night.",
   "liveUrl": "https://good2meet.mrspinn.ca/",
   "repoUrl": "https://github.com/spencerfrost/good2meet",
   "tech": [
-    "Nuxt 4",
-    "Vue 3",
+    "Nuxt",
     "TypeScript",
-    "Nitro",
     "Tailwind CSS",
     "PostgreSQL",
     "Drizzle ORM",
     "Zod",
-    "Luxon",
-    "Argon2",
-    "GitHub Actions",
-    "PM2",
-    "Nginx"
+    "Luxon"
   ],
   "coverImage": "/images/projects/good2meet/heatmap-best-times.png",
   "screenshots": [

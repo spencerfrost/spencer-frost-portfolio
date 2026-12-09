@@ -1,7 +1,7 @@
 {
   "title": "TaskMaster",
   "slug": "taskmaster",
-  "description": "A full-stack task manager that matches your task list against the time and energy you actually have right now.",
+  "description": "A task manager app that matches your task list against the time and energy you actually have right now.",
   "longDescription": "TaskMaster is a React + TypeScript task manager backed by an Express/PostgreSQL API, where every task carries an estimated time and an energy level alongside the usual due date and priority. The main screen groups work into date buckets (Overdue, Today, Upcoming, Someday, Done) and dims anything that doesn't fit the capacity you tell it you have, so the list answers \"what can I actually do right now\" instead of just listing everything. It authenticates with JWTs delivered in httpOnly cookies, scopes every query to the owning user, and ships through a single deploy script that runs tests, migrations, and a post-deploy health check.",
   "liveUrl": "https://taskmaster.mrspinn.ca/",
   "repoUrl": "https://github.com/spencerfrost/taskmaster",
@@ -10,14 +10,9 @@
     "TypeScript",
     "Vite",
     "Tailwind CSS",
-    "Radix UI",
-    "Node.js",
     "Express",
     "PostgreSQL",
-    "Knex",
-    "JWT",
-    "Vitest",
-    "Jest"
+    "Knex"
   ],
   "coverImage": "/images/projects/taskmaster/landing.png",
   "screenshots": [

@@ -1,16 +1,15 @@
 {
   "title": "NomNoms Recipe Manager",
   "slug": "nomnoms",
-  "description": "A modern recipe management app with intelligent ingredient scaling, user authentication, and personal recipe collections.",
+  "description": "A recipe manager that scales ingredients properly, so 1 1/2 cups or 2-3 cloves still make sense when you double a recipe.",
   "longDescription": "NomNoms is a comprehensive personal cooking companion built with Next.js 15 and PostgreSQL. It helps home cooks organize recipes, scale ingredients intelligently with automatic unit conversion, and manage their personal recipe collections. The app features secure authentication, public/private recipe visibility, and a mobile-responsive design optimized for kitchen use.",
   "liveUrl": "",
   "repoUrl": "",
   "tech": [
-    "Next.js 15",
-    "React 19",
+    "Next.js",
     "TypeScript",
     "PostgreSQL",
-    "Prisma ORM",
+    "Prisma",
     "NextAuth.js",
     "Tailwind CSS",
     "shadcn/ui"

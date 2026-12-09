@@ -1,21 +1,19 @@
 {
   "title": "Portfolio Website",
   "slug": "portfolio-website",
-  "description": "The site you're reading: a server-rendered Nuxt 3 portfolio whose case studies are type-checked JSON, themed in four Catppuccin flavours, deployed to my own hardware.",
+  "description": "The site you're reading. Four Catppuccin themes, and every project page is built from type-checked JSON instead of being hard-coded.",
   "longDescription": "This is the third incarnation of a site I first pushed in October 2018: a Vue 2 CLI app that became Vue 3 + Vite in 2024 and Nuxt 3 in 2025, carried across all three rewrites in one unbroken git history. Every case study here is a JSON file validated by a Zod schema at build time rather than a hand-built page, and the entire colour system resolves through a single layer of CSS variables, so all four Catppuccin flavours work without one conditional in component code. It builds and deploys itself over CircleCI to a PM2 cluster on a Linux box I administer.",
   "liveUrl": "https://spencerfrost.ca",
   "repoUrl": "https://github.com/spencerfrost/spencer-frost-portfolio",
   "tech": [
-    "Nuxt 3",
-    "Vue 3",
+    "Nuxt",
     "TypeScript",
     "Nuxt Content",
     "Zod",
     "Tailwind CSS",
-    "ShadCN/Vue",
+    "shadcn-vue",
     "GSAP",
-    "CircleCI",
-    "PM2"
+    "Catppuccin"
   ],
   "coverImage": "/images/projects/portfolio/landing.png",
   "screenshots": ["/images/projects/portfolio/landing.png"],

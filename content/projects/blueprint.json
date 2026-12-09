@@ -1,29 +1,20 @@
 {
   "title": "Blueprint",
   "slug": "blueprint",
-  "description": "Lead frontend developer on a community content hub for Minecraft's Create mod, where the work that mattered turned out to be the engineering process seven volunteers built on top of.",
+  "description": "I led the frontend team on a community hub for Minecraft's Create mod, and took the site from plain JavaScript to a proper React app.",
   "longDescription": "Blueprint was an open-source platform for discovering Create mod addons and sharing player-built schematics, in the middle of a full React rewrite when I joined it. I came in as lead frontend developer and, over eleven weeks, wrote 371 of the project's 756 commits and merged 112 pull requests. The features I built matter less than the thing I'd point at now: the project had seven other contributors, no shared standards, and no review process, so the first work I did was making correctness structural rather than remembered, and making it possible for volunteers of very different experience levels to contribute without breaking each other's work.",
   "liveUrl": "",
   "repoUrl": "https://github.com/blueprint-site/blueprint-create",
   "tech": [
-    "React 19",
+    "React",
     "TypeScript",
     "Vite",
-    "TanStack Query",
     "TanStack Table",
     "Zustand",
     "Zod",
     "Tailwind CSS",
-    "Shadcn/UI",
-    "Radix UI",
-    "i18next",
-    "React Compiler",
-    "Appwrite",
-    "Meilisearch",
-    "ESLint",
-    "Prettier",
-    "Husky",
-    "GitHub Actions"
+    "shadcn/ui",
+    "i18next"
   ],
   "coverImage": "/images/projects/blueprint/landing_page.png",
   "screenshots": [

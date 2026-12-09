@@ -1,7 +1,7 @@
 {
   "title": "Skin Anvil",
   "slug": "skin-anvil",
-  "description": "A browser-based tool for merging body parts from multiple Minecraft skins and painting the result, with all image compositing and editing happening client-side and zero server round-trips.",
+  "description": "A Minecraft skin editor for merging parts of different skins into one, then painting over the result.",
   "liveUrl": "https://skinanvil.mrspinn.ca/",
   "repoUrl": "",
   "tech": [
@@ -10,11 +10,8 @@
     "Three.js",
     "skinview3d",
     "Tailwind CSS",
-    "Shadcn UI",
-    "Express",
-    "Node.js",
-    "Vitest",
-    "Rollup"
+    "shadcn/ui",
+    "Express"
   ],
   "coverImage": "/images/projects/skin-anvil.png",
   "screenshots": [
