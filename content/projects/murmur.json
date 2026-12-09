@@ -1,0 +1,78 @@
+{
+  "title": "Murmur",
+  "slug": "murmur",
+  "description": "A desktop app that fills your screen with glowing fractal shapes. They drift and morph into each other and move to whatever your computer is playing.",
+  "longDescription": "Murmur is a Windows app that renders fractal flames live on your graphics card and lets them react to any sound your PC is playing. The bass makes a shape breathe, beats make it pulse, and it changes into a new shape when the song changes. Shapes you like can be kept in a collection, called the roost, and crossed with each other to breed new ones. It also installs as a screensaver. Version 0.1 is a free Windows release.",
+  "liveUrl": "",
+  "repoUrl": "",
+  "tech": ["Rust", "wgpu", "WGSL", "winit", "egui", "cpal"],
+  "coverImage": "/images/projects/murmur/nebula.jpg",
+  "screenshots": [
+    "/images/projects/murmur/nebula.jpg",
+    "/images/projects/murmur/app-roost.jpg",
+    "/images/projects/murmur/app-settings.jpg",
+    "/images/projects/murmur/rings.jpg",
+    "/images/projects/murmur/lattice.jpg",
+    "/images/projects/murmur/solid.jpg"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/murmur/nebula.jpg",
+      "alt": "A glowing magenta sphere wrapped in bright green tendrils on a black background.",
+      "caption": "One murmur, rendered fullscreen with the controls hidden."
+    },
+    {
+      "src": "/images/projects/murmur/app-roost.jpg",
+      "alt": "The Roost window open over a teal fractal, showing a grid of twelve saved murmurs with names and buttons to play, rename, cross or delete each one.",
+      "caption": "The roost: murmurs you've kept, ready to play again or cross with whatever's on screen."
+    },
+    {
+      "src": "/images/projects/murmur/app-settings.jpg",
+      "alt": "The Settings window over a blue and green snowflake-like fractal, with options for the sound source, display mode, quality and how often a new murmur appears.",
+      "caption": "Settings: pick what it listens to, how it's displayed, and how often it changes."
+    },
+    {
+      "src": "/images/projects/murmur/rings.jpg",
+      "alt": "A translucent teal sphere made of looping filaments on a black background.",
+      "caption": "A rings murmur."
+    },
+    {
+      "src": "/images/projects/murmur/lattice.jpg",
+      "alt": "A ring of pink, orange and blue fractal clusters arranged around an empty centre.",
+      "caption": "A lattice murmur."
+    },
+    {
+      "src": "/images/projects/murmur/solid.jpg",
+      "alt": "Overlapping orange squares with small detailed red fractal shapes at their corners.",
+      "caption": "A solid-shape murmur."
+    }
+  ],
+  "goals": "I wanted something beautiful to leave running on a screen that actually responds to the music, not a looping video. It's meant for desktops and screensavers first, with live shows as the longer-term goal.",
+  "role": ["Sole Developer"],
+  "techStack": "Written in Rust. Rendering uses wgpu with WGSL compute and render shaders, the window is winit with an egui overlay for the controls, and audio comes in through cpal from whatever the system is playing.",
+  "features": [
+    {
+      "title": "Reacts to any sound",
+      "description": "It listens to whatever your PC is playing, like Spotify, YouTube, a game or a DJ set. There's nothing to connect."
+    },
+    {
+      "title": "Keep and cross",
+      "description": "Press K to keep a murmur in your roost. Cross two of them to breed something new, or vary one for a close relative."
+    },
+    {
+      "title": "Screensaver",
+      "description": "The installer can set Murmur as your Windows screensaver."
+    },
+    {
+      "title": "Offline",
+      "description": "No account, no ads, and nothing is sent anywhere."
+    }
+  ],
+  "challenges": [],
+  "learnings": "",
+  "opensource": false,
+  "kind": "Desktop app",
+  "accent": "flamingo",
+  "year": "2026",
+  "order": 11
+}
