@@ -1,7 +1,7 @@
 {
   "title": "Marquee",
   "slug": "marquee",
-  "description": "A self-hosted movie and TV discovery app built on the TMDB API, with layered discover filters, infinite scroll, and an episode-rating heatmap for TV shows.",
+  "description": "A no-bloat IMDb alternative for movies and TV, built on the TMDB API, with layered discover filters, infinite scroll, and an episode-rating heatmap for TV shows.",
   "longDescription": "Marquee is a React + Express app for browsing TMDB's movie and TV catalogue: a filterable poster grid backed by TMDB's /discover endpoints, plus detail pages for movies, shows, seasons, episodes, and cast/crew. It started as a frontend-only Create React App project that shipped the TMDB API key in the browser bundle, and was later restructured around a minimal Express proxy so the key lives only on the server. Each result links out to TMDB and to a self-hosted Seerr instance, so browsing and requesting a title are one step apart.",
   "liveUrl": "https://marquee.mrspinn.ca/",
   "repoUrl": "https://github.com/spencerfrost/marquee",
@@ -128,7 +128,7 @@
     "Finally, documenting an undocumented dependency in the file that uses it, including how to remove it, turned out to be more valuable than avoiding it: the feature shipped, and the cleanup path is written down instead of living in my head."
   ],
   "opensource": true,
-  "kind": "Personal tool",
+  "kind": "Web app",
   "accent": "blue",
   "year": "2023 – present",
   "order": 5,
