@@ -15,10 +15,40 @@
     "Knex"
   ],
   "coverImage": "/images/projects/taskmaster/landing.png",
-  "screenshots": [
-    "/images/projects/taskmaster/main.png",
-    "/images/projects/taskmaster/landing.png",
-    "/images/projects/taskmaster/task.png"
+  "visuals": [
+    {
+      "src": "/images/projects/taskmaster/showcase-dark.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/taskmaster/showcase-poster.jpg",
+      "alt": "Showcase video: browsing the date-bucketed task list, using the Right Now capacity matcher, and filtering by category",
+      "caption": ""
+    },
+    {
+      "src": "/images/projects/taskmaster/task-list.png",
+      "alt": "TaskMaster's main screen in dark theme, with the Right Now energy and time selectors, a quick-add field, sort and filter controls, and tasks grouped under Overdue and Today.",
+      "caption": "Tasks arrive already triaged by due date, with priority, energy, time and category on every row."
+    },
+    {
+      "src": "/images/projects/taskmaster/right-now.png",
+      "alt": "Right Now panel set to low energy and 30 minutes, reporting that 4 of 13 tasks fit, with those four listed under \"Fits right now\".",
+      "caption": "Right Now: pick your energy and free time, and the tasks that fit move to the top."
+    },
+    {
+      "src": "/images/projects/taskmaster/category-filter.png",
+      "alt": "Category filter menu open over the task list, offering All categories, Errands, Health, Learning, Personal and Work, each category marked with its color.",
+      "caption": "Filter the list by color-coded category, alongside sorting and priority filters."
+    },
+    {
+      "src": "/images/projects/taskmaster/edit-task.png",
+      "alt": "Edit Task dialog for \"Plan weekend hike\" with fields for title, due date and priority, and buttons for energy level and estimated time, set to Low and 30 minutes.",
+      "caption": "Set a task's priority, energy cost and time estimate in a few clicks."
+    },
+    {
+      "src": "/images/projects/taskmaster/landing.png",
+      "alt": "TaskMaster landing page with the headline \"The right task for the energy you have right now\", a \"Try the demo\" button, a \"Sign up or log in\" button and the top of an app preview.",
+      "caption": "The landing page leads with a one-click demo that needs no signup."
+    }
   ],
   "goals": "Most todo apps are good at capturing work and bad at helping you pick the next thing: a flat list of forty items tells you nothing when you have twenty minutes and no energy left. TaskMaster attaches an estimated time and an energy level to every task and uses them as first-class filters, so the interface can answer \"what fits right now\" rather than \"what exists.\" The second goal was to build the whole thing as a real production system rather than a demo: a multi-user data model with enforced ownership, an auth scheme that survives an XSS review, versioned schema migrations, tests on both sides of the API, and a repeatable deploy with rollback and a health gate.",
   "role": ["Sole Developer (Full-Stack)"],
