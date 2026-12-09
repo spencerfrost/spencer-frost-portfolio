@@ -25,40 +25,53 @@
     "Laravel",
     "Vue"
   ],
-  "coverImage": "/images/projects/spencer-plus/landing.png",
+  "coverImage": "/images/projects/spencer-plus/overview.png",
   "screenshots": [
-    "/images/projects/spencer-plus/landing.png",
+    "/images/projects/spencer-plus/overview.png",
     "/images/projects/spencer-plus/self-hosted.png",
-    "/images/projects/spencer-plus/media.png",
-    "/images/projects/spencer-plus/details.png"
+    "/images/projects/spencer-plus/watch.png",
+    "/images/projects/spencer-plus/picker.png",
+    "/images/projects/spencer-plus/schedule.png",
+    "/images/projects/spencer-plus/ops.png"
   ],
   "visuals": [
     {
-      "src": "/images/projects/spencer-plus/landing.png",
-      "alt": "Spencer+ landing page with a force-directed graph of Docker containers",
-      "caption": "The graph is the real server. Every node is a running container, sized by the memory it's actually using, and the lines are shared Docker networks. The number underneath is what nine cancelled subscriptions would have cost me since 2020."
+      "src": "/images/projects/spencer-plus/showcase.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/spencer-plus/showcase-poster.jpg",
+      "alt": "Showcase video: years of docker compose commands building the container map, the savings counter ticking up, the ops console and the \"Nothing to watch?\" picker",
+      "caption": ""
+    },
+    {
+      "src": "/images/projects/spencer-plus/overview.png",
+      "alt": "Spencer+ home page with the headline \"One server. 26 containers. Zero subscriptions.\", a $12,036 savings counter above struck-through subscription prices, and a network graph of colour-coded container nodes.",
+      "caption": "The front page: a live map of every container on the server, and a running total of what it saves in streaming subscriptions."
     },
     {
       "src": "/images/projects/spencer-plus/self-hosted.png",
-      "alt": "Receipt-style cards for cancelled subscriptions above a catalog of self-hosted services",
-      "caption": "Every subscription I dropped, written up as a receipt. Netflix, Disney+ and Crave cost $58.97 a month between them; eleven containers cover the same ground for nothing. Below that is the whole catalog, Spencer+ included — showing as offline, because it was."
+      "alt": "Row of receipt-style cards showing Netflix, Spotify, Audible, iCloud, ChatGPT Plus and game hosting each crossed out to $0.00, above a grid of service icons grouped into media, downloads, cloud, observability, music, games and network.",
+      "caption": "Every service the server runs, grouped by job, with a receipt for each subscription it replaced."
     },
     {
-      "src": "/images/projects/spencer-plus/flip-demo.mp4",
-      "type": "video",
-      "poster": "/images/projects/spencer-plus/flip-demo-poster.jpg",
-      "alt": "Subscription cards flipping over to reveal the self-hosted pipeline that replaced them",
-      "caption": "Flip a card and you get the machinery behind it — request, find, fetch, organize, polish, serve. Nine pieces doing what one subscription used to."
+      "src": "/images/projects/spencer-plus/watch.png",
+      "alt": "Full-bleed hero for \"Avatar: Seven Havens\", season 1 episode 11, with a 29% progress bar and a Resume button, and \"Surprise me\" and \"Help me choose\" buttons below.",
+      "caption": "The household's own streaming home page, picking up where you left off."
     },
     {
-      "src": "/images/projects/spencer-plus/media.png",
-      "alt": "Top 10 most-played titles and an upcoming releases rail",
-      "caption": "Top ten by plays that actually happened, counted by Tautulli, plus whatever Sonarr and Radarr are waiting on. The poster art is fetched server-side so my Plex token never goes out to a visitor."
+      "src": "/images/projects/spencer-plus/picker.png",
+      "alt": "Recommendation card for the movie \"Tank Girl\" (1995, comedy and science fiction) with poster, synopsis, and Play and \"Not that\" buttons, above a Continue watching row of posters.",
+      "caption": "Can't decide? Four quick taps and the server suggests something nobody here has watched yet."
     },
     {
-      "src": "/images/projects/spencer-plus/details.png",
-      "alt": "Live host metrics and storage pool usage",
-      "caption": "The live tiles, each one fed by its own source so a dead service takes out one number instead of the row. The pool is 86.4% full and gives me about 59 days."
+      "src": "/images/projects/spencer-plus/schedule.png",
+      "alt": "Weekly calendar from Nov 29 to Dec 5 listing episodes such as Yellowjackets, The Simpsons and Survivor with poster thumbnails and air times, above a Top 10 row of large numbered posters.",
+      "caption": "A week of new episodes and releases, with a dot for the ones already downloaded."
+    },
+    {
+      "src": "/images/projects/spencer-plus/ops.png",
+      "alt": "Ops page showing a \"Pool is projected full in 5 days\" warning, CPU, memory and disk usage cards, and a table of containers with status, health, CPU, memory and action buttons.",
+      "caption": "The admin view: server health at a glance, warnings first, and start/stop/restart for each container."
     }
   ],
   "goals": "Every deployed project in this portfolio runs on one machine I administer, and for years the only public evidence of that was a bullet point claiming '40+ Docker containers.' The goal was to replace the claim with the thing itself: a page that reads the server's real state and renders it, so the infrastructure argues for itself rather than being asserted. The secondary goal was scope discipline. This serves a handful of visitors and one operator, which makes the interesting question not how it scales but which complexity is worth spending — a hand-written physics simulation, yes; a message bus for four polling widgets, no.",
