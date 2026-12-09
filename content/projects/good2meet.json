@@ -1,0 +1,184 @@
+{
+  "title": "good2meet",
+  "slug": "good2meet",
+  "description": "A no-account group scheduling app: share a link, everyone paints their availability on a grid, a heatmap shows the overlap, and the organizer confirms a time that everyone can add to their calendar.",
+  "longDescription": "good2meet is a Nuxt 4 app for finding a time that works for a group. An organizer picks a date range and a daily time window, then shares a link; participants join with just a name and mark when they're free on a drag-to-paint grid shown in their own timezone. The group's answers combine into a heatmap and a ranked list of best times that weighs each slot by how sociable it is in each person's local hour, not just by headcount. The organizer then confirms a time, and the same link switches to a confirmed view with an .ics download. There are no accounts and no email: identity runs on capability tokens. It's a single Nuxt deploy with Nitro server routes and Postgres, self-hosted with a live demo that resets every night.",
+  "liveUrl": "https://good2meet.mrspinn.ca/",
+  "repoUrl": "https://github.com/spencerfrost/good2meet",
+  "tech": [
+    "Nuxt 4",
+    "Vue 3",
+    "TypeScript",
+    "Nitro",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "Drizzle ORM",
+    "Zod",
+    "Luxon",
+    "Argon2",
+    "GitHub Actions",
+    "PM2",
+    "Nginx"
+  ],
+  "coverImage": "/images/projects/good2meet/heatmap-best-times.png",
+  "screenshots": [
+    "/images/projects/good2meet/heatmap-best-times.png",
+    "/images/projects/good2meet/mark-availability.png",
+    "/images/projects/good2meet/create-event.png",
+    "/images/projects/good2meet/join-event.png",
+    "/images/projects/good2meet/confirm-time.png",
+    "/images/projects/good2meet/confirmed-event.png"
+  ],
+  "visuals": [
+    {
+      "src": "/images/projects/good2meet/showcase.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/good2meet/showcase-poster.jpg",
+      "alt": "Showcase video: creating an event, marking availability on the grid, reading the heatmap and best times, and confirming a time",
+      "caption": ""
+    },
+    {
+      "src": "/images/projects/good2meet/heatmap-best-times.png",
+      "alt": "Event page for \"Distributed team retro\" showing a five-day heatmap of how many of 8 people are free each hour, with a second London time column, and a \"Best times\" sidebar whose top pick lists each attendee's local time and notes it lands at 23:00 for Sam.",
+      "caption": "Everyone's availability as a heatmap, beside a ranked list of best times that weights each person by their own local hour."
+    },
+    {
+      "src": "/images/projects/good2meet/mark-availability.png",
+      "alt": "Availability grid for Anja, Monday to Friday 07:00–22:00 in Berlin time, with her free hours filled in teal, Range and Paint mode toggles above, and the ranked best-times list on the right.",
+      "caption": "Marking your own availability: tap a start and an end in Range mode, or drag in Paint mode."
+    },
+    {
+      "src": "/images/projects/good2meet/create-event.png",
+      "alt": "\"New event\" form with the title \"Q1 roadmap review\", a December 2026 calendar with the 9th to 15th selected, and a \"What people will see\" preview card with a sample heatmap.",
+      "caption": "Creating an event: pick candidate dates and a daily window, with a live preview of what respondents will see."
+    },
+    {
+      "src": "/images/projects/good2meet/join-event.png",
+      "alt": "Join screen for \"Distributed team retro\" with the name \"Jordan\" entered, an optional password field, a \"Start marking\" button, and a faded preview of the heatmap shown in the visitor's own timezone.",
+      "caption": "Respondents join with just a name, no account, with the group's heatmap already showing behind the form."
+    },
+    {
+      "src": "/images/projects/good2meet/confirm-time.png",
+      "alt": "Modal dialog titled \"Confirm Wed 16 · 13:00–14:00\" saying 5 of 8 can make it, listing who can't, with a one-hour length selector, a note about the retro board, and a \"Confirm event\" button.",
+      "caption": "The organizer confirms the top-ranked slot, sets its length and adds a note."
+    },
+    {
+      "src": "/images/projects/good2meet/confirmed-event.png",
+      "alt": "Confirmed-event card reading \"Wednesday 16 December, 1:00 – 2:00 pm\" in Europe/Berlin, also 12:00 for Fiona, with \"Add to calendar\" and \"Copy link\" buttons, the organizer's note, and name chips for who is coming (5 of 8).",
+      "caption": "Once confirmed, the link shows the decision in each viewer's timezone, with an .ics download."
+    }
+  ],
+  "goals": "good2meet is a friendly, functional take on the shared-link availability poll, carried through to the step that usually happens somewhere else: deciding. The organizer confirms a time in the app and everyone gets a calendar file from the same link. The respondent's path had to be as short as possible (link, name, paint, done) because the link nearly always gets opened from a group chat on a phone, so the app is built mobile-first, with no accounts, email or sign-up, and all the configuration effort sits with the organizer. The second goal was getting timezones genuinely right for groups spread across them: a grid shown in each viewer's own frame, correct behaviour across daylight-saving changes, and a 'best times' ranking that knows 03:00 is not a good meeting just because five people marked it.",
+  "role": ["Sole Developer (Full-Stack)"],
+  "techStack": [
+    "One repo, one deploy: Nuxt 4 (Vue 3 + TypeScript) serves the pages, and Nitro server routes under server/api/ provide the JSON API. The backend is TypeScript so that a single set of Zod schemas in shared/schemas.ts validates both the API request bodies and the client-side forms. Slots, timezones and availability states are exactly where schema drift produces miserable bugs, so the client and server import the same types and the same slot and scoring logic through a #shared/* alias rather than mirroring them.",
+    "Postgres holds events, participants and availability through Drizzle ORM, with generated migrations. The data model is deliberately small: there is no slots table. The grid is derived from the event's date range, daily window, granularity and IANA timezone by deriveSlots(), and availability rows store only the UTC instants a participant marked, so absence means unavailable and there is no value column. All wall-clock arithmetic goes through Luxon with an explicit zone; there is no manual offset math anywhere in the codebase.",
+    "Identity is capability tokens rather than accounts. Each participant holds a random token, and the organizer's capability rides on a separate admin token on the event. Every mutation authorizes against a token, never a bare participant ID, and optional passwords for cross-device recovery are hashed with Argon2 (@node-rs/argon2). Rate limiting, a 30-day retention sweep and a nightly demo reset all run in-process as Nitro scheduled tasks, so there is no external cron or queue.",
+    "Unit tests (node:test via tsx) cover slot derivation, scoring and ICS output, and an end-to-end suite drives the real HTTP API against Postgres. GitHub Actions runs both, plus vue-tsc type-checking and a production build. The public demo runs on a home server: Cloudflare in front of Nginx, PM2 running a single Node process, and the system Postgres, with a deploy script that tests, builds, migrates, swaps the build in place and health-checks it."
+  ],
+  "features": [
+    {
+      "title": "Drag-to-paint availability grid in your own timezone",
+      "description": "Participants mark availability in Range mode (tap a start, tap an end, so the page still scrolls normally on touch) or Paint mode (drag across cells). The grid re-projects from UTC on every render, so columns are the viewer's calendar days and rows the viewer's times, never the event's. On narrow screens it pages through days instead of scrolling sideways."
+    },
+    {
+      "title": "Best times weighted by each person's local hour",
+      "description": "Each attendee's contribution to a slot is weighted by where it falls in their own day: full value from 09:00 to 22:00, half on the shoulders, 0.15 overnight. The ranking returns the full breakdown, and the UI generates a reason line (\"Lands at 23:00 for Sam, which costs it against the others\") so a pick with fewer people than the raw headcount leader explains itself."
+    },
+    {
+      "title": "Confirm in-app, then .ics for everyone",
+      "description": "The organizer confirms a slot from the ranked list, sets a duration and adds a note. The shared link then becomes a confirmed view showing the time in each viewer's zone, with a hand-rolled RFC 5545 calendar file: one VEVENT with UTC stamps, correct text escaping, and line folding by UTF-8 byte rather than by character."
+    },
+    {
+      "title": "No accounts, layered recovery",
+      "description": "Sessions restore from localStorage in the common case, from a ?t= token in a pasted link, or by name and optional password from another device. Tokens in the URL are absorbed into storage and stripped from the address bar so a screenshot doesn't hand over access, and the UI always shows whose session it restored, since shared devices are common."
+    },
+    {
+      "title": "Organizer merge for duplicate participants",
+      "description": "Someone will forget their password and rejoin as \"spencer2\", and no credential scheme prevents that. Instead the organizer can merge two participants in two clicks, keeping the union of their marks so nothing either record said is lost. The same control doubles as moderation: an organizer can delete any participant."
+    },
+    {
+      "title": "Marks that are never lost",
+      "description": "Every gesture is written to localStorage before the network call, debounced to one save per drag. A failed save becomes a footer message and a retry with backoff, never a blocking dialog, and painting stays enabled offline. Because each save is a full replacement of the participant's marks rather than a diff, replaying a stale queue can't resurrect a mark that was since removed."
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Daylight-saving time breaks the obvious way of generating a grid. An event's daily window is expressed in wall-clock times, but on a spring-forward day an 18:00–24:00 window only contains five real hours, and on a fall-back day 02:00 happens twice. Stepping through the window by wall clock invents a slot that doesn't exist on one day and silently merges two real ones on the other.",
+      "solution": "deriveSlots() treats the two edges of the window as wall-clock times in the event's zone but steps between them by absolute elapsed time, so a spring-forward day correctly yields one fewer slot. On the rendering side, the grid is sparse: not every column carries every row, and missing cells render as gaps instead of clickable slots. A repeated fall-back hour gets its own row (02:00#2, labelled by UTC offset) so both genuinely bookable instants can be marked. The rule that any redesign must render gaps rather than assume a rectangle is written into the README, because a tidy rectangular grid is exactly what someone would 'fix' it back to."
+    },
+    {
+      "challenge": "What should happen to someone's marks when they change their timezone? Auto-detection is sometimes wrong, and the person has already marked what they read off the grid labels. Keeping the stored UTC instants (the 'correct' answer on paper) would slide a 09:00 answer to 03:00 the moment they fixed their zone.",
+      "solution": "Changing timezone is a write, not a re-render. The PATCH endpoint rebases the participant's marks to keep their wall-clock position in the new zone, recomputes the UTC instants and saves them, so someone who marked 09:00 while mis-detected as Berlin still reads 09:00 after switching to Toronto. Two edge cases needed explicit handling. Marks can rebase to a time the event window doesn't contain, so those are dropped and counted back to the client as droppedFromRebase rather than vanishing silently. And zones offset by a non-multiple of the granularity (Kolkata's :30, Kathmandu's :45) land marks between cells, so rebased marks are snapped back onto the real slot grid. The trade-off, that someone switching zones just to look at a colleague's frame will see their marks move, was accepted deliberately and documented in the code, because this is the behaviour most likely to read as a bug six months later."
+    },
+    {
+      "challenge": "Ranking slots by headcount gives bad answers for distributed groups. If five people are nominally free at 03:00 in someone's time, a naive ranking recommends it enthusiastically. The first idea, subtracting a penalty for unsociable hours, has its own failure: a well-attended slot can go negative and rank below a slot nobody can make.",
+      "solution": "Each attendee contributes a multiplicative weight between 0.15 and 1 based on where the slot falls in their own local day, which is why participants carry their own timezone rather than inheriting the event's. Multiplying instead of subtracting keeps every score between 0.15 × heads and heads, so an unsociable slot sinks without ever falling below an empty one. The bands live in one WEIGHT_BANDS constant, marked as guesses pending real data, so they can be tuned without touching the algorithm. Because a top pick can now have fewer people than the slot below it, the endpoint returns who is attending, their local time and their weight, and the UI turns that into a plain-language reason line."
+    },
+    {
+      "challenge": "Anonymous identity without accounts or email. Without logins, the app still has to answer 'who is this?' reliably across devices and shared phones, stop one participant editing another's marks, and cope with the inevitable duplicate when someone loses access and rejoins under a new name.",
+      "solution": "Identity is a set of capability tokens: a per-participant token and a separate admin token on the event, compared in constant time. Every mutation authorizes against one, and the event payload never includes password hashes or other participants' tokens. Recovery is layered by how often each case happens: localStorage, then a token in a shared link, then an optional Argon2-hashed password (rate-limited hardest, since it's the one surface that can be brute-forced), then organizer merge. Accepting that no credential scheme prevents duplicates, and building a two-click merge that keeps the union of both participants' marks instead, solved the problem more completely than tightening login would have. The threat model is written down as 'a friend being annoying in a group of six', which kept the design optimised for recovery rather than security theatre."
+    },
+    {
+      "challenge": "Drag-painting produces bursts of overlapping writes on unreliable mobile connections. Sending per-cell diffs while a finger is still moving across the grid is a race waiting to happen, and an error dialog mid-gesture would be worse than the lost mark.",
+      "solution": "Availability writes are a full replacement of the participant's marks, not a diff, which makes every save idempotent and safe to retry in any order. Client-side, useMarkQueue writes each gesture to localStorage first, debounces for 500ms, and sends once per drag. Failures retry with exponential backoff capped at 30 seconds and surface as a line in the footer, and the local copy stays authoritative until the server acknowledges that exact set. The server validates every instant against the derived slot grid and reports anything that isn't a real candidate slot as rejected instead of storing it."
+    },
+    {
+      "challenge": "Running a public demo of an anonymous, write-anywhere app on a home server, without accounts to limit against and without adding infrastructure.",
+      "solution": "Rate limits are keyed on IP plus an event-scoped identifier and kept generous enough that a real group of twenty never notices them. Because the limiter's counters and the scheduled jobs live in-process, the app runs as a single PM2 fork rather than a cluster, and Nginx is configured to overwrite X-Forwarded-For behind Cloudflare so the client IP can't be spoofed. Hard caps on participants, slots, date range and text lengths live in one LIMITS object in the shared schemas. Events expire 30 days after their last date and are swept nightly by a Nitro scheduled task, and the two demo events are rebuilt from a shared fixture at 04:00 so visitors can change anything without the demo degrading."
+    }
+  ],
+  "learnings": [
+    "The biggest lesson was that timezone correctness is mostly a matter of choosing the right representation and refusing shortcuts. Storing absolute instants, deriving the grid rather than storing it, and doing all wall-clock maths through Luxon with an explicit zone made DST transitions, half-hour zones and windows that cross midnight into ordinary cases instead of special ones. The hard part wasn't the code. It was deciding what the user means: a timezone change preserving wall-clock time rather than the instant is 'wrong' on paper and right for the person holding the phone.",
+    "Sharing one set of Zod schemas and utilities between client and server paid off more than I expected. The slot derivation that builds the grid in the browser is the same code that validates an availability write on the server, so 'is this a real slot?' has exactly one answer. A rule in the README that any type mirroring something in shared/ should be an import instead kept it that way.",
+    "On the product side, I learned to design for the failure that will happen rather than the one I could prevent. Duplicate participants, forgotten passwords and flaky mobile saves can't be engineered away without accounts, so the app makes each of them cheap to recover from: a two-click merge, layered session recovery, and a local-first save queue that never blocks the user.",
+    "Finally, writing down the counter-intuitive decisions next to the code (why marks move on a timezone change, why the grid has gaps, why a top-ranked slot can have fewer people, and what was deliberately not built) turned out to be as important as the decisions themselves, because each one looks like a bug to someone reading it cold."
+  ],
+  "opensource": true,
+  "kind": "Web app",
+  "accent": "teal",
+  "year": "2026",
+  "order": 6,
+  "timeline": [
+    {
+      "date": "Dec 2024",
+      "title": "First attempt on Laravel",
+      "description": "A fresh Laravel + Breeze scaffold and a first Button component, then it stalled before any scheduling logic existed.",
+      "stack": ["Laravel", "Breeze"]
+    },
+    {
+      "date": "Dec 2024 – Aug 2026",
+      "title": "Dormant",
+      "description": "The idea stayed; the PHP scaffold didn't survive. Coming back, a TypeScript backend sharing schemas with the client was the deciding factor."
+    },
+    {
+      "date": "Aug 2026",
+      "title": "Rebuilt on Nuxt 4",
+      "description": "Removed the Laravel scaffold and rebuilt from the data model up: derived slots and timezone projection, weighted scoring, capability tokens, the API, then the grid, results and organizer flow.",
+      "stack": ["Nuxt 4", "Postgres", "Drizzle", "Zod", "Luxon"]
+    },
+    {
+      "date": "Dec 2026",
+      "title": "CI, self-hosted deploy and live demo",
+      "description": "GitHub Actions for unit, type and end-to-end checks; PM2 and Nginx behind Cloudflare; nightly retention and demo-reset tasks; two seeded demo events anyone can edit.",
+      "stack": ["GitHub Actions", "PM2", "Nginx"]
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Commits",
+      "value": "36"
+    },
+    {
+      "label": "Tests",
+      "value": "62",
+      "note": "Unit + end-to-end API"
+    },
+    {
+      "label": "Span",
+      "value": "24 mo",
+      "note": "Dec 2024 – Dec 2026"
+    }
+  ]
+}
