@@ -17,6 +17,14 @@
   ],
   "visuals": [
     {
+      "src": "/images/projects/crafty-q/showcase.mp4",
+      "type": "video",
+      "audio": true,
+      "poster": "/images/projects/crafty-q/showcase-poster.jpg",
+      "alt": "Showcase video: browsing the portfolio gallery, exploring a lightbox view, and filling out the booking form",
+      "caption": ""
+    },
+    {
       "src": "/images/projects/crafty-q/hero.png",
       "alt": "Crafty Q Face Painting homepage: headline \"Bringing Magic & Color to Your Event\", a Book Your Event button, and a photo of a girl with a pink heart mask painted across her eyes.",
       "caption": "Landing hero with the booking call-to-action and the slideshow's first photo."
