@@ -3,7 +3,7 @@
   "slug": "murmur",
   "description": "A desktop app that fills your screen with glowing fractal shapes. They drift and morph into each other and move to whatever your computer is playing.",
   "longDescription": "Murmur is a Windows app that renders fractal flames live on your graphics card and lets them react to any sound your PC is playing. The bass makes a shape breathe, beats make it pulse, and it changes into a new shape when the song changes. Shapes you like can be kept in a collection, called the roost, and crossed with each other to breed new ones. It also installs as a screensaver. Version 0.1 is a free Windows release.",
-  "liveUrl": "",
+  "liveUrl": "https://mrspinn.itch.io/murmur",
   "repoUrl": "",
   "tech": ["Rust", "wgpu", "WGSL", "winit", "egui", "cpal"],
   "coverImage": "/images/projects/murmur/nebula.jpg",
