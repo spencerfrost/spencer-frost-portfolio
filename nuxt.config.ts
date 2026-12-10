@@ -73,6 +73,10 @@ export default defineNuxtConfig({
   // set `format="webp"` on the tag itself — the brand icons deliberately do
   // not, because one of them is an SVG that should stay vector.
   image: {
+    // Browser cache lifetime for IPX output (its default is 60s). The URLs
+    // carry no content hash, so a replaced image keeping its filename can show
+    // stale for up to this long: a week, not a year, for that reason.
+    ipx: { maxAge: 60 * 60 * 24 * 7 },
     quality: 72,
     format: ['webp'],
     // Mirrors the Tailwind breakpoints, including the custom md: 811px
