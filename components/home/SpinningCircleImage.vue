@@ -1,11 +1,19 @@
 <template>
   <!-- Perspective belongs on the parent of the rotating element, not on it. -->
   <div
-    class="perspective-distant"
+    class="relative perspective-distant"
     @mouseenter="onEnter"
     @mousemove="onMove"
     @mouseleave="onLeave"
   >
+    <!-- Skeleton until the portrait lands. A sibling behind the card, not a
+         layer inside it: anything flat inside the 3D card shares the faces'
+         plane and z-fights with them mid-spin. -->
+    <div
+      v-if="!loaded"
+      aria-hidden="true"
+      class="absolute inset-0 animate-pulse rounded-full bg-surface0"
+    />
     <div
       ref="cardRef"
       class="relative h-48 max-h-(--hero-max) w-48 max-w-(--hero-max) will-change-transform [--hero-max:max(9rem,calc(100dvh-30rem))] transform-3d md:h-72 md:w-72 sm:h-64 sm:w-64 lg:h-80 lg:w-80 xl:h-96 xl:w-96"
@@ -20,7 +28,9 @@
         loading="eager"
         fetchpriority="high"
         preload
-        class="absolute inset-0 h-full w-full rounded-full border-8 border-green object-cover backface-hidden"
+        :class="loaded ? 'border-green' : 'border-transparent'"
+        class="absolute inset-0 h-full w-full rounded-full border-8 object-cover transition-colors backface-hidden"
+        @load="loaded = true"
       />
       <!-- Same person, so the back face is decorative: announcing it would
            read Spencer's name to a screen reader twice. Eager, because it has
@@ -79,6 +89,12 @@ const STOP_EPSILON = 0.01
 const FRAME_MS = 1000 / 60
 
 const cardRef = ref<HTMLElement | null>(null)
+/**
+ * Drives the skeleton and the ring. NuxtImg emits `load` on mount for an image
+ * that finished before hydration, so a cached portrait flips this at once and
+ * only the ring fades in.
+ */
+const loaded = ref(false)
 const motion = usePreferredReducedMotion()
 
 // These change every frame and are written straight to the DOM, so they are
