@@ -93,7 +93,7 @@
     "It was also the first time in years I'd worked closely with another developer rather than alone, and the difference was stark. Working with the backend lead — reviewing each other's thinking, arguing about type boundaries, splitting a problem down the API seam — produced better decisions than I reach on my own, and it's the thing I most want back from solo work. Reviewing and merging 112 pull requests taught me the other half of that: that review is mostly about making it safe to contribute, and that a comment which is technically correct and discouraging is a net loss on a project people work on for free."
   ],
   "opensource": true,
-  "kind": "Open source",
+  "kind": "Community project",
   "accent": "sapphire",
   "year": "2025",
   "order": 4,
