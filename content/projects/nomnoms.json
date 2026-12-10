@@ -59,13 +59,13 @@
     },
     {
       "src": "/images/projects/nomnoms/discover-preview.png",
-      "alt": "Parsed preview of a Cafe Delites chicken tikka masala recipe showing the source site, title, description, prep and cook time, servings, Save, Edit first and Open original buttons, and the extracted ingredient list and steps side by side.",
-      "caption": "Any recipe link is parsed into a clean preview, ready to save or edit."
+      "alt": "Clipped preview of a Cafe Delites chicken tikka masala recipe showing the source site, title, description, prep and cook time, servings, Save, Edit first and Open original buttons, and the extracted ingredient list and steps side by side.",
+      "caption": "Clip a recipe with the bookmarklet and it lands here as a clean preview, ready to save or edit."
     }
   ],
   "goals": "The primary goal was to create a practical cooking companion that solves real problems home cooks face: managing recipe collections, scaling recipes for different servings, and accessing recipes on mobile devices while cooking. The project aimed to move beyond simple recipe storage by implementing intelligent ingredient scaling with automatic unit conversion (fractions to decimals), secure user authentication, and a clean, distraction-free interface optimized for kitchen use.",
   "role": ["Full-Stack Developer"],
-  "techStack": "Built on Next.js 15 with App Router and React 19, leveraging React Server Components for optimal performance. PostgreSQL serves as the database with Prisma ORM for type-safe database access and migrations. NextAuth.js handles authentication with JWT sessions and credential-based login using bcryptjs for password hashing. The frontend uses Tailwind CSS v4 with shadcn/ui components (New York style) for a consistent, modern design system. Additional features include infinite scroll pagination with SWR for client-side caching, cheerio for recipe URL parsing, and Lucide React for iconography. The entire stack is TypeScript with strict type checking, managed with pnpm, and tested using Jest with React Testing Library.",
+  "techStack": "Built on Next.js 15 with App Router and React 19, leveraging React Server Components for optimal performance. PostgreSQL serves as the database with Prisma ORM for type-safe database access and migrations. NextAuth.js handles authentication with JWT sessions and credential-based login using bcryptjs for password hashing. The frontend uses Tailwind CSS v4 with shadcn/ui components (New York style) for a consistent, modern design system. Additional features include infinite scroll pagination with SWR for client-side caching, cheerio for parsing clipped recipe pages, and Lucide React for iconography. The entire stack is TypeScript with strict type checking, managed with pnpm, and tested using Jest with React Testing Library.",
   "features": [
     {
       "title": "Intelligent Recipe Scaling",
@@ -76,8 +76,8 @@
       "description": "Secure authentication system with NextAuth.js supporting email/password login. Users can mark recipes as public or private, with middleware-protected routes ensuring only authenticated users can create or edit recipes."
     },
     {
-      "title": "Recipe Import from URLs",
-      "description": "Import recipes directly from cooking websites by URL. The app parses HTML content using cheerio to extract recipe details, ingredients, and instructions automatically."
+      "title": "Save Recipes with a Bookmarklet",
+      "description": "Most recipe sites block server-side fetches, so saving goes through a bookmarklet. One click on any recipe page sends that page from your own browser to NomNoms, which pulls out the details, ingredients and instructions with cheerio and opens a preview to save or edit."
     },
     {
       "title": "Advanced Search & Filtering",
