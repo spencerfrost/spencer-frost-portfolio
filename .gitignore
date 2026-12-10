@@ -34,3 +34,8 @@ server/api/review/
 server/utils/review.ts
 composables/useDictation.ts
 .playwright-mcp/
+
+# Local resume variants and social media assets, not part of the site
+resume/Spencer-Frost-Resume.pdf
+resume/info-tech/
+social/
