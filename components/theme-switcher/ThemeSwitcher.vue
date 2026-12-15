@@ -3,8 +3,8 @@
     <NuxtImg
       src="/images/spencer/barista.png"
       alt="Spencer Frost as a barista"
-      width="1024"
-      height="434"
+      width="1493"
+      height="640"
       class="w-full max-w-none rounded-lg object-cover"
     />
     <div>

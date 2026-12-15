@@ -7,8 +7,8 @@
       class="flex shrink-0 items-center justify-center px-4 md:w-1/3 md:px-0"
     >
       <NuxtImg
-        src="/images/spencer/monstera.png"
-        alt="Spencer Frost watering a monstera"
+        src="/images/spencer/cat-dad.png"
+        alt="Spencer Frost playing with his three cats"
         :width="400"
         :height="400"
         sizes="xs:100vw md:33vw"
